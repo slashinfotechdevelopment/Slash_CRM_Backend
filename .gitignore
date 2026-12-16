@@ -10,6 +10,7 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+*.log
 
 # Environment and secrets
 .env
@@ -19,6 +20,8 @@ lerna-debug.log*
 # Testing and coverage
 /coverage
 /.nyc_output
+test-results/
+playwright-report/
 
 # Local storage and uploads
 /uploads
@@ -37,6 +40,22 @@ Thumbs.db
 
 # Temporary / Scratch
 /scratch
-/scripts
 /backups
 
+# Database dumps may contain credentials or private records.
+*.sql
+*.sql.gz
+*.dump
+!prisma/migrations/**/migration.sql
+
+# Local credential and recovery material
+/.codex/
+/recovery/
+/browser-profiles/
+*.dpapi
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519

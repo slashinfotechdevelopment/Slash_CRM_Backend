@@ -5,4 +5,3 @@ ALTER TABLE `media` ADD COLUMN `checksum_sha256` VARCHAR(64) NULL,
 
 -- CreateIndex
 CREATE INDEX `media_scan_status_idx` ON `media`(`scan_status`);
-

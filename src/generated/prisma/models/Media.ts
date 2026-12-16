@@ -320,9 +320,15 @@ export type MediaWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Media"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Media"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Media"> | Date | string | null
+  supportAttachment?: Prisma.XOR<Prisma.SupportAttachmentNullableScalarRelationFilter, Prisma.SupportAttachmentWhereInput> | null
+  paymentEvidence?: Prisma.PaymentRecordListRelationFilter
+  trainingDocument?: Prisma.XOR<Prisma.TrainingDocumentNullableScalarRelationFilter, Prisma.TrainingDocumentWhereInput> | null
+  projectDocument?: Prisma.XOR<Prisma.ProjectDocumentNullableScalarRelationFilter, Prisma.ProjectDocumentWhereInput> | null
+  commercialAttachments?: Prisma.CommercialAttachmentListRelationFilter
   uploadedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   profileOf?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-  clientLogoOf?: Prisma.XOR<Prisma.ClientProfileNullableScalarRelationFilter, Prisma.ClientProfileWhereInput> | null
+  catalogAttachment?: Prisma.XOR<Prisma.CatalogMediaAttachmentNullableScalarRelationFilter, Prisma.CatalogMediaAttachmentWhereInput> | null
+  organizationAsset?: Prisma.XOR<Prisma.OrganizationBrandAssetNullableScalarRelationFilter, Prisma.OrganizationBrandAssetWhereInput> | null
   attachments?: Prisma.MediaAttachmentListRelationFilter
   leaveRequests?: Prisma.LeaveRequestListRelationFilter
 }
@@ -346,9 +352,15 @@ export type MediaOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  supportAttachment?: Prisma.SupportAttachmentOrderByWithRelationInput
+  paymentEvidence?: Prisma.PaymentRecordOrderByRelationAggregateInput
+  trainingDocument?: Prisma.TrainingDocumentOrderByWithRelationInput
+  projectDocument?: Prisma.ProjectDocumentOrderByWithRelationInput
+  commercialAttachments?: Prisma.CommercialAttachmentOrderByRelationAggregateInput
   uploadedBy?: Prisma.UserOrderByWithRelationInput
   profileOf?: Prisma.UserOrderByWithRelationInput
-  clientLogoOf?: Prisma.ClientProfileOrderByWithRelationInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentOrderByWithRelationInput
+  organizationAsset?: Prisma.OrganizationBrandAssetOrderByWithRelationInput
   attachments?: Prisma.MediaAttachmentOrderByRelationAggregateInput
   leaveRequests?: Prisma.LeaveRequestOrderByRelationAggregateInput
   _relevance?: Prisma.MediaOrderByRelevanceInput
@@ -376,9 +388,15 @@ export type MediaWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Media"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Media"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Media"> | Date | string | null
+  supportAttachment?: Prisma.XOR<Prisma.SupportAttachmentNullableScalarRelationFilter, Prisma.SupportAttachmentWhereInput> | null
+  paymentEvidence?: Prisma.PaymentRecordListRelationFilter
+  trainingDocument?: Prisma.XOR<Prisma.TrainingDocumentNullableScalarRelationFilter, Prisma.TrainingDocumentWhereInput> | null
+  projectDocument?: Prisma.XOR<Prisma.ProjectDocumentNullableScalarRelationFilter, Prisma.ProjectDocumentWhereInput> | null
+  commercialAttachments?: Prisma.CommercialAttachmentListRelationFilter
   uploadedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   profileOf?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-  clientLogoOf?: Prisma.XOR<Prisma.ClientProfileNullableScalarRelationFilter, Prisma.ClientProfileWhereInput> | null
+  catalogAttachment?: Prisma.XOR<Prisma.CatalogMediaAttachmentNullableScalarRelationFilter, Prisma.CatalogMediaAttachmentWhereInput> | null
+  organizationAsset?: Prisma.XOR<Prisma.OrganizationBrandAssetNullableScalarRelationFilter, Prisma.OrganizationBrandAssetWhereInput> | null
   attachments?: Prisma.MediaAttachmentListRelationFilter
   leaveRequests?: Prisma.LeaveRequestListRelationFilter
 }, "id">
@@ -451,9 +469,15 @@ export type MediaCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentCreateNestedOneWithoutMediaInput
+  paymentEvidence?: Prisma.PaymentRecordCreateNestedManyWithoutEvidenceMediaInput
+  trainingDocument?: Prisma.TrainingDocumentCreateNestedOneWithoutMediaInput
+  projectDocument?: Prisma.ProjectDocumentCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentCreateNestedManyWithoutMediaInput
   uploadedBy?: Prisma.UserCreateNestedOneWithoutUploadedMediaInput
   profileOf?: Prisma.UserCreateNestedOneWithoutProfileMediaInput
-  clientLogoOf?: Prisma.ClientProfileCreateNestedOneWithoutLogoMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentCreateNestedOneWithoutMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetCreateNestedOneWithoutMediaInput
   attachments?: Prisma.MediaAttachmentCreateNestedManyWithoutMediaInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutAttachmentMediaInput
 }
@@ -477,8 +501,14 @@ export type MediaUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  paymentEvidence?: Prisma.PaymentRecordUncheckedCreateNestedManyWithoutEvidenceMediaInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedCreateNestedOneWithoutMediaInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedCreateNestedManyWithoutMediaInput
   profileOf?: Prisma.UserUncheckedCreateNestedOneWithoutProfileMediaInput
-  clientLogoOf?: Prisma.ClientProfileUncheckedCreateNestedOneWithoutLogoMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedCreateNestedOneWithoutMediaInput
   attachments?: Prisma.MediaAttachmentUncheckedCreateNestedManyWithoutMediaInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutAttachmentMediaInput
 }
@@ -501,9 +531,15 @@ export type MediaUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUpdateOneWithoutMediaNestedInput
+  paymentEvidence?: Prisma.PaymentRecordUpdateManyWithoutEvidenceMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUpdateOneWithoutMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUpdateManyWithoutMediaNestedInput
   uploadedBy?: Prisma.UserUpdateOneWithoutUploadedMediaNestedInput
   profileOf?: Prisma.UserUpdateOneWithoutProfileMediaNestedInput
-  clientLogoOf?: Prisma.ClientProfileUpdateOneWithoutLogoMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUpdateOneWithoutMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUpdateOneWithoutMediaNestedInput
   attachments?: Prisma.MediaAttachmentUpdateManyWithoutMediaNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutAttachmentMediaNestedInput
 }
@@ -527,8 +563,14 @@ export type MediaUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  paymentEvidence?: Prisma.PaymentRecordUncheckedUpdateManyWithoutEvidenceMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedUpdateManyWithoutMediaNestedInput
   profileOf?: Prisma.UserUncheckedUpdateOneWithoutProfileMediaNestedInput
-  clientLogoOf?: Prisma.ClientProfileUncheckedUpdateOneWithoutLogoMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedUpdateOneWithoutMediaNestedInput
   attachments?: Prisma.MediaAttachmentUncheckedUpdateManyWithoutMediaNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutAttachmentMediaNestedInput
 }
@@ -593,6 +635,11 @@ export type MediaUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type MediaScalarRelationFilter = {
+  is?: Prisma.MediaWhereInput
+  isNot?: Prisma.MediaWhereInput
 }
 
 export type MediaNullableScalarRelationFilter = {
@@ -687,9 +734,18 @@ export type MediaSumOrderByAggregateInput = {
   fileSizeBytes?: Prisma.SortOrder
 }
 
-export type MediaScalarRelationFilter = {
-  is?: Prisma.MediaWhereInput
-  isNot?: Prisma.MediaWhereInput
+export type MediaCreateNestedOneWithoutOrganizationAssetInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutOrganizationAssetInput, Prisma.MediaUncheckedCreateWithoutOrganizationAssetInput>
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutOrganizationAssetInput
+  connect?: Prisma.MediaWhereUniqueInput
+}
+
+export type MediaUpdateOneRequiredWithoutOrganizationAssetNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutOrganizationAssetInput, Prisma.MediaUncheckedCreateWithoutOrganizationAssetInput>
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutOrganizationAssetInput
+  upsert?: Prisma.MediaUpsertWithoutOrganizationAssetInput
+  connect?: Prisma.MediaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaUpdateToOneWithWhereWithoutOrganizationAssetInput, Prisma.MediaUpdateWithoutOrganizationAssetInput>, Prisma.MediaUncheckedUpdateWithoutOrganizationAssetInput>
 }
 
 export type MediaCreateNestedOneWithoutProfileOfInput = {
@@ -750,22 +806,6 @@ export type MediaUncheckedUpdateManyWithoutUploadedByNestedInput = {
   deleteMany?: Prisma.MediaScalarWhereInput | Prisma.MediaScalarWhereInput[]
 }
 
-export type MediaCreateNestedOneWithoutClientLogoOfInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutClientLogoOfInput, Prisma.MediaUncheckedCreateWithoutClientLogoOfInput>
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutClientLogoOfInput
-  connect?: Prisma.MediaWhereUniqueInput
-}
-
-export type MediaUpdateOneWithoutClientLogoOfNestedInput = {
-  create?: Prisma.XOR<Prisma.MediaCreateWithoutClientLogoOfInput, Prisma.MediaUncheckedCreateWithoutClientLogoOfInput>
-  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutClientLogoOfInput
-  upsert?: Prisma.MediaUpsertWithoutClientLogoOfInput
-  disconnect?: Prisma.MediaWhereInput | boolean
-  delete?: Prisma.MediaWhereInput | boolean
-  connect?: Prisma.MediaWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaUpdateToOneWithWhereWithoutClientLogoOfInput, Prisma.MediaUpdateWithoutClientLogoOfInput>, Prisma.MediaUncheckedUpdateWithoutClientLogoOfInput>
-}
-
 export type EnumMediaStorageProviderFieldUpdateOperationsInput = {
   set?: $Enums.MediaStorageProvider
 }
@@ -824,6 +864,228 @@ export type MediaUpdateOneWithoutLeaveRequestsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MediaUpdateToOneWithWhereWithoutLeaveRequestsInput, Prisma.MediaUpdateWithoutLeaveRequestsInput>, Prisma.MediaUncheckedUpdateWithoutLeaveRequestsInput>
 }
 
+export type MediaCreateNestedOneWithoutCatalogAttachmentInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutCatalogAttachmentInput, Prisma.MediaUncheckedCreateWithoutCatalogAttachmentInput>
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutCatalogAttachmentInput
+  connect?: Prisma.MediaWhereUniqueInput
+}
+
+export type MediaUpdateOneRequiredWithoutCatalogAttachmentNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutCatalogAttachmentInput, Prisma.MediaUncheckedCreateWithoutCatalogAttachmentInput>
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutCatalogAttachmentInput
+  upsert?: Prisma.MediaUpsertWithoutCatalogAttachmentInput
+  connect?: Prisma.MediaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaUpdateToOneWithWhereWithoutCatalogAttachmentInput, Prisma.MediaUpdateWithoutCatalogAttachmentInput>, Prisma.MediaUncheckedUpdateWithoutCatalogAttachmentInput>
+}
+
+export type MediaCreateNestedOneWithoutCommercialAttachmentsInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutCommercialAttachmentsInput, Prisma.MediaUncheckedCreateWithoutCommercialAttachmentsInput>
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutCommercialAttachmentsInput
+  connect?: Prisma.MediaWhereUniqueInput
+}
+
+export type MediaUpdateOneRequiredWithoutCommercialAttachmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutCommercialAttachmentsInput, Prisma.MediaUncheckedCreateWithoutCommercialAttachmentsInput>
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutCommercialAttachmentsInput
+  upsert?: Prisma.MediaUpsertWithoutCommercialAttachmentsInput
+  connect?: Prisma.MediaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaUpdateToOneWithWhereWithoutCommercialAttachmentsInput, Prisma.MediaUpdateWithoutCommercialAttachmentsInput>, Prisma.MediaUncheckedUpdateWithoutCommercialAttachmentsInput>
+}
+
+export type MediaCreateNestedOneWithoutProjectDocumentInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutProjectDocumentInput, Prisma.MediaUncheckedCreateWithoutProjectDocumentInput>
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutProjectDocumentInput
+  connect?: Prisma.MediaWhereUniqueInput
+}
+
+export type MediaUpdateOneRequiredWithoutProjectDocumentNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutProjectDocumentInput, Prisma.MediaUncheckedCreateWithoutProjectDocumentInput>
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutProjectDocumentInput
+  upsert?: Prisma.MediaUpsertWithoutProjectDocumentInput
+  connect?: Prisma.MediaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaUpdateToOneWithWhereWithoutProjectDocumentInput, Prisma.MediaUpdateWithoutProjectDocumentInput>, Prisma.MediaUncheckedUpdateWithoutProjectDocumentInput>
+}
+
+export type MediaCreateNestedOneWithoutTrainingDocumentInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutTrainingDocumentInput, Prisma.MediaUncheckedCreateWithoutTrainingDocumentInput>
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutTrainingDocumentInput
+  connect?: Prisma.MediaWhereUniqueInput
+}
+
+export type MediaUpdateOneRequiredWithoutTrainingDocumentNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutTrainingDocumentInput, Prisma.MediaUncheckedCreateWithoutTrainingDocumentInput>
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutTrainingDocumentInput
+  upsert?: Prisma.MediaUpsertWithoutTrainingDocumentInput
+  connect?: Prisma.MediaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaUpdateToOneWithWhereWithoutTrainingDocumentInput, Prisma.MediaUpdateWithoutTrainingDocumentInput>, Prisma.MediaUncheckedUpdateWithoutTrainingDocumentInput>
+}
+
+export type MediaCreateNestedOneWithoutPaymentEvidenceInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutPaymentEvidenceInput, Prisma.MediaUncheckedCreateWithoutPaymentEvidenceInput>
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutPaymentEvidenceInput
+  connect?: Prisma.MediaWhereUniqueInput
+}
+
+export type MediaUpdateOneWithoutPaymentEvidenceNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutPaymentEvidenceInput, Prisma.MediaUncheckedCreateWithoutPaymentEvidenceInput>
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutPaymentEvidenceInput
+  upsert?: Prisma.MediaUpsertWithoutPaymentEvidenceInput
+  disconnect?: Prisma.MediaWhereInput | boolean
+  delete?: Prisma.MediaWhereInput | boolean
+  connect?: Prisma.MediaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaUpdateToOneWithWhereWithoutPaymentEvidenceInput, Prisma.MediaUpdateWithoutPaymentEvidenceInput>, Prisma.MediaUncheckedUpdateWithoutPaymentEvidenceInput>
+}
+
+export type MediaCreateNestedOneWithoutSupportAttachmentInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutSupportAttachmentInput, Prisma.MediaUncheckedCreateWithoutSupportAttachmentInput>
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutSupportAttachmentInput
+  connect?: Prisma.MediaWhereUniqueInput
+}
+
+export type MediaUpdateOneRequiredWithoutSupportAttachmentNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaCreateWithoutSupportAttachmentInput, Prisma.MediaUncheckedCreateWithoutSupportAttachmentInput>
+  connectOrCreate?: Prisma.MediaCreateOrConnectWithoutSupportAttachmentInput
+  upsert?: Prisma.MediaUpsertWithoutSupportAttachmentInput
+  connect?: Prisma.MediaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaUpdateToOneWithWhereWithoutSupportAttachmentInput, Prisma.MediaUpdateWithoutSupportAttachmentInput>, Prisma.MediaUncheckedUpdateWithoutSupportAttachmentInput>
+}
+
+export type MediaCreateWithoutOrganizationAssetInput = {
+  id?: string
+  originalName: string
+  storedName: string
+  storageProvider?: $Enums.MediaStorageProvider
+  storageKey: string
+  fileUrl?: string | null
+  mimeType: string
+  fileSizeBytes: bigint | number
+  mediaType: $Enums.MediaType
+  visibility?: $Enums.MediaVisibility
+  status?: $Enums.MediaStatus
+  checksumSha256?: string | null
+  scanStatus?: $Enums.MediaScanStatus
+  scanDetails?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentCreateNestedOneWithoutMediaInput
+  paymentEvidence?: Prisma.PaymentRecordCreateNestedManyWithoutEvidenceMediaInput
+  trainingDocument?: Prisma.TrainingDocumentCreateNestedOneWithoutMediaInput
+  projectDocument?: Prisma.ProjectDocumentCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentCreateNestedManyWithoutMediaInput
+  uploadedBy?: Prisma.UserCreateNestedOneWithoutUploadedMediaInput
+  profileOf?: Prisma.UserCreateNestedOneWithoutProfileMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentCreateNestedOneWithoutMediaInput
+  attachments?: Prisma.MediaAttachmentCreateNestedManyWithoutMediaInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutAttachmentMediaInput
+}
+
+export type MediaUncheckedCreateWithoutOrganizationAssetInput = {
+  id?: string
+  originalName: string
+  storedName: string
+  storageProvider?: $Enums.MediaStorageProvider
+  storageKey: string
+  fileUrl?: string | null
+  mimeType: string
+  fileSizeBytes: bigint | number
+  mediaType: $Enums.MediaType
+  visibility?: $Enums.MediaVisibility
+  status?: $Enums.MediaStatus
+  uploadedById?: string | null
+  checksumSha256?: string | null
+  scanStatus?: $Enums.MediaScanStatus
+  scanDetails?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  paymentEvidence?: Prisma.PaymentRecordUncheckedCreateNestedManyWithoutEvidenceMediaInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedCreateNestedOneWithoutMediaInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedCreateNestedManyWithoutMediaInput
+  profileOf?: Prisma.UserUncheckedCreateNestedOneWithoutProfileMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  attachments?: Prisma.MediaAttachmentUncheckedCreateNestedManyWithoutMediaInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutAttachmentMediaInput
+}
+
+export type MediaCreateOrConnectWithoutOrganizationAssetInput = {
+  where: Prisma.MediaWhereUniqueInput
+  create: Prisma.XOR<Prisma.MediaCreateWithoutOrganizationAssetInput, Prisma.MediaUncheckedCreateWithoutOrganizationAssetInput>
+}
+
+export type MediaUpsertWithoutOrganizationAssetInput = {
+  update: Prisma.XOR<Prisma.MediaUpdateWithoutOrganizationAssetInput, Prisma.MediaUncheckedUpdateWithoutOrganizationAssetInput>
+  create: Prisma.XOR<Prisma.MediaCreateWithoutOrganizationAssetInput, Prisma.MediaUncheckedCreateWithoutOrganizationAssetInput>
+  where?: Prisma.MediaWhereInput
+}
+
+export type MediaUpdateToOneWithWhereWithoutOrganizationAssetInput = {
+  where?: Prisma.MediaWhereInput
+  data: Prisma.XOR<Prisma.MediaUpdateWithoutOrganizationAssetInput, Prisma.MediaUncheckedUpdateWithoutOrganizationAssetInput>
+}
+
+export type MediaUpdateWithoutOrganizationAssetInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  storedName?: Prisma.StringFieldUpdateOperationsInput | string
+  storageProvider?: Prisma.EnumMediaStorageProviderFieldUpdateOperationsInput | $Enums.MediaStorageProvider
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  mediaType?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
+  visibility?: Prisma.EnumMediaVisibilityFieldUpdateOperationsInput | $Enums.MediaVisibility
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanStatus?: Prisma.EnumMediaScanStatusFieldUpdateOperationsInput | $Enums.MediaScanStatus
+  scanDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUpdateOneWithoutMediaNestedInput
+  paymentEvidence?: Prisma.PaymentRecordUpdateManyWithoutEvidenceMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUpdateOneWithoutMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUpdateManyWithoutMediaNestedInput
+  uploadedBy?: Prisma.UserUpdateOneWithoutUploadedMediaNestedInput
+  profileOf?: Prisma.UserUpdateOneWithoutProfileMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUpdateOneWithoutMediaNestedInput
+  attachments?: Prisma.MediaAttachmentUpdateManyWithoutMediaNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutAttachmentMediaNestedInput
+}
+
+export type MediaUncheckedUpdateWithoutOrganizationAssetInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  storedName?: Prisma.StringFieldUpdateOperationsInput | string
+  storageProvider?: Prisma.EnumMediaStorageProviderFieldUpdateOperationsInput | $Enums.MediaStorageProvider
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  mediaType?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
+  visibility?: Prisma.EnumMediaVisibilityFieldUpdateOperationsInput | $Enums.MediaVisibility
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanStatus?: Prisma.EnumMediaScanStatusFieldUpdateOperationsInput | $Enums.MediaScanStatus
+  scanDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  paymentEvidence?: Prisma.PaymentRecordUncheckedUpdateManyWithoutEvidenceMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedUpdateManyWithoutMediaNestedInput
+  profileOf?: Prisma.UserUncheckedUpdateOneWithoutProfileMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  attachments?: Prisma.MediaAttachmentUncheckedUpdateManyWithoutMediaNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutAttachmentMediaNestedInput
+}
+
 export type MediaCreateWithoutProfileOfInput = {
   id?: string
   originalName: string
@@ -842,8 +1104,14 @@ export type MediaCreateWithoutProfileOfInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentCreateNestedOneWithoutMediaInput
+  paymentEvidence?: Prisma.PaymentRecordCreateNestedManyWithoutEvidenceMediaInput
+  trainingDocument?: Prisma.TrainingDocumentCreateNestedOneWithoutMediaInput
+  projectDocument?: Prisma.ProjectDocumentCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentCreateNestedManyWithoutMediaInput
   uploadedBy?: Prisma.UserCreateNestedOneWithoutUploadedMediaInput
-  clientLogoOf?: Prisma.ClientProfileCreateNestedOneWithoutLogoMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentCreateNestedOneWithoutMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetCreateNestedOneWithoutMediaInput
   attachments?: Prisma.MediaAttachmentCreateNestedManyWithoutMediaInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutAttachmentMediaInput
 }
@@ -867,7 +1135,13 @@ export type MediaUncheckedCreateWithoutProfileOfInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  clientLogoOf?: Prisma.ClientProfileUncheckedCreateNestedOneWithoutLogoMediaInput
+  supportAttachment?: Prisma.SupportAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  paymentEvidence?: Prisma.PaymentRecordUncheckedCreateNestedManyWithoutEvidenceMediaInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedCreateNestedOneWithoutMediaInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedCreateNestedManyWithoutMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedCreateNestedOneWithoutMediaInput
   attachments?: Prisma.MediaAttachmentUncheckedCreateNestedManyWithoutMediaInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutAttachmentMediaInput
 }
@@ -895,8 +1169,14 @@ export type MediaCreateWithoutUploadedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentCreateNestedOneWithoutMediaInput
+  paymentEvidence?: Prisma.PaymentRecordCreateNestedManyWithoutEvidenceMediaInput
+  trainingDocument?: Prisma.TrainingDocumentCreateNestedOneWithoutMediaInput
+  projectDocument?: Prisma.ProjectDocumentCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentCreateNestedManyWithoutMediaInput
   profileOf?: Prisma.UserCreateNestedOneWithoutProfileMediaInput
-  clientLogoOf?: Prisma.ClientProfileCreateNestedOneWithoutLogoMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentCreateNestedOneWithoutMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetCreateNestedOneWithoutMediaInput
   attachments?: Prisma.MediaAttachmentCreateNestedManyWithoutMediaInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutAttachmentMediaInput
 }
@@ -919,8 +1199,14 @@ export type MediaUncheckedCreateWithoutUploadedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  paymentEvidence?: Prisma.PaymentRecordUncheckedCreateNestedManyWithoutEvidenceMediaInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedCreateNestedOneWithoutMediaInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedCreateNestedManyWithoutMediaInput
   profileOf?: Prisma.UserUncheckedCreateNestedOneWithoutProfileMediaInput
-  clientLogoOf?: Prisma.ClientProfileUncheckedCreateNestedOneWithoutLogoMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedCreateNestedOneWithoutMediaInput
   attachments?: Prisma.MediaAttachmentUncheckedCreateNestedManyWithoutMediaInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutAttachmentMediaInput
 }
@@ -964,8 +1250,14 @@ export type MediaUpdateWithoutProfileOfInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUpdateOneWithoutMediaNestedInput
+  paymentEvidence?: Prisma.PaymentRecordUpdateManyWithoutEvidenceMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUpdateOneWithoutMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUpdateManyWithoutMediaNestedInput
   uploadedBy?: Prisma.UserUpdateOneWithoutUploadedMediaNestedInput
-  clientLogoOf?: Prisma.ClientProfileUpdateOneWithoutLogoMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUpdateOneWithoutMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUpdateOneWithoutMediaNestedInput
   attachments?: Prisma.MediaAttachmentUpdateManyWithoutMediaNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutAttachmentMediaNestedInput
 }
@@ -989,7 +1281,13 @@ export type MediaUncheckedUpdateWithoutProfileOfInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  clientLogoOf?: Prisma.ClientProfileUncheckedUpdateOneWithoutLogoMediaNestedInput
+  supportAttachment?: Prisma.SupportAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  paymentEvidence?: Prisma.PaymentRecordUncheckedUpdateManyWithoutEvidenceMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedUpdateManyWithoutMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedUpdateOneWithoutMediaNestedInput
   attachments?: Prisma.MediaAttachmentUncheckedUpdateManyWithoutMediaNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutAttachmentMediaNestedInput
 }
@@ -1034,118 +1332,6 @@ export type MediaScalarWhereInput = {
   deletedAt?: Prisma.DateTimeNullableFilter<"Media"> | Date | string | null
 }
 
-export type MediaCreateWithoutClientLogoOfInput = {
-  id?: string
-  originalName: string
-  storedName: string
-  storageProvider?: $Enums.MediaStorageProvider
-  storageKey: string
-  fileUrl?: string | null
-  mimeType: string
-  fileSizeBytes: bigint | number
-  mediaType: $Enums.MediaType
-  visibility?: $Enums.MediaVisibility
-  status?: $Enums.MediaStatus
-  checksumSha256?: string | null
-  scanStatus?: $Enums.MediaScanStatus
-  scanDetails?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  uploadedBy?: Prisma.UserCreateNestedOneWithoutUploadedMediaInput
-  profileOf?: Prisma.UserCreateNestedOneWithoutProfileMediaInput
-  attachments?: Prisma.MediaAttachmentCreateNestedManyWithoutMediaInput
-  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutAttachmentMediaInput
-}
-
-export type MediaUncheckedCreateWithoutClientLogoOfInput = {
-  id?: string
-  originalName: string
-  storedName: string
-  storageProvider?: $Enums.MediaStorageProvider
-  storageKey: string
-  fileUrl?: string | null
-  mimeType: string
-  fileSizeBytes: bigint | number
-  mediaType: $Enums.MediaType
-  visibility?: $Enums.MediaVisibility
-  status?: $Enums.MediaStatus
-  uploadedById?: string | null
-  checksumSha256?: string | null
-  scanStatus?: $Enums.MediaScanStatus
-  scanDetails?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  profileOf?: Prisma.UserUncheckedCreateNestedOneWithoutProfileMediaInput
-  attachments?: Prisma.MediaAttachmentUncheckedCreateNestedManyWithoutMediaInput
-  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutAttachmentMediaInput
-}
-
-export type MediaCreateOrConnectWithoutClientLogoOfInput = {
-  where: Prisma.MediaWhereUniqueInput
-  create: Prisma.XOR<Prisma.MediaCreateWithoutClientLogoOfInput, Prisma.MediaUncheckedCreateWithoutClientLogoOfInput>
-}
-
-export type MediaUpsertWithoutClientLogoOfInput = {
-  update: Prisma.XOR<Prisma.MediaUpdateWithoutClientLogoOfInput, Prisma.MediaUncheckedUpdateWithoutClientLogoOfInput>
-  create: Prisma.XOR<Prisma.MediaCreateWithoutClientLogoOfInput, Prisma.MediaUncheckedCreateWithoutClientLogoOfInput>
-  where?: Prisma.MediaWhereInput
-}
-
-export type MediaUpdateToOneWithWhereWithoutClientLogoOfInput = {
-  where?: Prisma.MediaWhereInput
-  data: Prisma.XOR<Prisma.MediaUpdateWithoutClientLogoOfInput, Prisma.MediaUncheckedUpdateWithoutClientLogoOfInput>
-}
-
-export type MediaUpdateWithoutClientLogoOfInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  originalName?: Prisma.StringFieldUpdateOperationsInput | string
-  storedName?: Prisma.StringFieldUpdateOperationsInput | string
-  storageProvider?: Prisma.EnumMediaStorageProviderFieldUpdateOperationsInput | $Enums.MediaStorageProvider
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
-  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
-  fileSizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  mediaType?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  visibility?: Prisma.EnumMediaVisibilityFieldUpdateOperationsInput | $Enums.MediaVisibility
-  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
-  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  scanStatus?: Prisma.EnumMediaScanStatusFieldUpdateOperationsInput | $Enums.MediaScanStatus
-  scanDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  uploadedBy?: Prisma.UserUpdateOneWithoutUploadedMediaNestedInput
-  profileOf?: Prisma.UserUpdateOneWithoutProfileMediaNestedInput
-  attachments?: Prisma.MediaAttachmentUpdateManyWithoutMediaNestedInput
-  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutAttachmentMediaNestedInput
-}
-
-export type MediaUncheckedUpdateWithoutClientLogoOfInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  originalName?: Prisma.StringFieldUpdateOperationsInput | string
-  storedName?: Prisma.StringFieldUpdateOperationsInput | string
-  storageProvider?: Prisma.EnumMediaStorageProviderFieldUpdateOperationsInput | $Enums.MediaStorageProvider
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
-  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
-  fileSizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  mediaType?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
-  visibility?: Prisma.EnumMediaVisibilityFieldUpdateOperationsInput | $Enums.MediaVisibility
-  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
-  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  scanStatus?: Prisma.EnumMediaScanStatusFieldUpdateOperationsInput | $Enums.MediaScanStatus
-  scanDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  profileOf?: Prisma.UserUncheckedUpdateOneWithoutProfileMediaNestedInput
-  attachments?: Prisma.MediaAttachmentUncheckedUpdateManyWithoutMediaNestedInput
-  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutAttachmentMediaNestedInput
-}
-
 export type MediaCreateWithoutAttachmentsInput = {
   id?: string
   originalName: string
@@ -1164,9 +1350,15 @@ export type MediaCreateWithoutAttachmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentCreateNestedOneWithoutMediaInput
+  paymentEvidence?: Prisma.PaymentRecordCreateNestedManyWithoutEvidenceMediaInput
+  trainingDocument?: Prisma.TrainingDocumentCreateNestedOneWithoutMediaInput
+  projectDocument?: Prisma.ProjectDocumentCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentCreateNestedManyWithoutMediaInput
   uploadedBy?: Prisma.UserCreateNestedOneWithoutUploadedMediaInput
   profileOf?: Prisma.UserCreateNestedOneWithoutProfileMediaInput
-  clientLogoOf?: Prisma.ClientProfileCreateNestedOneWithoutLogoMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentCreateNestedOneWithoutMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetCreateNestedOneWithoutMediaInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutAttachmentMediaInput
 }
 
@@ -1189,8 +1381,14 @@ export type MediaUncheckedCreateWithoutAttachmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  paymentEvidence?: Prisma.PaymentRecordUncheckedCreateNestedManyWithoutEvidenceMediaInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedCreateNestedOneWithoutMediaInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedCreateNestedManyWithoutMediaInput
   profileOf?: Prisma.UserUncheckedCreateNestedOneWithoutProfileMediaInput
-  clientLogoOf?: Prisma.ClientProfileUncheckedCreateNestedOneWithoutLogoMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedCreateNestedOneWithoutMediaInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutAttachmentMediaInput
 }
 
@@ -1228,9 +1426,15 @@ export type MediaUpdateWithoutAttachmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUpdateOneWithoutMediaNestedInput
+  paymentEvidence?: Prisma.PaymentRecordUpdateManyWithoutEvidenceMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUpdateOneWithoutMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUpdateManyWithoutMediaNestedInput
   uploadedBy?: Prisma.UserUpdateOneWithoutUploadedMediaNestedInput
   profileOf?: Prisma.UserUpdateOneWithoutProfileMediaNestedInput
-  clientLogoOf?: Prisma.ClientProfileUpdateOneWithoutLogoMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUpdateOneWithoutMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUpdateOneWithoutMediaNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutAttachmentMediaNestedInput
 }
 
@@ -1253,8 +1457,14 @@ export type MediaUncheckedUpdateWithoutAttachmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  paymentEvidence?: Prisma.PaymentRecordUncheckedUpdateManyWithoutEvidenceMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedUpdateManyWithoutMediaNestedInput
   profileOf?: Prisma.UserUncheckedUpdateOneWithoutProfileMediaNestedInput
-  clientLogoOf?: Prisma.ClientProfileUncheckedUpdateOneWithoutLogoMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedUpdateOneWithoutMediaNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutAttachmentMediaNestedInput
 }
 
@@ -1276,9 +1486,15 @@ export type MediaCreateWithoutLeaveRequestsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentCreateNestedOneWithoutMediaInput
+  paymentEvidence?: Prisma.PaymentRecordCreateNestedManyWithoutEvidenceMediaInput
+  trainingDocument?: Prisma.TrainingDocumentCreateNestedOneWithoutMediaInput
+  projectDocument?: Prisma.ProjectDocumentCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentCreateNestedManyWithoutMediaInput
   uploadedBy?: Prisma.UserCreateNestedOneWithoutUploadedMediaInput
   profileOf?: Prisma.UserCreateNestedOneWithoutProfileMediaInput
-  clientLogoOf?: Prisma.ClientProfileCreateNestedOneWithoutLogoMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentCreateNestedOneWithoutMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetCreateNestedOneWithoutMediaInput
   attachments?: Prisma.MediaAttachmentCreateNestedManyWithoutMediaInput
 }
 
@@ -1301,8 +1517,14 @@ export type MediaUncheckedCreateWithoutLeaveRequestsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  paymentEvidence?: Prisma.PaymentRecordUncheckedCreateNestedManyWithoutEvidenceMediaInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedCreateNestedOneWithoutMediaInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedCreateNestedManyWithoutMediaInput
   profileOf?: Prisma.UserUncheckedCreateNestedOneWithoutProfileMediaInput
-  clientLogoOf?: Prisma.ClientProfileUncheckedCreateNestedOneWithoutLogoMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedCreateNestedOneWithoutMediaInput
   attachments?: Prisma.MediaAttachmentUncheckedCreateNestedManyWithoutMediaInput
 }
 
@@ -1340,9 +1562,15 @@ export type MediaUpdateWithoutLeaveRequestsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUpdateOneWithoutMediaNestedInput
+  paymentEvidence?: Prisma.PaymentRecordUpdateManyWithoutEvidenceMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUpdateOneWithoutMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUpdateManyWithoutMediaNestedInput
   uploadedBy?: Prisma.UserUpdateOneWithoutUploadedMediaNestedInput
   profileOf?: Prisma.UserUpdateOneWithoutProfileMediaNestedInput
-  clientLogoOf?: Prisma.ClientProfileUpdateOneWithoutLogoMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUpdateOneWithoutMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUpdateOneWithoutMediaNestedInput
   attachments?: Prisma.MediaAttachmentUpdateManyWithoutMediaNestedInput
 }
 
@@ -1365,9 +1593,831 @@ export type MediaUncheckedUpdateWithoutLeaveRequestsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  paymentEvidence?: Prisma.PaymentRecordUncheckedUpdateManyWithoutEvidenceMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedUpdateManyWithoutMediaNestedInput
   profileOf?: Prisma.UserUncheckedUpdateOneWithoutProfileMediaNestedInput
-  clientLogoOf?: Prisma.ClientProfileUncheckedUpdateOneWithoutLogoMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedUpdateOneWithoutMediaNestedInput
   attachments?: Prisma.MediaAttachmentUncheckedUpdateManyWithoutMediaNestedInput
+}
+
+export type MediaCreateWithoutCatalogAttachmentInput = {
+  id?: string
+  originalName: string
+  storedName: string
+  storageProvider?: $Enums.MediaStorageProvider
+  storageKey: string
+  fileUrl?: string | null
+  mimeType: string
+  fileSizeBytes: bigint | number
+  mediaType: $Enums.MediaType
+  visibility?: $Enums.MediaVisibility
+  status?: $Enums.MediaStatus
+  checksumSha256?: string | null
+  scanStatus?: $Enums.MediaScanStatus
+  scanDetails?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentCreateNestedOneWithoutMediaInput
+  paymentEvidence?: Prisma.PaymentRecordCreateNestedManyWithoutEvidenceMediaInput
+  trainingDocument?: Prisma.TrainingDocumentCreateNestedOneWithoutMediaInput
+  projectDocument?: Prisma.ProjectDocumentCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentCreateNestedManyWithoutMediaInput
+  uploadedBy?: Prisma.UserCreateNestedOneWithoutUploadedMediaInput
+  profileOf?: Prisma.UserCreateNestedOneWithoutProfileMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetCreateNestedOneWithoutMediaInput
+  attachments?: Prisma.MediaAttachmentCreateNestedManyWithoutMediaInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutAttachmentMediaInput
+}
+
+export type MediaUncheckedCreateWithoutCatalogAttachmentInput = {
+  id?: string
+  originalName: string
+  storedName: string
+  storageProvider?: $Enums.MediaStorageProvider
+  storageKey: string
+  fileUrl?: string | null
+  mimeType: string
+  fileSizeBytes: bigint | number
+  mediaType: $Enums.MediaType
+  visibility?: $Enums.MediaVisibility
+  status?: $Enums.MediaStatus
+  uploadedById?: string | null
+  checksumSha256?: string | null
+  scanStatus?: $Enums.MediaScanStatus
+  scanDetails?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  paymentEvidence?: Prisma.PaymentRecordUncheckedCreateNestedManyWithoutEvidenceMediaInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedCreateNestedOneWithoutMediaInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedCreateNestedManyWithoutMediaInput
+  profileOf?: Prisma.UserUncheckedCreateNestedOneWithoutProfileMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedCreateNestedOneWithoutMediaInput
+  attachments?: Prisma.MediaAttachmentUncheckedCreateNestedManyWithoutMediaInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutAttachmentMediaInput
+}
+
+export type MediaCreateOrConnectWithoutCatalogAttachmentInput = {
+  where: Prisma.MediaWhereUniqueInput
+  create: Prisma.XOR<Prisma.MediaCreateWithoutCatalogAttachmentInput, Prisma.MediaUncheckedCreateWithoutCatalogAttachmentInput>
+}
+
+export type MediaUpsertWithoutCatalogAttachmentInput = {
+  update: Prisma.XOR<Prisma.MediaUpdateWithoutCatalogAttachmentInput, Prisma.MediaUncheckedUpdateWithoutCatalogAttachmentInput>
+  create: Prisma.XOR<Prisma.MediaCreateWithoutCatalogAttachmentInput, Prisma.MediaUncheckedCreateWithoutCatalogAttachmentInput>
+  where?: Prisma.MediaWhereInput
+}
+
+export type MediaUpdateToOneWithWhereWithoutCatalogAttachmentInput = {
+  where?: Prisma.MediaWhereInput
+  data: Prisma.XOR<Prisma.MediaUpdateWithoutCatalogAttachmentInput, Prisma.MediaUncheckedUpdateWithoutCatalogAttachmentInput>
+}
+
+export type MediaUpdateWithoutCatalogAttachmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  storedName?: Prisma.StringFieldUpdateOperationsInput | string
+  storageProvider?: Prisma.EnumMediaStorageProviderFieldUpdateOperationsInput | $Enums.MediaStorageProvider
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  mediaType?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
+  visibility?: Prisma.EnumMediaVisibilityFieldUpdateOperationsInput | $Enums.MediaVisibility
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanStatus?: Prisma.EnumMediaScanStatusFieldUpdateOperationsInput | $Enums.MediaScanStatus
+  scanDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUpdateOneWithoutMediaNestedInput
+  paymentEvidence?: Prisma.PaymentRecordUpdateManyWithoutEvidenceMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUpdateOneWithoutMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUpdateManyWithoutMediaNestedInput
+  uploadedBy?: Prisma.UserUpdateOneWithoutUploadedMediaNestedInput
+  profileOf?: Prisma.UserUpdateOneWithoutProfileMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUpdateOneWithoutMediaNestedInput
+  attachments?: Prisma.MediaAttachmentUpdateManyWithoutMediaNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutAttachmentMediaNestedInput
+}
+
+export type MediaUncheckedUpdateWithoutCatalogAttachmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  storedName?: Prisma.StringFieldUpdateOperationsInput | string
+  storageProvider?: Prisma.EnumMediaStorageProviderFieldUpdateOperationsInput | $Enums.MediaStorageProvider
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  mediaType?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
+  visibility?: Prisma.EnumMediaVisibilityFieldUpdateOperationsInput | $Enums.MediaVisibility
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanStatus?: Prisma.EnumMediaScanStatusFieldUpdateOperationsInput | $Enums.MediaScanStatus
+  scanDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  paymentEvidence?: Prisma.PaymentRecordUncheckedUpdateManyWithoutEvidenceMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedUpdateManyWithoutMediaNestedInput
+  profileOf?: Prisma.UserUncheckedUpdateOneWithoutProfileMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedUpdateOneWithoutMediaNestedInput
+  attachments?: Prisma.MediaAttachmentUncheckedUpdateManyWithoutMediaNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutAttachmentMediaNestedInput
+}
+
+export type MediaCreateWithoutCommercialAttachmentsInput = {
+  id?: string
+  originalName: string
+  storedName: string
+  storageProvider?: $Enums.MediaStorageProvider
+  storageKey: string
+  fileUrl?: string | null
+  mimeType: string
+  fileSizeBytes: bigint | number
+  mediaType: $Enums.MediaType
+  visibility?: $Enums.MediaVisibility
+  status?: $Enums.MediaStatus
+  checksumSha256?: string | null
+  scanStatus?: $Enums.MediaScanStatus
+  scanDetails?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentCreateNestedOneWithoutMediaInput
+  paymentEvidence?: Prisma.PaymentRecordCreateNestedManyWithoutEvidenceMediaInput
+  trainingDocument?: Prisma.TrainingDocumentCreateNestedOneWithoutMediaInput
+  projectDocument?: Prisma.ProjectDocumentCreateNestedOneWithoutMediaInput
+  uploadedBy?: Prisma.UserCreateNestedOneWithoutUploadedMediaInput
+  profileOf?: Prisma.UserCreateNestedOneWithoutProfileMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentCreateNestedOneWithoutMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetCreateNestedOneWithoutMediaInput
+  attachments?: Prisma.MediaAttachmentCreateNestedManyWithoutMediaInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutAttachmentMediaInput
+}
+
+export type MediaUncheckedCreateWithoutCommercialAttachmentsInput = {
+  id?: string
+  originalName: string
+  storedName: string
+  storageProvider?: $Enums.MediaStorageProvider
+  storageKey: string
+  fileUrl?: string | null
+  mimeType: string
+  fileSizeBytes: bigint | number
+  mediaType: $Enums.MediaType
+  visibility?: $Enums.MediaVisibility
+  status?: $Enums.MediaStatus
+  uploadedById?: string | null
+  checksumSha256?: string | null
+  scanStatus?: $Enums.MediaScanStatus
+  scanDetails?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  paymentEvidence?: Prisma.PaymentRecordUncheckedCreateNestedManyWithoutEvidenceMediaInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedCreateNestedOneWithoutMediaInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedCreateNestedOneWithoutMediaInput
+  profileOf?: Prisma.UserUncheckedCreateNestedOneWithoutProfileMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedCreateNestedOneWithoutMediaInput
+  attachments?: Prisma.MediaAttachmentUncheckedCreateNestedManyWithoutMediaInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutAttachmentMediaInput
+}
+
+export type MediaCreateOrConnectWithoutCommercialAttachmentsInput = {
+  where: Prisma.MediaWhereUniqueInput
+  create: Prisma.XOR<Prisma.MediaCreateWithoutCommercialAttachmentsInput, Prisma.MediaUncheckedCreateWithoutCommercialAttachmentsInput>
+}
+
+export type MediaUpsertWithoutCommercialAttachmentsInput = {
+  update: Prisma.XOR<Prisma.MediaUpdateWithoutCommercialAttachmentsInput, Prisma.MediaUncheckedUpdateWithoutCommercialAttachmentsInput>
+  create: Prisma.XOR<Prisma.MediaCreateWithoutCommercialAttachmentsInput, Prisma.MediaUncheckedCreateWithoutCommercialAttachmentsInput>
+  where?: Prisma.MediaWhereInput
+}
+
+export type MediaUpdateToOneWithWhereWithoutCommercialAttachmentsInput = {
+  where?: Prisma.MediaWhereInput
+  data: Prisma.XOR<Prisma.MediaUpdateWithoutCommercialAttachmentsInput, Prisma.MediaUncheckedUpdateWithoutCommercialAttachmentsInput>
+}
+
+export type MediaUpdateWithoutCommercialAttachmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  storedName?: Prisma.StringFieldUpdateOperationsInput | string
+  storageProvider?: Prisma.EnumMediaStorageProviderFieldUpdateOperationsInput | $Enums.MediaStorageProvider
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  mediaType?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
+  visibility?: Prisma.EnumMediaVisibilityFieldUpdateOperationsInput | $Enums.MediaVisibility
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanStatus?: Prisma.EnumMediaScanStatusFieldUpdateOperationsInput | $Enums.MediaScanStatus
+  scanDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUpdateOneWithoutMediaNestedInput
+  paymentEvidence?: Prisma.PaymentRecordUpdateManyWithoutEvidenceMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUpdateOneWithoutMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUpdateOneWithoutMediaNestedInput
+  uploadedBy?: Prisma.UserUpdateOneWithoutUploadedMediaNestedInput
+  profileOf?: Prisma.UserUpdateOneWithoutProfileMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUpdateOneWithoutMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUpdateOneWithoutMediaNestedInput
+  attachments?: Prisma.MediaAttachmentUpdateManyWithoutMediaNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutAttachmentMediaNestedInput
+}
+
+export type MediaUncheckedUpdateWithoutCommercialAttachmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  storedName?: Prisma.StringFieldUpdateOperationsInput | string
+  storageProvider?: Prisma.EnumMediaStorageProviderFieldUpdateOperationsInput | $Enums.MediaStorageProvider
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  mediaType?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
+  visibility?: Prisma.EnumMediaVisibilityFieldUpdateOperationsInput | $Enums.MediaVisibility
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanStatus?: Prisma.EnumMediaScanStatusFieldUpdateOperationsInput | $Enums.MediaScanStatus
+  scanDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  paymentEvidence?: Prisma.PaymentRecordUncheckedUpdateManyWithoutEvidenceMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  profileOf?: Prisma.UserUncheckedUpdateOneWithoutProfileMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedUpdateOneWithoutMediaNestedInput
+  attachments?: Prisma.MediaAttachmentUncheckedUpdateManyWithoutMediaNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutAttachmentMediaNestedInput
+}
+
+export type MediaCreateWithoutProjectDocumentInput = {
+  id?: string
+  originalName: string
+  storedName: string
+  storageProvider?: $Enums.MediaStorageProvider
+  storageKey: string
+  fileUrl?: string | null
+  mimeType: string
+  fileSizeBytes: bigint | number
+  mediaType: $Enums.MediaType
+  visibility?: $Enums.MediaVisibility
+  status?: $Enums.MediaStatus
+  checksumSha256?: string | null
+  scanStatus?: $Enums.MediaScanStatus
+  scanDetails?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentCreateNestedOneWithoutMediaInput
+  paymentEvidence?: Prisma.PaymentRecordCreateNestedManyWithoutEvidenceMediaInput
+  trainingDocument?: Prisma.TrainingDocumentCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentCreateNestedManyWithoutMediaInput
+  uploadedBy?: Prisma.UserCreateNestedOneWithoutUploadedMediaInput
+  profileOf?: Prisma.UserCreateNestedOneWithoutProfileMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentCreateNestedOneWithoutMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetCreateNestedOneWithoutMediaInput
+  attachments?: Prisma.MediaAttachmentCreateNestedManyWithoutMediaInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutAttachmentMediaInput
+}
+
+export type MediaUncheckedCreateWithoutProjectDocumentInput = {
+  id?: string
+  originalName: string
+  storedName: string
+  storageProvider?: $Enums.MediaStorageProvider
+  storageKey: string
+  fileUrl?: string | null
+  mimeType: string
+  fileSizeBytes: bigint | number
+  mediaType: $Enums.MediaType
+  visibility?: $Enums.MediaVisibility
+  status?: $Enums.MediaStatus
+  uploadedById?: string | null
+  checksumSha256?: string | null
+  scanStatus?: $Enums.MediaScanStatus
+  scanDetails?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  paymentEvidence?: Prisma.PaymentRecordUncheckedCreateNestedManyWithoutEvidenceMediaInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedCreateNestedManyWithoutMediaInput
+  profileOf?: Prisma.UserUncheckedCreateNestedOneWithoutProfileMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedCreateNestedOneWithoutMediaInput
+  attachments?: Prisma.MediaAttachmentUncheckedCreateNestedManyWithoutMediaInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutAttachmentMediaInput
+}
+
+export type MediaCreateOrConnectWithoutProjectDocumentInput = {
+  where: Prisma.MediaWhereUniqueInput
+  create: Prisma.XOR<Prisma.MediaCreateWithoutProjectDocumentInput, Prisma.MediaUncheckedCreateWithoutProjectDocumentInput>
+}
+
+export type MediaUpsertWithoutProjectDocumentInput = {
+  update: Prisma.XOR<Prisma.MediaUpdateWithoutProjectDocumentInput, Prisma.MediaUncheckedUpdateWithoutProjectDocumentInput>
+  create: Prisma.XOR<Prisma.MediaCreateWithoutProjectDocumentInput, Prisma.MediaUncheckedCreateWithoutProjectDocumentInput>
+  where?: Prisma.MediaWhereInput
+}
+
+export type MediaUpdateToOneWithWhereWithoutProjectDocumentInput = {
+  where?: Prisma.MediaWhereInput
+  data: Prisma.XOR<Prisma.MediaUpdateWithoutProjectDocumentInput, Prisma.MediaUncheckedUpdateWithoutProjectDocumentInput>
+}
+
+export type MediaUpdateWithoutProjectDocumentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  storedName?: Prisma.StringFieldUpdateOperationsInput | string
+  storageProvider?: Prisma.EnumMediaStorageProviderFieldUpdateOperationsInput | $Enums.MediaStorageProvider
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  mediaType?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
+  visibility?: Prisma.EnumMediaVisibilityFieldUpdateOperationsInput | $Enums.MediaVisibility
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanStatus?: Prisma.EnumMediaScanStatusFieldUpdateOperationsInput | $Enums.MediaScanStatus
+  scanDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUpdateOneWithoutMediaNestedInput
+  paymentEvidence?: Prisma.PaymentRecordUpdateManyWithoutEvidenceMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUpdateManyWithoutMediaNestedInput
+  uploadedBy?: Prisma.UserUpdateOneWithoutUploadedMediaNestedInput
+  profileOf?: Prisma.UserUpdateOneWithoutProfileMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUpdateOneWithoutMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUpdateOneWithoutMediaNestedInput
+  attachments?: Prisma.MediaAttachmentUpdateManyWithoutMediaNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutAttachmentMediaNestedInput
+}
+
+export type MediaUncheckedUpdateWithoutProjectDocumentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  storedName?: Prisma.StringFieldUpdateOperationsInput | string
+  storageProvider?: Prisma.EnumMediaStorageProviderFieldUpdateOperationsInput | $Enums.MediaStorageProvider
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  mediaType?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
+  visibility?: Prisma.EnumMediaVisibilityFieldUpdateOperationsInput | $Enums.MediaVisibility
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanStatus?: Prisma.EnumMediaScanStatusFieldUpdateOperationsInput | $Enums.MediaScanStatus
+  scanDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  paymentEvidence?: Prisma.PaymentRecordUncheckedUpdateManyWithoutEvidenceMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedUpdateManyWithoutMediaNestedInput
+  profileOf?: Prisma.UserUncheckedUpdateOneWithoutProfileMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedUpdateOneWithoutMediaNestedInput
+  attachments?: Prisma.MediaAttachmentUncheckedUpdateManyWithoutMediaNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutAttachmentMediaNestedInput
+}
+
+export type MediaCreateWithoutTrainingDocumentInput = {
+  id?: string
+  originalName: string
+  storedName: string
+  storageProvider?: $Enums.MediaStorageProvider
+  storageKey: string
+  fileUrl?: string | null
+  mimeType: string
+  fileSizeBytes: bigint | number
+  mediaType: $Enums.MediaType
+  visibility?: $Enums.MediaVisibility
+  status?: $Enums.MediaStatus
+  checksumSha256?: string | null
+  scanStatus?: $Enums.MediaScanStatus
+  scanDetails?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentCreateNestedOneWithoutMediaInput
+  paymentEvidence?: Prisma.PaymentRecordCreateNestedManyWithoutEvidenceMediaInput
+  projectDocument?: Prisma.ProjectDocumentCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentCreateNestedManyWithoutMediaInput
+  uploadedBy?: Prisma.UserCreateNestedOneWithoutUploadedMediaInput
+  profileOf?: Prisma.UserCreateNestedOneWithoutProfileMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentCreateNestedOneWithoutMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetCreateNestedOneWithoutMediaInput
+  attachments?: Prisma.MediaAttachmentCreateNestedManyWithoutMediaInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutAttachmentMediaInput
+}
+
+export type MediaUncheckedCreateWithoutTrainingDocumentInput = {
+  id?: string
+  originalName: string
+  storedName: string
+  storageProvider?: $Enums.MediaStorageProvider
+  storageKey: string
+  fileUrl?: string | null
+  mimeType: string
+  fileSizeBytes: bigint | number
+  mediaType: $Enums.MediaType
+  visibility?: $Enums.MediaVisibility
+  status?: $Enums.MediaStatus
+  uploadedById?: string | null
+  checksumSha256?: string | null
+  scanStatus?: $Enums.MediaScanStatus
+  scanDetails?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  paymentEvidence?: Prisma.PaymentRecordUncheckedCreateNestedManyWithoutEvidenceMediaInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedCreateNestedManyWithoutMediaInput
+  profileOf?: Prisma.UserUncheckedCreateNestedOneWithoutProfileMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedCreateNestedOneWithoutMediaInput
+  attachments?: Prisma.MediaAttachmentUncheckedCreateNestedManyWithoutMediaInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutAttachmentMediaInput
+}
+
+export type MediaCreateOrConnectWithoutTrainingDocumentInput = {
+  where: Prisma.MediaWhereUniqueInput
+  create: Prisma.XOR<Prisma.MediaCreateWithoutTrainingDocumentInput, Prisma.MediaUncheckedCreateWithoutTrainingDocumentInput>
+}
+
+export type MediaUpsertWithoutTrainingDocumentInput = {
+  update: Prisma.XOR<Prisma.MediaUpdateWithoutTrainingDocumentInput, Prisma.MediaUncheckedUpdateWithoutTrainingDocumentInput>
+  create: Prisma.XOR<Prisma.MediaCreateWithoutTrainingDocumentInput, Prisma.MediaUncheckedCreateWithoutTrainingDocumentInput>
+  where?: Prisma.MediaWhereInput
+}
+
+export type MediaUpdateToOneWithWhereWithoutTrainingDocumentInput = {
+  where?: Prisma.MediaWhereInput
+  data: Prisma.XOR<Prisma.MediaUpdateWithoutTrainingDocumentInput, Prisma.MediaUncheckedUpdateWithoutTrainingDocumentInput>
+}
+
+export type MediaUpdateWithoutTrainingDocumentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  storedName?: Prisma.StringFieldUpdateOperationsInput | string
+  storageProvider?: Prisma.EnumMediaStorageProviderFieldUpdateOperationsInput | $Enums.MediaStorageProvider
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  mediaType?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
+  visibility?: Prisma.EnumMediaVisibilityFieldUpdateOperationsInput | $Enums.MediaVisibility
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanStatus?: Prisma.EnumMediaScanStatusFieldUpdateOperationsInput | $Enums.MediaScanStatus
+  scanDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUpdateOneWithoutMediaNestedInput
+  paymentEvidence?: Prisma.PaymentRecordUpdateManyWithoutEvidenceMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUpdateManyWithoutMediaNestedInput
+  uploadedBy?: Prisma.UserUpdateOneWithoutUploadedMediaNestedInput
+  profileOf?: Prisma.UserUpdateOneWithoutProfileMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUpdateOneWithoutMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUpdateOneWithoutMediaNestedInput
+  attachments?: Prisma.MediaAttachmentUpdateManyWithoutMediaNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutAttachmentMediaNestedInput
+}
+
+export type MediaUncheckedUpdateWithoutTrainingDocumentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  storedName?: Prisma.StringFieldUpdateOperationsInput | string
+  storageProvider?: Prisma.EnumMediaStorageProviderFieldUpdateOperationsInput | $Enums.MediaStorageProvider
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  mediaType?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
+  visibility?: Prisma.EnumMediaVisibilityFieldUpdateOperationsInput | $Enums.MediaVisibility
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanStatus?: Prisma.EnumMediaScanStatusFieldUpdateOperationsInput | $Enums.MediaScanStatus
+  scanDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  paymentEvidence?: Prisma.PaymentRecordUncheckedUpdateManyWithoutEvidenceMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedUpdateManyWithoutMediaNestedInput
+  profileOf?: Prisma.UserUncheckedUpdateOneWithoutProfileMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedUpdateOneWithoutMediaNestedInput
+  attachments?: Prisma.MediaAttachmentUncheckedUpdateManyWithoutMediaNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutAttachmentMediaNestedInput
+}
+
+export type MediaCreateWithoutPaymentEvidenceInput = {
+  id?: string
+  originalName: string
+  storedName: string
+  storageProvider?: $Enums.MediaStorageProvider
+  storageKey: string
+  fileUrl?: string | null
+  mimeType: string
+  fileSizeBytes: bigint | number
+  mediaType: $Enums.MediaType
+  visibility?: $Enums.MediaVisibility
+  status?: $Enums.MediaStatus
+  checksumSha256?: string | null
+  scanStatus?: $Enums.MediaScanStatus
+  scanDetails?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentCreateNestedOneWithoutMediaInput
+  trainingDocument?: Prisma.TrainingDocumentCreateNestedOneWithoutMediaInput
+  projectDocument?: Prisma.ProjectDocumentCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentCreateNestedManyWithoutMediaInput
+  uploadedBy?: Prisma.UserCreateNestedOneWithoutUploadedMediaInput
+  profileOf?: Prisma.UserCreateNestedOneWithoutProfileMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentCreateNestedOneWithoutMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetCreateNestedOneWithoutMediaInput
+  attachments?: Prisma.MediaAttachmentCreateNestedManyWithoutMediaInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutAttachmentMediaInput
+}
+
+export type MediaUncheckedCreateWithoutPaymentEvidenceInput = {
+  id?: string
+  originalName: string
+  storedName: string
+  storageProvider?: $Enums.MediaStorageProvider
+  storageKey: string
+  fileUrl?: string | null
+  mimeType: string
+  fileSizeBytes: bigint | number
+  mediaType: $Enums.MediaType
+  visibility?: $Enums.MediaVisibility
+  status?: $Enums.MediaStatus
+  uploadedById?: string | null
+  checksumSha256?: string | null
+  scanStatus?: $Enums.MediaScanStatus
+  scanDetails?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedCreateNestedOneWithoutMediaInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedCreateNestedManyWithoutMediaInput
+  profileOf?: Prisma.UserUncheckedCreateNestedOneWithoutProfileMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedCreateNestedOneWithoutMediaInput
+  attachments?: Prisma.MediaAttachmentUncheckedCreateNestedManyWithoutMediaInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutAttachmentMediaInput
+}
+
+export type MediaCreateOrConnectWithoutPaymentEvidenceInput = {
+  where: Prisma.MediaWhereUniqueInput
+  create: Prisma.XOR<Prisma.MediaCreateWithoutPaymentEvidenceInput, Prisma.MediaUncheckedCreateWithoutPaymentEvidenceInput>
+}
+
+export type MediaUpsertWithoutPaymentEvidenceInput = {
+  update: Prisma.XOR<Prisma.MediaUpdateWithoutPaymentEvidenceInput, Prisma.MediaUncheckedUpdateWithoutPaymentEvidenceInput>
+  create: Prisma.XOR<Prisma.MediaCreateWithoutPaymentEvidenceInput, Prisma.MediaUncheckedCreateWithoutPaymentEvidenceInput>
+  where?: Prisma.MediaWhereInput
+}
+
+export type MediaUpdateToOneWithWhereWithoutPaymentEvidenceInput = {
+  where?: Prisma.MediaWhereInput
+  data: Prisma.XOR<Prisma.MediaUpdateWithoutPaymentEvidenceInput, Prisma.MediaUncheckedUpdateWithoutPaymentEvidenceInput>
+}
+
+export type MediaUpdateWithoutPaymentEvidenceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  storedName?: Prisma.StringFieldUpdateOperationsInput | string
+  storageProvider?: Prisma.EnumMediaStorageProviderFieldUpdateOperationsInput | $Enums.MediaStorageProvider
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  mediaType?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
+  visibility?: Prisma.EnumMediaVisibilityFieldUpdateOperationsInput | $Enums.MediaVisibility
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanStatus?: Prisma.EnumMediaScanStatusFieldUpdateOperationsInput | $Enums.MediaScanStatus
+  scanDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUpdateOneWithoutMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUpdateOneWithoutMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUpdateManyWithoutMediaNestedInput
+  uploadedBy?: Prisma.UserUpdateOneWithoutUploadedMediaNestedInput
+  profileOf?: Prisma.UserUpdateOneWithoutProfileMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUpdateOneWithoutMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUpdateOneWithoutMediaNestedInput
+  attachments?: Prisma.MediaAttachmentUpdateManyWithoutMediaNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutAttachmentMediaNestedInput
+}
+
+export type MediaUncheckedUpdateWithoutPaymentEvidenceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  storedName?: Prisma.StringFieldUpdateOperationsInput | string
+  storageProvider?: Prisma.EnumMediaStorageProviderFieldUpdateOperationsInput | $Enums.MediaStorageProvider
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  mediaType?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
+  visibility?: Prisma.EnumMediaVisibilityFieldUpdateOperationsInput | $Enums.MediaVisibility
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanStatus?: Prisma.EnumMediaScanStatusFieldUpdateOperationsInput | $Enums.MediaScanStatus
+  scanDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedUpdateManyWithoutMediaNestedInput
+  profileOf?: Prisma.UserUncheckedUpdateOneWithoutProfileMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedUpdateOneWithoutMediaNestedInput
+  attachments?: Prisma.MediaAttachmentUncheckedUpdateManyWithoutMediaNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutAttachmentMediaNestedInput
+}
+
+export type MediaCreateWithoutSupportAttachmentInput = {
+  id?: string
+  originalName: string
+  storedName: string
+  storageProvider?: $Enums.MediaStorageProvider
+  storageKey: string
+  fileUrl?: string | null
+  mimeType: string
+  fileSizeBytes: bigint | number
+  mediaType: $Enums.MediaType
+  visibility?: $Enums.MediaVisibility
+  status?: $Enums.MediaStatus
+  checksumSha256?: string | null
+  scanStatus?: $Enums.MediaScanStatus
+  scanDetails?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  paymentEvidence?: Prisma.PaymentRecordCreateNestedManyWithoutEvidenceMediaInput
+  trainingDocument?: Prisma.TrainingDocumentCreateNestedOneWithoutMediaInput
+  projectDocument?: Prisma.ProjectDocumentCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentCreateNestedManyWithoutMediaInput
+  uploadedBy?: Prisma.UserCreateNestedOneWithoutUploadedMediaInput
+  profileOf?: Prisma.UserCreateNestedOneWithoutProfileMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentCreateNestedOneWithoutMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetCreateNestedOneWithoutMediaInput
+  attachments?: Prisma.MediaAttachmentCreateNestedManyWithoutMediaInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutAttachmentMediaInput
+}
+
+export type MediaUncheckedCreateWithoutSupportAttachmentInput = {
+  id?: string
+  originalName: string
+  storedName: string
+  storageProvider?: $Enums.MediaStorageProvider
+  storageKey: string
+  fileUrl?: string | null
+  mimeType: string
+  fileSizeBytes: bigint | number
+  mediaType: $Enums.MediaType
+  visibility?: $Enums.MediaVisibility
+  status?: $Enums.MediaStatus
+  uploadedById?: string | null
+  checksumSha256?: string | null
+  scanStatus?: $Enums.MediaScanStatus
+  scanDetails?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  paymentEvidence?: Prisma.PaymentRecordUncheckedCreateNestedManyWithoutEvidenceMediaInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedCreateNestedOneWithoutMediaInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedCreateNestedOneWithoutMediaInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedCreateNestedManyWithoutMediaInput
+  profileOf?: Prisma.UserUncheckedCreateNestedOneWithoutProfileMediaInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedCreateNestedOneWithoutMediaInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedCreateNestedOneWithoutMediaInput
+  attachments?: Prisma.MediaAttachmentUncheckedCreateNestedManyWithoutMediaInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutAttachmentMediaInput
+}
+
+export type MediaCreateOrConnectWithoutSupportAttachmentInput = {
+  where: Prisma.MediaWhereUniqueInput
+  create: Prisma.XOR<Prisma.MediaCreateWithoutSupportAttachmentInput, Prisma.MediaUncheckedCreateWithoutSupportAttachmentInput>
+}
+
+export type MediaUpsertWithoutSupportAttachmentInput = {
+  update: Prisma.XOR<Prisma.MediaUpdateWithoutSupportAttachmentInput, Prisma.MediaUncheckedUpdateWithoutSupportAttachmentInput>
+  create: Prisma.XOR<Prisma.MediaCreateWithoutSupportAttachmentInput, Prisma.MediaUncheckedCreateWithoutSupportAttachmentInput>
+  where?: Prisma.MediaWhereInput
+}
+
+export type MediaUpdateToOneWithWhereWithoutSupportAttachmentInput = {
+  where?: Prisma.MediaWhereInput
+  data: Prisma.XOR<Prisma.MediaUpdateWithoutSupportAttachmentInput, Prisma.MediaUncheckedUpdateWithoutSupportAttachmentInput>
+}
+
+export type MediaUpdateWithoutSupportAttachmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  storedName?: Prisma.StringFieldUpdateOperationsInput | string
+  storageProvider?: Prisma.EnumMediaStorageProviderFieldUpdateOperationsInput | $Enums.MediaStorageProvider
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  mediaType?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
+  visibility?: Prisma.EnumMediaVisibilityFieldUpdateOperationsInput | $Enums.MediaVisibility
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanStatus?: Prisma.EnumMediaScanStatusFieldUpdateOperationsInput | $Enums.MediaScanStatus
+  scanDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentEvidence?: Prisma.PaymentRecordUpdateManyWithoutEvidenceMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUpdateOneWithoutMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUpdateManyWithoutMediaNestedInput
+  uploadedBy?: Prisma.UserUpdateOneWithoutUploadedMediaNestedInput
+  profileOf?: Prisma.UserUpdateOneWithoutProfileMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUpdateOneWithoutMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUpdateOneWithoutMediaNestedInput
+  attachments?: Prisma.MediaAttachmentUpdateManyWithoutMediaNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutAttachmentMediaNestedInput
+}
+
+export type MediaUncheckedUpdateWithoutSupportAttachmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.StringFieldUpdateOperationsInput | string
+  storedName?: Prisma.StringFieldUpdateOperationsInput | string
+  storageProvider?: Prisma.EnumMediaStorageProviderFieldUpdateOperationsInput | $Enums.MediaStorageProvider
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  fileSizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  mediaType?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
+  visibility?: Prisma.EnumMediaVisibilityFieldUpdateOperationsInput | $Enums.MediaVisibility
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksumSha256?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scanStatus?: Prisma.EnumMediaScanStatusFieldUpdateOperationsInput | $Enums.MediaScanStatus
+  scanDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentEvidence?: Prisma.PaymentRecordUncheckedUpdateManyWithoutEvidenceMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedUpdateManyWithoutMediaNestedInput
+  profileOf?: Prisma.UserUncheckedUpdateOneWithoutProfileMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedUpdateOneWithoutMediaNestedInput
+  attachments?: Prisma.MediaAttachmentUncheckedUpdateManyWithoutMediaNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutAttachmentMediaNestedInput
 }
 
 export type MediaCreateManyUploadedByInput = {
@@ -1408,8 +2458,14 @@ export type MediaUpdateWithoutUploadedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUpdateOneWithoutMediaNestedInput
+  paymentEvidence?: Prisma.PaymentRecordUpdateManyWithoutEvidenceMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUpdateOneWithoutMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUpdateManyWithoutMediaNestedInput
   profileOf?: Prisma.UserUpdateOneWithoutProfileMediaNestedInput
-  clientLogoOf?: Prisma.ClientProfileUpdateOneWithoutLogoMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUpdateOneWithoutMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUpdateOneWithoutMediaNestedInput
   attachments?: Prisma.MediaAttachmentUpdateManyWithoutMediaNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutAttachmentMediaNestedInput
 }
@@ -1432,8 +2488,14 @@ export type MediaUncheckedUpdateWithoutUploadedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportAttachment?: Prisma.SupportAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  paymentEvidence?: Prisma.PaymentRecordUncheckedUpdateManyWithoutEvidenceMediaNestedInput
+  trainingDocument?: Prisma.TrainingDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  projectDocument?: Prisma.ProjectDocumentUncheckedUpdateOneWithoutMediaNestedInput
+  commercialAttachments?: Prisma.CommercialAttachmentUncheckedUpdateManyWithoutMediaNestedInput
   profileOf?: Prisma.UserUncheckedUpdateOneWithoutProfileMediaNestedInput
-  clientLogoOf?: Prisma.ClientProfileUncheckedUpdateOneWithoutLogoMediaNestedInput
+  catalogAttachment?: Prisma.CatalogMediaAttachmentUncheckedUpdateOneWithoutMediaNestedInput
+  organizationAsset?: Prisma.OrganizationBrandAssetUncheckedUpdateOneWithoutMediaNestedInput
   attachments?: Prisma.MediaAttachmentUncheckedUpdateManyWithoutMediaNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutAttachmentMediaNestedInput
 }
@@ -1464,11 +2526,15 @@ export type MediaUncheckedUpdateManyWithoutUploadedByInput = {
  */
 
 export type MediaCountOutputType = {
+  paymentEvidence: number
+  commercialAttachments: number
   attachments: number
   leaveRequests: number
 }
 
 export type MediaCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  paymentEvidence?: boolean | MediaCountOutputTypeCountPaymentEvidenceArgs
+  commercialAttachments?: boolean | MediaCountOutputTypeCountCommercialAttachmentsArgs
   attachments?: boolean | MediaCountOutputTypeCountAttachmentsArgs
   leaveRequests?: boolean | MediaCountOutputTypeCountLeaveRequestsArgs
 }
@@ -1481,6 +2547,20 @@ export type MediaCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
    * Select specific fields to fetch from the MediaCountOutputType
    */
   select?: Prisma.MediaCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * MediaCountOutputType without action
+ */
+export type MediaCountOutputTypeCountPaymentEvidenceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentRecordWhereInput
+}
+
+/**
+ * MediaCountOutputType without action
+ */
+export type MediaCountOutputTypeCountCommercialAttachmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommercialAttachmentWhereInput
 }
 
 /**
@@ -1517,9 +2597,15 @@ export type MediaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
+  supportAttachment?: boolean | Prisma.Media$supportAttachmentArgs<ExtArgs>
+  paymentEvidence?: boolean | Prisma.Media$paymentEvidenceArgs<ExtArgs>
+  trainingDocument?: boolean | Prisma.Media$trainingDocumentArgs<ExtArgs>
+  projectDocument?: boolean | Prisma.Media$projectDocumentArgs<ExtArgs>
+  commercialAttachments?: boolean | Prisma.Media$commercialAttachmentsArgs<ExtArgs>
   uploadedBy?: boolean | Prisma.Media$uploadedByArgs<ExtArgs>
   profileOf?: boolean | Prisma.Media$profileOfArgs<ExtArgs>
-  clientLogoOf?: boolean | Prisma.Media$clientLogoOfArgs<ExtArgs>
+  catalogAttachment?: boolean | Prisma.Media$catalogAttachmentArgs<ExtArgs>
+  organizationAsset?: boolean | Prisma.Media$organizationAssetArgs<ExtArgs>
   attachments?: boolean | Prisma.Media$attachmentsArgs<ExtArgs>
   leaveRequests?: boolean | Prisma.Media$leaveRequestsArgs<ExtArgs>
   _count?: boolean | Prisma.MediaCountOutputTypeDefaultArgs<ExtArgs>
@@ -1550,9 +2636,15 @@ export type MediaSelectScalar = {
 
 export type MediaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "originalName" | "storedName" | "storageProvider" | "storageKey" | "fileUrl" | "mimeType" | "fileSizeBytes" | "mediaType" | "visibility" | "status" | "uploadedById" | "checksumSha256" | "scanStatus" | "scanDetails" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["media"]>
 export type MediaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  supportAttachment?: boolean | Prisma.Media$supportAttachmentArgs<ExtArgs>
+  paymentEvidence?: boolean | Prisma.Media$paymentEvidenceArgs<ExtArgs>
+  trainingDocument?: boolean | Prisma.Media$trainingDocumentArgs<ExtArgs>
+  projectDocument?: boolean | Prisma.Media$projectDocumentArgs<ExtArgs>
+  commercialAttachments?: boolean | Prisma.Media$commercialAttachmentsArgs<ExtArgs>
   uploadedBy?: boolean | Prisma.Media$uploadedByArgs<ExtArgs>
   profileOf?: boolean | Prisma.Media$profileOfArgs<ExtArgs>
-  clientLogoOf?: boolean | Prisma.Media$clientLogoOfArgs<ExtArgs>
+  catalogAttachment?: boolean | Prisma.Media$catalogAttachmentArgs<ExtArgs>
+  organizationAsset?: boolean | Prisma.Media$organizationAssetArgs<ExtArgs>
   attachments?: boolean | Prisma.Media$attachmentsArgs<ExtArgs>
   leaveRequests?: boolean | Prisma.Media$leaveRequestsArgs<ExtArgs>
   _count?: boolean | Prisma.MediaCountOutputTypeDefaultArgs<ExtArgs>
@@ -1561,9 +2653,15 @@ export type MediaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type $MediaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Media"
   objects: {
+    supportAttachment: Prisma.$SupportAttachmentPayload<ExtArgs> | null
+    paymentEvidence: Prisma.$PaymentRecordPayload<ExtArgs>[]
+    trainingDocument: Prisma.$TrainingDocumentPayload<ExtArgs> | null
+    projectDocument: Prisma.$ProjectDocumentPayload<ExtArgs> | null
+    commercialAttachments: Prisma.$CommercialAttachmentPayload<ExtArgs>[]
     uploadedBy: Prisma.$UserPayload<ExtArgs> | null
     profileOf: Prisma.$UserPayload<ExtArgs> | null
-    clientLogoOf: Prisma.$ClientProfilePayload<ExtArgs> | null
+    catalogAttachment: Prisma.$CatalogMediaAttachmentPayload<ExtArgs> | null
+    organizationAsset: Prisma.$OrganizationBrandAssetPayload<ExtArgs> | null
     attachments: Prisma.$MediaAttachmentPayload<ExtArgs>[]
     leaveRequests: Prisma.$LeaveRequestPayload<ExtArgs>[]
   }
@@ -1926,9 +3024,15 @@ readonly fields: MediaFieldRefs;
  */
 export interface Prisma__MediaClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  supportAttachment<T extends Prisma.Media$supportAttachmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$supportAttachmentArgs<ExtArgs>>): Prisma.Prisma__SupportAttachmentClient<runtime.Types.Result.GetResult<Prisma.$SupportAttachmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  paymentEvidence<T extends Prisma.Media$paymentEvidenceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$paymentEvidenceArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  trainingDocument<T extends Prisma.Media$trainingDocumentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$trainingDocumentArgs<ExtArgs>>): Prisma.Prisma__TrainingDocumentClient<runtime.Types.Result.GetResult<Prisma.$TrainingDocumentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  projectDocument<T extends Prisma.Media$projectDocumentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$projectDocumentArgs<ExtArgs>>): Prisma.Prisma__ProjectDocumentClient<runtime.Types.Result.GetResult<Prisma.$ProjectDocumentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  commercialAttachments<T extends Prisma.Media$commercialAttachmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$commercialAttachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommercialAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   uploadedBy<T extends Prisma.Media$uploadedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$uploadedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   profileOf<T extends Prisma.Media$profileOfArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$profileOfArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  clientLogoOf<T extends Prisma.Media$clientLogoOfArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$clientLogoOfArgs<ExtArgs>>): Prisma.Prisma__ClientProfileClient<runtime.Types.Result.GetResult<Prisma.$ClientProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  catalogAttachment<T extends Prisma.Media$catalogAttachmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$catalogAttachmentArgs<ExtArgs>>): Prisma.Prisma__CatalogMediaAttachmentClient<runtime.Types.Result.GetResult<Prisma.$CatalogMediaAttachmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  organizationAsset<T extends Prisma.Media$organizationAssetArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$organizationAssetArgs<ExtArgs>>): Prisma.Prisma__OrganizationBrandAssetClient<runtime.Types.Result.GetResult<Prisma.$OrganizationBrandAssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   attachments<T extends Prisma.Media$attachmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$attachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MediaAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leaveRequests<T extends Prisma.Media$leaveRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Media$leaveRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeaveRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -2326,6 +3430,111 @@ export type MediaDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * Media.supportAttachment
+ */
+export type Media$supportAttachmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SupportAttachment
+   */
+  select?: Prisma.SupportAttachmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SupportAttachment
+   */
+  omit?: Prisma.SupportAttachmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupportAttachmentInclude<ExtArgs> | null
+  where?: Prisma.SupportAttachmentWhereInput
+}
+
+/**
+ * Media.paymentEvidence
+ */
+export type Media$paymentEvidenceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PaymentRecord
+   */
+  select?: Prisma.PaymentRecordSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PaymentRecord
+   */
+  omit?: Prisma.PaymentRecordOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentRecordInclude<ExtArgs> | null
+  where?: Prisma.PaymentRecordWhereInput
+  orderBy?: Prisma.PaymentRecordOrderByWithRelationInput | Prisma.PaymentRecordOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentRecordWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentRecordScalarFieldEnum | Prisma.PaymentRecordScalarFieldEnum[]
+}
+
+/**
+ * Media.trainingDocument
+ */
+export type Media$trainingDocumentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TrainingDocument
+   */
+  select?: Prisma.TrainingDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TrainingDocument
+   */
+  omit?: Prisma.TrainingDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrainingDocumentInclude<ExtArgs> | null
+  where?: Prisma.TrainingDocumentWhereInput
+}
+
+/**
+ * Media.projectDocument
+ */
+export type Media$projectDocumentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectDocument
+   */
+  select?: Prisma.ProjectDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectDocument
+   */
+  omit?: Prisma.ProjectDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectDocumentInclude<ExtArgs> | null
+  where?: Prisma.ProjectDocumentWhereInput
+}
+
+/**
+ * Media.commercialAttachments
+ */
+export type Media$commercialAttachmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommercialAttachment
+   */
+  select?: Prisma.CommercialAttachmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommercialAttachment
+   */
+  omit?: Prisma.CommercialAttachmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommercialAttachmentInclude<ExtArgs> | null
+  where?: Prisma.CommercialAttachmentWhereInput
+  orderBy?: Prisma.CommercialAttachmentOrderByWithRelationInput | Prisma.CommercialAttachmentOrderByWithRelationInput[]
+  cursor?: Prisma.CommercialAttachmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommercialAttachmentScalarFieldEnum | Prisma.CommercialAttachmentScalarFieldEnum[]
+}
+
+/**
  * Media.uploadedBy
  */
 export type Media$uploadedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2364,22 +3573,41 @@ export type Media$profileOfArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
- * Media.clientLogoOf
+ * Media.catalogAttachment
  */
-export type Media$clientLogoOfArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Media$catalogAttachmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the ClientProfile
+   * Select specific fields to fetch from the CatalogMediaAttachment
    */
-  select?: Prisma.ClientProfileSelect<ExtArgs> | null
+  select?: Prisma.CatalogMediaAttachmentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the ClientProfile
+   * Omit specific fields from the CatalogMediaAttachment
    */
-  omit?: Prisma.ClientProfileOmit<ExtArgs> | null
+  omit?: Prisma.CatalogMediaAttachmentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ClientProfileInclude<ExtArgs> | null
-  where?: Prisma.ClientProfileWhereInput
+  include?: Prisma.CatalogMediaAttachmentInclude<ExtArgs> | null
+  where?: Prisma.CatalogMediaAttachmentWhereInput
+}
+
+/**
+ * Media.organizationAsset
+ */
+export type Media$organizationAssetArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrganizationBrandAsset
+   */
+  select?: Prisma.OrganizationBrandAssetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrganizationBrandAsset
+   */
+  omit?: Prisma.OrganizationBrandAssetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationBrandAssetInclude<ExtArgs> | null
+  where?: Prisma.OrganizationBrandAssetWhereInput
 }
 
 /**

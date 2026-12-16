@@ -1,0 +1,16 @@
+export const attendanceCorrectionRoutes = {
+  prefix: "attendance/corrections",
+  createRequestPermission: "attendance.correct_own",
+  getMyRequestsPath: "my-requests",
+  getMyRequestsPermission: "attendance.correct_own",
+  getScopedRequestsPermission: "attendance.review_correction",
+  getRequestByIdPath: ":id",
+  cancelRequestPath: ":id/cancel",
+  cancelRequestPermission: "attendance.correct_own",
+  approveRequestPath: ":id/approve",
+  approveRequestPath2: ":id/approve",
+  approveRequestPermission: "attendance.approve_correction",
+  rejectRequestPath: ":id/reject",
+  rejectRequestPath2: ":id/reject",
+  rejectRequestPermission: "attendance.approve_correction",
+} as const;

@@ -1,0 +1,80 @@
+const events: Readonly<Record<string, string>> = {
+  "leads.created": "Lead added",
+  "leads.assigned": "Lead assigned",
+  "leads.reassigned": "Lead reassigned",
+  "leads.followup_due": "Lead follow-up due",
+  "deals.confirmed": "Deal confirmed",
+  "deals.completed": "Deal completed",
+  "deals.cancelled": "Deal cancelled",
+  "clients.assigned": "Client assigned",
+  "clients.reassigned": "Client reassigned",
+  "tasks.assigned": "Task assigned",
+  "tasks.completed": "Task completed",
+  "tasks.due": "Task due",
+  "work_logs.submitted": "Work submitted for review",
+  "work_logs.approved": "Work approved",
+  "work_logs.rejected": "Work rejected",
+  "work_logs.correction_requested": "Work correction requested",
+  "attendance.correction_status": "Attendance correction updated",
+  "attendance.missing_checkout": "Check-out missing",
+  "leave.requested": "Leave requested",
+  "leave.approved": "Leave approved",
+  "leave.rejected": "Leave rejected",
+  "leave.cancelled": "Leave cancelled",
+  "projects.assigned": "Project assigned",
+  "projects.status_changed": "Project status changed",
+  "projects.milestone_due": "Project milestone due",
+  "training.enrolled": "Participant enrolled",
+  "training.completed": "Training completed",
+  "training.upcoming_session": "Upcoming training session",
+  "quotations.approval_required": "Quotation needs approval",
+  "quotations.approved": "Quotation approved",
+  "quotations.rejected": "Quotation rejected",
+  "quotations.accepted": "Quotation accepted",
+  "quotations.expiry": "Quotation expires soon",
+  "quotations.approval_reminder": "Quotation approval reminder",
+  "agreements.registered": "Billing agreement added",
+  "billing.approval_required": "Billing document needs approval",
+  "billing.invoice_issued": "Invoice issued",
+  "billing.payment_due": "Payment due",
+  "billing.approval_reminder": "Billing approval reminder",
+  "payments.verification_required": "Payment needs verification",
+  "payments.approved": "Payment approved",
+  "payments.receipt_generated": "Receipt issued",
+  "payments.cheque_bounced": "Cheque returned unpaid",
+  "payments.refund_status": "Refund status changed",
+  "payments.approval_reminder": "Payment approval reminder",
+  "support.created": "Support ticket opened",
+  "support.assigned": "Support ticket assigned",
+  "support.reassigned": "Support ticket reassigned",
+  "support.customer_replied": "Customer replied to a support ticket",
+  "support.public_reply": "Support replied to a customer",
+  "support.resolved": "Support ticket resolved",
+  "support.closed": "Support ticket closed",
+  "support.reopened": "Support ticket reopened"
+};
+
+const modules: Readonly<Record<string, string>> = {
+  "leads": "Leads",
+  "deals": "Deals",
+  "clients": "Clients",
+  "tasks": "Tasks",
+  "work_logs": "Work History",
+  "attendance": "Attendance",
+  "leave": "Leave",
+  "projects": "Projects",
+  "training": "Training",
+  "quotations": "Quotations",
+  "agreements": "Billing Agreements",
+  "billing": "Billing",
+  "payments": "Payments",
+  "support": "Support"
+};
+
+export function notificationEventLabel(code: string) {
+  return Object.hasOwn(events, code) ? events[code] : 'Record updated';
+}
+
+export function notificationModuleLabel(code: string) {
+  return Object.hasOwn(modules, code) ? modules[code] : 'CRM';
+}

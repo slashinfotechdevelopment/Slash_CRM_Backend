@@ -1,103 +1,20 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { ConfigService } from '@nestjs/config';
-import { JwtService } from '@nestjs/jwt';
+import type { ConfigService } from '@nestjs/config';
 import { ForbiddenException, UnauthorizedException } from '@nestjs/common';
-import { AuthService } from './auth.service';
-import { OtpService } from './services/otp.service';
-import { PrismaService } from '../../database/prisma.service';
-import { AuditService } from '../../common/audit/audit.service';
-import { UserCodeService } from '../../common/services/user-code.service';
-import { TaskTimerAutoPauseService } from '../tasks/task-timer-auto-pause.service';
 import { OtpPurpose, RecordStatus, SessionStatus, TaskPauseReason } from '../../generated/prisma/enums';
+import { createAuthServiceFixture } from './utils/auth-test-fixture.util';
 
 describe('AuthService', () => {
-  let service: AuthService;
+  let services: Awaited<ReturnType<typeof createAuthServiceFixture>>['services'];
+  let config: ConfigService;
   let prisma: any;
   let otpService: any;
-  let jwtService: any;
   let userCodeService: any;
   let auditService: any;
   let taskTimerAutoPauseService: any;
+  let dispatch: Awaited<ReturnType<typeof createAuthServiceFixture>>['dispatch'];
 
   beforeEach(async () => {
-    prisma = {
-      user: {
-        findFirst: jest.fn(),
-        findUnique: jest.fn(),
-        create: jest.fn(),
-        update: jest.fn(),
-      },
-      userType: {
-        findUnique: jest.fn(),
-      },
-      role: {
-        findUnique: jest.fn(),
-      },
-      userRole: {
-        create: jest.fn(),
-        findMany: jest.fn().mockResolvedValue([]),
-      },
-      userPermission: {
-        findMany: jest.fn().mockResolvedValue([]),
-      },
-      permission: {
-        findMany: jest.fn().mockResolvedValue([{ code: 'dashboard.view' }]),
-      },
-      userSession: {
-        create: jest.fn(),
-        findFirst: jest.fn(),
-        findUnique: jest.fn(),
-        update: jest.fn(),
-        updateMany: jest.fn(),
-      },
-      $transaction: jest.fn().mockImplementation(async (callback) => {
-        return callback(prisma);
-      }),
-    };
-
-    otpService = {
-      requestOtp: jest.fn().mockResolvedValue({ cooldownSecondsRemaining: 60 }),
-      verifyOtp: jest.fn().mockResolvedValue({ verified: true }),
-    };
-
-    jwtService = {
-      signAsync: jest.fn().mockResolvedValue('mock-jwt-token'),
-      verifyAsync: jest.fn(),
-    };
-
-    userCodeService = {
-      generateNextCode: jest.fn().mockResolvedValue('SA001'),
-    };
-
-    auditService = {
-      logAudit: jest.fn().mockResolvedValue(undefined),
-      logActivity: jest.fn().mockResolvedValue(undefined),
-    };
-
-    taskTimerAutoPauseService = {
-      autoPauseRunningTask: jest.fn().mockResolvedValue({ paused: false }),
-    };
-
-    const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        AuthService,
-        { provide: PrismaService, useValue: prisma },
-        { provide: OtpService, useValue: otpService },
-        { provide: JwtService, useValue: jwtService },
-        { provide: UserCodeService, useValue: userCodeService },
-        { provide: AuditService, useValue: auditService },
-        { provide: TaskTimerAutoPauseService, useValue: taskTimerAutoPauseService },
-        {
-          provide: ConfigService,
-          useValue: {
-            get: jest.fn().mockReturnValue('test-jwt-secret'),
-            getOrThrow: jest.fn().mockReturnValue('test-jwt-secret'),
-          },
-        },
-      ],
-    }).compile();
-
-    service = module.get<AuthService>(AuthService);
+    ({ config, services, prisma, otpService, dispatch, userCodeService, auditService, taskTimerAutoPauseService } = await createAuthServiceFixture());
   });
 
   describe('bootstrapSuperAdmin', () => {
@@ -119,7 +36,7 @@ describe('AuthService', () => {
 
       prisma.user.create.mockResolvedValue(createdUser);
 
-      const result = await service.bootstrapSuperAdmin({
+      const result = await services.authSignInService.bootstrapSuperAdmin({
         name: 'Initial Super Admin',
         email: 'superadmin@slashinfotech.com',
         phone: '+919876543210',
@@ -139,11 +56,29 @@ describe('AuthService', () => {
       expect(auditService.logAudit).toHaveBeenCalled();
     });
 
+    it('requires explicit production enablement before reading or changing users', async () => {
+      jest.spyOn(config, 'get').mockImplementation(key => key === 'NODE_ENV' ? 'production' : undefined);
+
+      await expect(services.authSignInService.bootstrapSuperAdmin({
+        name: 'Initial administrator', email: 'initial@example.invalid',
+      })).rejects.toThrow(ForbiddenException);
+      expect(prisma.$transaction).not.toHaveBeenCalled();
+
+      jest.spyOn(config, 'get').mockImplementation(key =>
+        key === 'NODE_ENV' ? 'production' : key === 'SLASH_ENABLE_ADMIN_BOOTSTRAP' ? 'true' : undefined);
+      prisma.user.findFirst.mockResolvedValue({ id: 'existing-sa' });
+      await expect(services.authSignInService.bootstrapSuperAdmin({
+        name: 'Initial administrator', email: 'initial@example.invalid',
+      })).rejects.toThrow('Super Admin is already initialized');
+      expect(prisma.$queryRaw).toHaveBeenCalledTimes(1);
+      expect(prisma.user.create).not.toHaveBeenCalled();
+    });
+
     it('should reject bootstrap if a Super Admin already exists', async () => {
       prisma.user.findFirst.mockResolvedValue({ id: 'existing-sa' });
 
       await expect(
-        service.bootstrapSuperAdmin({
+        services.authSignInService.bootstrapSuperAdmin({
           name: 'Another Admin',
           email: 'another@slashinfotech.com',
         }),
@@ -152,39 +87,42 @@ describe('AuthService', () => {
   });
 
   describe('sendOtp', () => {
-    it('should return generic success message if user does not exist (anti-enumeration)', async () => {
+    it('queues an intent for an unknown address without looking up user eligibility during the request', async () => {
       prisma.user.findFirst.mockResolvedValue(null);
 
-      const result = await service.sendOtp({
+      const result = await services.authSignInService.sendOtp({
         email: 'nonexistent@slashinfotech.com',
         purpose: OtpPurpose.LOGIN,
       });
 
-      expect(result.message).toContain('If your account is registered and active');
+      expect(result.message).toBe('If your account is eligible, a verification code will be sent.');
+      expect(dispatch.enqueue).toHaveBeenCalledWith(expect.objectContaining({ email: 'nonexistent@slashinfotech.com' }));
+      expect(prisma.user.findFirst).not.toHaveBeenCalled();
       expect(otpService.requestOtp).not.toHaveBeenCalled();
     });
 
-    it('should dispatch OTP if user exists, active, and verified', async () => {
+    it('uses the same response for an email verification intent', async () => {
       prisma.user.findFirst.mockResolvedValue({
         id: 'u-1',
         email: 'user@slashinfotech.com',
         status: RecordStatus.ACTIVE,
         emailVerifiedAt: new Date(),
-        userType: { code: 'EMPLOYEE' },
+        userType: { code: 'EMPLOYEE', status: RecordStatus.ACTIVE },
       });
 
-      const result = await service.sendOtp({
+      const result = await services.authSignInService.sendOtp({
         email: 'user@slashinfotech.com',
-        purpose: OtpPurpose.LOGIN,
+        purpose: OtpPurpose.EMAIL_VERIFICATION,
       });
 
-      expect(result.message).toContain('If your account is registered and active');
-      expect(otpService.requestOtp).toHaveBeenCalledWith(
+      expect(result.message).toBe('If your account is eligible, a verification code will be sent.');
+      expect(dispatch.enqueue).toHaveBeenCalledWith(
         expect.objectContaining({
           email: 'user@slashinfotech.com',
-          purpose: OtpPurpose.LOGIN,
+          purpose: OtpPurpose.EMAIL_VERIFICATION,
         }),
       );
+      expect(prisma.user.findFirst).not.toHaveBeenCalled();
     });
   });
 
@@ -198,14 +136,14 @@ describe('AuthService', () => {
         phone: null,
         status: RecordStatus.ACTIVE,
         emailVerifiedAt: new Date(),
-        userType: { code: 'SUPER_ADMIN' },
+        userType: { code: 'SUPER_ADMIN', status: RecordStatus.ACTIVE },
         userRoles: [{ role: { code: 'SUPER_ADMIN' } }],
       };
 
       prisma.user.findFirst.mockResolvedValue(mockUser);
       prisma.userSession.create.mockResolvedValue({ id: 'sess-1' });
 
-      const result = await service.verifyOtp({
+      const result = await services.authSessionService.verifyOtp({
         email: 'admin@slashinfotech.com',
         otp: '123456',
         purpose: OtpPurpose.LOGIN,
@@ -231,28 +169,39 @@ describe('AuthService', () => {
           email: 'admin@slashinfotech.com',
           status: RecordStatus.ACTIVE,
           deletedAt: null,
-          userType: { code: 'SUPER_ADMIN' },
+          userType: { code: 'SUPER_ADMIN', status: RecordStatus.ACTIVE },
           userRoles: [],
         },
       };
 
       prisma.userSession.findFirst.mockResolvedValue(mockSession);
-      prisma.userSession.update.mockResolvedValue({});
+      prisma.userSession.updateMany.mockResolvedValue({ count: 1 });
 
-      const result = await service.refreshTokens({
+      const result = await services.authSessionService.refreshTokens({
         refreshToken: 'valid-refresh-token',
       });
 
       expect(result.accessToken).toBe('mock-jwt-token');
       expect(result.refreshToken).toBeDefined();
-      expect(prisma.userSession.update).toHaveBeenCalled();
+      expect(prisma.userSession.updateMany).toHaveBeenCalledWith(expect.objectContaining({
+        where: {
+          id: mockSession.id,
+          status: SessionStatus.ACTIVE,
+          refreshTokenHash: expect.stringMatching(/^[a-f0-9]{64}$/),
+          expiresAt: { gt: expect.any(Date) },
+        },
+      }));
+
+      prisma.userSession.updateMany.mockResolvedValue({ count: 0 });
+      await expect(services.authSessionService.refreshTokens({ refreshToken: 'stale-token' }))
+        .rejects.toThrow(UnauthorizedException);
     });
 
     it('should throw UnauthorizedException if session is expired or not found', async () => {
       prisma.userSession.findFirst.mockResolvedValue(null);
 
       await expect(
-        service.refreshTokens({ refreshToken: 'invalid-token' }),
+        services.authSessionService.refreshTokens({ refreshToken: 'invalid-token' }),
       ).rejects.toThrow(UnauthorizedException);
     });
   });
@@ -261,7 +210,7 @@ describe('AuthService', () => {
     it('logout should call autoPauseRunningTask with reason LOGOUT before revoking session', async () => {
       prisma.userSession.updateMany = jest.fn().mockResolvedValue({ count: 1 });
 
-      const res = await service.logout('user-1', 'sess-1', '127.0.0.1', 'Jest');
+      const res = await services.authSessionService.logout('user-1', 'sess-1', '127.0.0.1', 'Jest');
 
       expect(taskTimerAutoPauseService.autoPauseRunningTask).toHaveBeenCalledWith(
         'user-1',
@@ -285,7 +234,7 @@ describe('AuthService', () => {
     it('logoutAll should call autoPauseRunningTask with reason LOGOUT exactly once before revoking all sessions', async () => {
       prisma.userSession.updateMany = jest.fn().mockResolvedValue({ count: 3 });
 
-      const res = await service.logoutAll('user-1', '127.0.0.1', 'Jest');
+      const res = await services.authSessionService.logoutAll('user-1', '127.0.0.1', 'Jest');
 
       expect(taskTimerAutoPauseService.autoPauseRunningTask).toHaveBeenCalledWith(
         'user-1',
@@ -306,4 +255,3 @@ describe('AuthService', () => {
     });
   });
 });
-

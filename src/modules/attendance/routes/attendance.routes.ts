@@ -1,0 +1,17 @@
+export const attendanceRoutes = {
+  prefix: "attendance",
+  checkInPath: "check-in",
+  checkInPermission: "attendance.check_in",
+  checkOutPath: "check-out",
+  checkOutPermission: "attendance.check_out",
+  startBreakPath: "breaks/start",
+  startBreakPermission: "attendance.break_manage",
+  endBreakPath: "breaks/end",
+  endBreakPermission: "attendance.break_manage",
+  getTodayPath: "today",
+  getTodayPermission: "attendance.view",
+  getHistoryPath: "history",
+  getHistoryPermission: "attendance.view",
+  recalculatePath: "records/:recordId/recalculate",
+  recalculatePermission: "attendance.manage_shifts",
+} as const;

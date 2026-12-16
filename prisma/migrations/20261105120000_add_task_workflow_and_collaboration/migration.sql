@@ -59,4 +59,3 @@ ALTER TABLE `task_comments` ADD CONSTRAINT `task_comments_deleted_by_id_fkey` FO
 
 -- AddForeignKey
 ALTER TABLE `task_comments` ADD CONSTRAINT `task_comments_parent_id_fkey` FOREIGN KEY (`parent_id`) REFERENCES `task_comments`(`id`) ON DELETE RESTRICT ON UPDATE RESTRICT;
-

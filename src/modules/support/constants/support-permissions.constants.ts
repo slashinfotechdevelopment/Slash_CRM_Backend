@@ -1,0 +1,15 @@
+export const supportPermissions = {
+  view: 'support_tickets.view',
+  create: 'support_tickets.create',
+  assign: 'support_tickets.assign',
+  lifecycle: 'support_tickets.lifecycle',
+  reopenOverride: 'support_tickets.override_reopening',
+  reply: 'support_tickets.reply',
+  note: 'support_tickets.private_note',
+  attachment: 'support_tickets.attachment',
+  link: 'support_tickets.customer_link',
+  task: 'support_tickets.link_task',
+  settings: 'support_tickets.settings',
+  reports: 'support_tickets.reports',
+  export: 'support_tickets.export',
+} as const;

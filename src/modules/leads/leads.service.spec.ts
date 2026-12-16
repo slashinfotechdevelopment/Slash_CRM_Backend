@@ -1,4 +1,4 @@
-import { normalizePhoneNumber } from './lead-phone.util';
+import { normalizePhoneNumber } from './utils/lead-phone.util';
 import { BadRequestException } from '@nestjs/common';
 
 describe('Lead Phone Normalization & Validation Unit Tests', () => {

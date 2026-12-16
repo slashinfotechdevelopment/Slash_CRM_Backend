@@ -3,7 +3,7 @@ import {
   getKolkataDateString,
   parseKolkataDateToUtc,
   splitIntervalByKolkataMidnight,
-} from './task-time.utils';
+} from './utils/task-time.util';
 
 describe('Task Time Utils', () => {
   describe('getKolkataDateString', () => {

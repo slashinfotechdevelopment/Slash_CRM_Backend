@@ -671,14 +671,6 @@ export type AttendanceSessionUncheckedUpdateManyWithoutAttendanceRecordNestedInp
   deleteMany?: Prisma.AttendanceSessionScalarWhereInput | Prisma.AttendanceSessionScalarWhereInput[]
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type EnumAttendanceSessionStatusFieldUpdateOperationsInput = {
   set?: $Enums.AttendanceSessionStatus
 }

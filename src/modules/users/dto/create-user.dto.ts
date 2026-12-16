@@ -12,28 +12,24 @@ import {
   MinLength,
 } from 'class-validator';
 import { Transform } from 'class-transformer';
-import { IsValidUserProfile } from './is-valid-user-profile.decorator';
+import { IsValidUserProfile } from '../decorators/is-valid-user-profile.decorator';
 
-export const ALLOWED_CREATABLE_USER_TYPES = [
-  'ADMIN',
-  'EMPLOYEE',
-  'CLIENT',
-] as const;
+export const ALLOWED_CREATABLE_USER_TYPES = ['EMPLOYEE'] as const;
 
 export type CreatableUserType = (typeof ALLOWED_CREATABLE_USER_TYPES)[number];
 
 export class CreateUserDto {
   @ApiProperty({
-    description: 'Category of account to create (ADMIN, EMPLOYEE, CLIENT)',
+    description: 'Internal employee account type',
     enum: ALLOWED_CREATABLE_USER_TYPES,
     example: 'EMPLOYEE',
   })
-  @IsNotEmpty({ message: 'userType is required.' })
+  @IsOptional()
   @IsString({ message: 'userType must be a string.' })
   @IsIn(ALLOWED_CREATABLE_USER_TYPES, {
     message: `userType must be one of: ${ALLOWED_CREATABLE_USER_TYPES.join(', ')}. Super Admin cannot be created via ordinary user creation.`,
   })
-  userType!: CreatableUserType;
+  userType?: CreatableUserType;
 
   @ApiProperty({
     description: 'Full legal name of the user',
@@ -98,7 +94,7 @@ export class CreateUserDto {
 
   @ApiPropertyOptional({
     description:
-      'Dynamic profile object matching the userType (EmployeeProfile for EMPLOYEE, ClientProfile for CLIENT, disallowed for ADMIN)',
+      'Employee profile',
   })
   @IsValidUserProfile()
   profile?: Record<string, any>;

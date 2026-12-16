@@ -8,7 +8,7 @@ import {
 import { FollowUpStatus } from '../../../generated/prisma/client';
 
 export class CreateLeadFollowUpDto {
-  @IsDateString({}, { message: 'scheduledAt must be a valid ISO date-time.' })
+  @IsDateString({ strict: true }, { message: 'scheduledAt must be a valid ISO date-time.' })
   @IsNotEmpty({ message: 'scheduledAt is required.' })
   scheduledAt: string;
 
@@ -23,7 +23,7 @@ export class CreateLeadFollowUpDto {
 
 export class UpdateLeadFollowUpDto {
   @IsOptional()
-  @IsDateString()
+  @IsDateString({ strict: true })
   scheduledAt?: string;
 
   @IsOptional()

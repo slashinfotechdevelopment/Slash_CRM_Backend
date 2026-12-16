@@ -1,0 +1,18 @@
+export const quotationPermissions = {
+  view: 'quotations.view',
+  create: 'quotations.create',
+  edit: 'quotations.update',
+  rate: 'quotations.override_rate',
+  discount: 'quotations.discount',
+  terms: 'quotations.override_payment_terms',
+  submit: 'quotations.submit',
+  decide: 'quotations.approve',
+  issue: 'quotations.issue',
+  revise: 'quotations.revise',
+  cancel: 'quotations.cancel',
+  history: 'quotations.view_history',
+  costView: 'quotations.view_costs',
+  costEdit: 'quotations.edit_costs',
+  profit: 'quotations.view_profitability',
+  rules: 'quotations.manage_approval_rules',
+} as const;

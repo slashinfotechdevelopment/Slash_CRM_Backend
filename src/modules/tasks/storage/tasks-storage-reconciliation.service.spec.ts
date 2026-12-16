@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { MediaStatus } from '../../../generated/prisma/client';
 import { LocalStorageProvider } from './local-storage.provider';
-import { TasksStorageReconciliationService } from './tasks-storage-reconciliation.service';
+import { TasksStorageReconciliationService } from './services/tasks-storage-reconciliation.service';
 
 describe('TasksStorageReconciliationService (Unit Tests)', () => {
   let service: TasksStorageReconciliationService;

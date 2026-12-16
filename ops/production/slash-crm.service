@@ -1,0 +1,40 @@
+[Unit]
+Description=Slash CRM backend
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=5min
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=slash-crm
+Group=slash-crm
+WorkingDirectory=/srv/slash-crm/current/backend
+EnvironmentFile=/etc/slash-crm/backend.env
+LoadCredential=JWT_SECRET:/etc/slash-crm/credentials/JWT_SECRET
+LoadCredential=OTP_HMAC_SECRET:/etc/slash-crm/credentials/OTP_HMAC_SECRET
+LoadCredential=SLASH_SETTINGS_KEYS:/etc/slash-crm/credentials/SLASH_SETTINGS_KEYS
+LoadCredential=DB_PASSWORD:/etc/slash-crm/credentials/DB_PASSWORD
+LoadCredential=SMTP_PASSWORD:/etc/slash-crm/credentials/SMTP_PASSWORD
+ExecStart=/usr/bin/env NODE_ENV=production /usr/bin/node dist/main.js
+Restart=on-failure
+RestartSec=5s
+RestartSteps=4
+RestartMaxDelaySec=40s
+KillSignal=SIGTERM
+KillMode=mixed
+TimeoutStopSec=95s
+UMask=0077
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/slash-crm
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=slash-crm
+LimitNOFILE=16384
+# Set MemoryHigh, MemoryMax and CPUQuota in a tested host-specific override.
+
+[Install]
+WantedBy=multi-user.target

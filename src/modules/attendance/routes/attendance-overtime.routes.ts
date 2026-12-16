@@ -1,0 +1,15 @@
+export const attendanceOvertimeRoutes = {
+  prefix: "attendance/overtime",
+  createRequestPermission: "attendance.request_overtime",
+  getMyRequestsPath: "my-requests",
+  getMyRequestsPermission: "attendance.request_overtime",
+  getScopedRequestsPermission: "attendance.view_overtime",
+  approveRequestPath: ":id/approve",
+  approveRequestPath2: ":id/approve",
+  approveRequestPermission: "attendance.approve_overtime",
+  rejectRequestPath: ":id/reject",
+  rejectRequestPath2: ":id/reject",
+  rejectRequestPermission: "attendance.approve_overtime",
+  cancelRequestPath: ":id/cancel",
+  cancelRequestPermission: "attendance.request_overtime",
+} as const;

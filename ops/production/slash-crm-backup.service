@@ -1,0 +1,18 @@
+[Unit]
+Description=Slash CRM database backup
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=slash-backup
+Group=slash-backup
+EnvironmentFile=/etc/slash-crm/backup.env
+LoadCredential=mysql.cnf:/etc/slash-crm/credentials/backup-mysql.cnf
+ExecStart=/srv/slash-crm/ops/mysql-backup.sh
+UMask=0077
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/backups/slash-crm
+TimeoutStartSec=1800

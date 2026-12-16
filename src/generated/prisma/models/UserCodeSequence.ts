@@ -39,6 +39,7 @@ export type UserCodeSequenceMinAggregateOutputType = {
   userTypeCode: string | null
   prefix: string | null
   lastNumber: number | null
+  retiredAt: Date | null
   updatedAt: Date | null
 }
 
@@ -47,6 +48,7 @@ export type UserCodeSequenceMaxAggregateOutputType = {
   userTypeCode: string | null
   prefix: string | null
   lastNumber: number | null
+  retiredAt: Date | null
   updatedAt: Date | null
 }
 
@@ -55,6 +57,7 @@ export type UserCodeSequenceCountAggregateOutputType = {
   userTypeCode: number
   prefix: number
   lastNumber: number
+  retiredAt: number
   updatedAt: number
   _all: number
 }
@@ -73,6 +76,7 @@ export type UserCodeSequenceMinAggregateInputType = {
   userTypeCode?: true
   prefix?: true
   lastNumber?: true
+  retiredAt?: true
   updatedAt?: true
 }
 
@@ -81,6 +85,7 @@ export type UserCodeSequenceMaxAggregateInputType = {
   userTypeCode?: true
   prefix?: true
   lastNumber?: true
+  retiredAt?: true
   updatedAt?: true
 }
 
@@ -89,6 +94,7 @@ export type UserCodeSequenceCountAggregateInputType = {
   userTypeCode?: true
   prefix?: true
   lastNumber?: true
+  retiredAt?: true
   updatedAt?: true
   _all?: true
 }
@@ -184,6 +190,7 @@ export type UserCodeSequenceGroupByOutputType = {
   userTypeCode: string
   prefix: string
   lastNumber: number
+  retiredAt: Date | null
   updatedAt: Date
   _count: UserCodeSequenceCountAggregateOutputType | null
   _avg: UserCodeSequenceAvgAggregateOutputType | null
@@ -215,6 +222,7 @@ export type UserCodeSequenceWhereInput = {
   userTypeCode?: Prisma.StringFilter<"UserCodeSequence"> | string
   prefix?: Prisma.StringFilter<"UserCodeSequence"> | string
   lastNumber?: Prisma.IntFilter<"UserCodeSequence"> | number
+  retiredAt?: Prisma.DateTimeNullableFilter<"UserCodeSequence"> | Date | string | null
   updatedAt?: Prisma.DateTimeFilter<"UserCodeSequence"> | Date | string
 }
 
@@ -223,6 +231,7 @@ export type UserCodeSequenceOrderByWithRelationInput = {
   userTypeCode?: Prisma.SortOrder
   prefix?: Prisma.SortOrder
   lastNumber?: Prisma.SortOrder
+  retiredAt?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _relevance?: Prisma.UserCodeSequenceOrderByRelevanceInput
 }
@@ -235,6 +244,7 @@ export type UserCodeSequenceWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UserCodeSequenceWhereInput | Prisma.UserCodeSequenceWhereInput[]
   prefix?: Prisma.StringFilter<"UserCodeSequence"> | string
   lastNumber?: Prisma.IntFilter<"UserCodeSequence"> | number
+  retiredAt?: Prisma.DateTimeNullableFilter<"UserCodeSequence"> | Date | string | null
   updatedAt?: Prisma.DateTimeFilter<"UserCodeSequence"> | Date | string
 }, "id" | "userTypeCode">
 
@@ -243,6 +253,7 @@ export type UserCodeSequenceOrderByWithAggregationInput = {
   userTypeCode?: Prisma.SortOrder
   prefix?: Prisma.SortOrder
   lastNumber?: Prisma.SortOrder
+  retiredAt?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCodeSequenceCountOrderByAggregateInput
   _avg?: Prisma.UserCodeSequenceAvgOrderByAggregateInput
@@ -259,6 +270,7 @@ export type UserCodeSequenceScalarWhereWithAggregatesInput = {
   userTypeCode?: Prisma.StringWithAggregatesFilter<"UserCodeSequence"> | string
   prefix?: Prisma.StringWithAggregatesFilter<"UserCodeSequence"> | string
   lastNumber?: Prisma.IntWithAggregatesFilter<"UserCodeSequence"> | number
+  retiredAt?: Prisma.DateTimeNullableWithAggregatesFilter<"UserCodeSequence"> | Date | string | null
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"UserCodeSequence"> | Date | string
 }
 
@@ -267,6 +279,7 @@ export type UserCodeSequenceCreateInput = {
   userTypeCode: string
   prefix: string
   lastNumber?: number
+  retiredAt?: Date | string | null
   updatedAt?: Date | string
 }
 
@@ -275,6 +288,7 @@ export type UserCodeSequenceUncheckedCreateInput = {
   userTypeCode: string
   prefix: string
   lastNumber?: number
+  retiredAt?: Date | string | null
   updatedAt?: Date | string
 }
 
@@ -283,6 +297,7 @@ export type UserCodeSequenceUpdateInput = {
   userTypeCode?: Prisma.StringFieldUpdateOperationsInput | string
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   lastNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -291,6 +306,7 @@ export type UserCodeSequenceUncheckedUpdateInput = {
   userTypeCode?: Prisma.StringFieldUpdateOperationsInput | string
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   lastNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -299,6 +315,7 @@ export type UserCodeSequenceCreateManyInput = {
   userTypeCode: string
   prefix: string
   lastNumber?: number
+  retiredAt?: Date | string | null
   updatedAt?: Date | string
 }
 
@@ -307,6 +324,7 @@ export type UserCodeSequenceUpdateManyMutationInput = {
   userTypeCode?: Prisma.StringFieldUpdateOperationsInput | string
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   lastNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -315,6 +333,7 @@ export type UserCodeSequenceUncheckedUpdateManyInput = {
   userTypeCode?: Prisma.StringFieldUpdateOperationsInput | string
   prefix?: Prisma.StringFieldUpdateOperationsInput | string
   lastNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  retiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -329,6 +348,7 @@ export type UserCodeSequenceCountOrderByAggregateInput = {
   userTypeCode?: Prisma.SortOrder
   prefix?: Prisma.SortOrder
   lastNumber?: Prisma.SortOrder
+  retiredAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -341,6 +361,7 @@ export type UserCodeSequenceMaxOrderByAggregateInput = {
   userTypeCode?: Prisma.SortOrder
   prefix?: Prisma.SortOrder
   lastNumber?: Prisma.SortOrder
+  retiredAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -349,19 +370,12 @@ export type UserCodeSequenceMinOrderByAggregateInput = {
   userTypeCode?: Prisma.SortOrder
   prefix?: Prisma.SortOrder
   lastNumber?: Prisma.SortOrder
+  retiredAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type UserCodeSequenceSumOrderByAggregateInput = {
   lastNumber?: Prisma.SortOrder
-}
-
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
 }
 
 
@@ -371,6 +385,7 @@ export type UserCodeSequenceSelect<ExtArgs extends runtime.Types.Extensions.Inte
   userTypeCode?: boolean
   prefix?: boolean
   lastNumber?: boolean
+  retiredAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["userCodeSequence"]>
 
@@ -381,10 +396,11 @@ export type UserCodeSequenceSelectScalar = {
   userTypeCode?: boolean
   prefix?: boolean
   lastNumber?: boolean
+  retiredAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserCodeSequenceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userTypeCode" | "prefix" | "lastNumber" | "updatedAt", ExtArgs["result"]["userCodeSequence"]>
+export type UserCodeSequenceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userTypeCode" | "prefix" | "lastNumber" | "retiredAt" | "updatedAt", ExtArgs["result"]["userCodeSequence"]>
 
 export type $UserCodeSequencePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "UserCodeSequence"
@@ -394,6 +410,7 @@ export type $UserCodeSequencePayload<ExtArgs extends runtime.Types.Extensions.In
     userTypeCode: string
     prefix: string
     lastNumber: number
+    retiredAt: Date | null
     updatedAt: Date
   }, ExtArgs["result"]["userCodeSequence"]>
   composites: {}
@@ -768,6 +785,7 @@ export interface UserCodeSequenceFieldRefs {
   readonly userTypeCode: Prisma.FieldRef<"UserCodeSequence", 'String'>
   readonly prefix: Prisma.FieldRef<"UserCodeSequence", 'String'>
   readonly lastNumber: Prisma.FieldRef<"UserCodeSequence", 'Int'>
+  readonly retiredAt: Prisma.FieldRef<"UserCodeSequence", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"UserCodeSequence", 'DateTime'>
 }
     

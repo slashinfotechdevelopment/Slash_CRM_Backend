@@ -1,3 +1,4 @@
+import { activeLoginIdentity } from '../utils/auth-eligibility.util';
 import {
   CanActivate,
   ExecutionContext,
@@ -9,9 +10,15 @@ import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import { Request } from 'express';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
-import { JwtPayload } from '../auth.service';
+import { JwtPayload } from '../types/auth-session.types';
 import { PrismaService } from '../../../database/prisma.service';
-import { RecordStatus, SessionStatus } from '../../../generated/prisma/enums';
+import { SessionStatus } from '../../../generated/prisma/enums';
+
+const verifiedIdentities = new WeakMap<Request, JwtPayload>();
+
+export function verifiedRequestIdentity(request: Request) {
+  return verifiedIdentities.get(request);
+}
 
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
@@ -33,6 +40,7 @@ export class JwtAuthGuard implements CanActivate {
     }
 
     const request = context.switchToHttp().getRequest<Request>();
+    if (verifiedRequestIdentity(request)) return true;
     const token = this.extractTokenFromHeader(request);
 
     if (!token) {
@@ -44,36 +52,33 @@ export class JwtAuthGuard implements CanActivate {
         secret: this.configService.getOrThrow<string>('JWT_SECRET'),
       });
 
-      // Verify active session exists in DB
-      if (payload.sessionId) {
-        const session = await this.prisma.userSession.findUnique({
-          where: { id: payload.sessionId },
-        });
-
-        if (
-          !session ||
-          session.status !== SessionStatus.ACTIVE ||
-          new Date() > session.expiresAt
-        ) {
-          throw new UnauthorizedException(
-            'Session expired or revoked. Please log in again.',
-          );
-        }
+      if (!payload.sub || !payload.sessionId) {
+        throw new UnauthorizedException('Authentication session required.');
+      }
+      const session = await this.prisma.userSession.findFirst({
+        where: { id: payload.sessionId, userId: payload.sub, status: SessionStatus.ACTIVE, expiresAt: { gt: new Date() } },
+        select: { id: true },
+      });
+      if (!session) {
+        throw new UnauthorizedException('Session expired or revoked. Please log in again.');
       }
 
       // Verify user exists and is active
       const user = await this.prisma.user.findFirst({
-        where: { id: payload.sub, deletedAt: null },
+        where: { id: payload.sub, ...activeLoginIdentity },
+        select: { userType: { select: { code: true } } },
       });
 
-      if (!user || user.status !== RecordStatus.ACTIVE) {
+      if (!user?.userType) {
         throw new UnauthorizedException(
           'User account is disabled or deactivated.',
         );
       }
 
       // Attach decoded user payload to request
-      (request as any).user = payload;
+      const verified = { ...payload, userType: user.userType.code };
+      verifiedIdentities.set(request, verified);
+      (request as Request & { user: JwtPayload }).user = verified;
       return true;
     } catch (error) {
       if (error instanceof UnauthorizedException) {

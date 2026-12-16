@@ -80,10 +80,10 @@ export class UserQueryDto {
 
   @ApiPropertyOptional({
     description: 'Filter by user type code',
-    enum: ['SUPER_ADMIN', 'ADMIN', 'EMPLOYEE', 'CLIENT'],
+    enum: ['SUPER_ADMIN', 'EMPLOYEE'],
   })
-  @IsIn(['SUPER_ADMIN', 'ADMIN', 'EMPLOYEE', 'CLIENT'], {
-    message: 'userType must be one of: SUPER_ADMIN, ADMIN, EMPLOYEE, CLIENT.',
+  @IsIn(['SUPER_ADMIN', 'EMPLOYEE'], {
+    message: 'userType must be one of: SUPER_ADMIN or EMPLOYEE.',
   })
   @IsOptional()
   userType?: string;

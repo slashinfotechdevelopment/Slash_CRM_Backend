@@ -1,3 +1,4 @@
+import { TaskExecutionDto } from './task-execution.dto';
 import {
   IsArray,
   IsDateString,
@@ -8,13 +9,12 @@ import {
   IsPositive,
   IsString,
   MaxLength,
-  Min,
 } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { TaskPriority } from '../../../generated/prisma/enums';
 
-export class CreateTaskDto {
+export class CreateTaskDto extends TaskExecutionDto {
   @ApiProperty({
     description: 'Task title.',
     example: 'Implement task assignment notification handler',

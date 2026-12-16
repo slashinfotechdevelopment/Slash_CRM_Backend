@@ -16,7 +16,9 @@ import {
   LeadQualificationStatus,
 } from '../../../generated/prisma/client';
 
-export class CreateLeadDto {
+import { LeadClassificationDto } from './lead-classification.dto';
+
+export class CreateLeadDto extends LeadClassificationDto {
   @IsOptional()
   @IsDateString()
   leadDate?: string;

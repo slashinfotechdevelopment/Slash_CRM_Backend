@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
-import { PermissionsService } from './permissions.service';
+import { BadRequestException, ConflictException } from '@nestjs/common';
+import { PermissionsService } from './services/permissions.service';
 import { PrismaService } from '../../database/prisma.service';
 import { AuditService } from '../../common/audit/audit.service';
 import { RecordStatus } from '../../generated/prisma/enums';

@@ -2,13 +2,13 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import { AppModule } from '../src/app.module';
 import { PrismaService } from '../src/database/prisma.service';
-import { UsersService } from '../src/modules/users/users.service';
+import { UserScopeService } from '../src/modules/users/services/user-scope.service';
 import { DataScope, RecordStatus } from '../src/generated/prisma/enums';
 
 describe('Phase 6.2.1: Attendance System Permissions & Module Setup (e2e)', () => {
   let app: INestApplication;
   let prisma: PrismaService;
-  let usersService: UsersService;
+  let usersService: UserScopeService;
 
   const expectedAttendancePermissions = [
     'attendance.view',
@@ -38,7 +38,7 @@ describe('Phase 6.2.1: Attendance System Permissions & Module Setup (e2e)', () =
     await app.init();
 
     prisma = app.get<PrismaService>(PrismaService);
-    usersService = app.get<UsersService>(UsersService);
+    usersService = app.get<UserScopeService>(UserScopeService);
   });
 
   afterAll(async () => {
@@ -154,7 +154,7 @@ describe('Phase 6.2.1: Attendance System Permissions & Module Setup (e2e)', () =
     expect(devPermCodes).not.toContain('attendance.resolve_incident');
   });
 
-  it('6. should verify UsersService.resolveActorDataScope for attendance.view', async () => {
+  it('6. should verify UserScopeService.resolveActorDataScope for attendance.view', async () => {
     // 6.1 Super Admin -> DataScope.ALL
     const superAdminUser = await prisma.user.findFirst({
       where: { userType: { code: 'SUPER_ADMIN' } },

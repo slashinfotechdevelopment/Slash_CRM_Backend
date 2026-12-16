@@ -1,3 +1,4 @@
+import { TaskExecutionDto } from './task-execution.dto';
 import {
   IsBoolean,
   IsDateString,
@@ -28,7 +29,7 @@ export enum SortOrder {
   DESC = 'desc',
 }
 
-export class QueryTasksDto {
+export class QueryTasksDto extends TaskExecutionDto {
   @ApiPropertyOptional({
     description: 'Page number for pagination.',
     default: 1,

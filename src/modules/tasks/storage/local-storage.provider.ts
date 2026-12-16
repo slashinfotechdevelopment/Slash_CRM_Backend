@@ -9,15 +9,12 @@ import {
 import * as crypto from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
-import { Readable, pipeline } from 'stream';
-import { promisify } from 'util';
+import { Readable } from 'stream';
 import {
   IStorageProvider,
   StorageFileStats,
   StorageWriteResult,
-} from './storage-provider.interface';
-
-const streamPipeline = promisify(pipeline);
+} from './types/storage.types';
 
 @Injectable()
 export class LocalStorageProvider implements IStorageProvider, OnModuleInit {

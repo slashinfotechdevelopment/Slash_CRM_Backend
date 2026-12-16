@@ -1,0 +1,17 @@
+export const trainingOperationsRoutes = {
+  prefix: "training/batches",
+  attendancePath: ":batchId/attendance",
+  markPath: ":batchId/attendance",
+  learningDetailPath: ":batchId/learning",
+  topicPath: ":batchId/topics/:id",
+  activityPath: ":batchId/activities",
+  submissionPath: ":batchId/activities/:id/submissions/:placement",
+  assessmentPath: ":batchId/assessments",
+  evaluationPath: ":batchId/assessments/:id/evaluations/:placement",
+  progressSummaryPath: ":batchId/progress",
+  finishPath: ":batchId/enrollments/:id/complete",
+  stipendDetailsPath: ":batchId/enrollments/:id/stipends",
+  policyPath: ":batchId/enrollments/:id/stipend-policy",
+  calculatePath: ":batchId/enrollments/:id/stipends",
+  decisionPath: ":batchId/enrollments/:id/stipends/:stipendId",
+} as const;

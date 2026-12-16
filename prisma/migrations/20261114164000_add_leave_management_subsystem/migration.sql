@@ -268,4 +268,3 @@ ALTER TABLE `weekly_off_policies` ADD CONSTRAINT `weekly_off_policies_department
 
 -- AddForeignKey
 ALTER TABLE `weekly_off_policies` ADD CONSTRAINT `weekly_off_policies_user_id_fkey` FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
-

@@ -15,8 +15,9 @@ export class EmailService {
 
   constructor(private readonly configService: ConfigService) {
     const host = this.configService.get<string>('SMTP_HOST');
-    const port = this.configService.get<number>('SMTP_PORT', 465);
-    const secure = this.configService.get<boolean>('SMTP_SECURE', true);
+    const port = Number(this.configService.get<string | number>('SMTP_PORT', 465));
+    const tls = this.configService.get<string | boolean>('SMTP_SECURE', true);
+    const secure = tls !== false && tls !== 'false';
     const user = this.configService.get<string>('SMTP_USER');
     const password = this.configService.get<string>('SMTP_PASSWORD');
 
@@ -49,22 +50,44 @@ export class EmailService {
       await this.transporter.verify();
       this.logger.log('SMTP connection verified successfully.');
       return true;
-    } catch (error) {
-      this.logger.error(
-        'SMTP connection verification failed.',
-        error instanceof Error ? error.stack : undefined,
-      );
+    } catch {
+      this.logger.error('SMTP connection verification failed.');
       throw new InternalServerErrorException(
         'Email service is currently unavailable.',
       );
     }
   }
 
+  notificationAvailable() { return this.transporter !== null; }
+
+  async sendNotification(to: string, subject: string, text: string): Promise<'ACCEPTED' | 'RETRYABLE' | 'REJECTED' | 'UNCERTAIN'> {
+    if (!this.transporter) return 'RETRYABLE';
+    if (/[^\x20-\x7e]/.test(to) || !/^[^\s<>;,]+@[^\s<>;,]+\.[^\s<>;,]+$/.test(to) || /[\r\n]/.test(subject)) return 'REJECTED';
+    const from = {
+      name: this.configService.get<string>('SMTP_FROM_NAME', 'Slash Infotech CRM'),
+      address: this.configService.get<string>('SMTP_FROM_EMAIL') || 'noreply@slashinfotech.com',
+    };
+    try {
+      const result = await this.transporter.sendMail({ from, to, subject, text, disableFileAccess: true, disableUrlAccess: true });
+      if (result.accepted?.length === 1 && !result.rejected?.length) return 'ACCEPTED';
+      return !result.accepted?.length && result.rejected?.length ? 'REJECTED' : 'UNCERTAIN';
+    } catch (error) {
+      const detail = error as { responseCode?: number; code?: string; command?: string };
+      const code = detail?.responseCode;
+      if (typeof code === 'number' && code >= 400 && code < 500) return 'RETRYABLE';
+      if (typeof code === 'number' && code >= 500 && code < 600) return 'REJECTED';
+      if (detail?.command === 'CONN' || ['EDNS', 'ECONNECTION', 'EAUTH'].includes(detail?.code ?? '')) return 'RETRYABLE';
+      return 'UNCERTAIN';
+    }
+  }
+
+
   async sendEmail(
     to: string,
     subject: string,
     html: string,
     text?: string,
+    options?: { privateDelivery?: boolean; attachments?: { filename: string; content: Buffer; contentType: string }[] },
   ): Promise<void> {
     if (!this.transporter) {
       this.logger.error('Attempted to send email, but SMTP transporter is not configured.');
@@ -83,7 +106,7 @@ export class EmailService {
       this.configService.get<string>('SMTP_FROM_EMAIL') || 'noreply@slashinfotech.com';
 
     try {
-      await this.transporter.sendMail({
+      const delivery = await this.transporter.sendMail({
         from: {
           name: fromName,
           address: fromEmail,
@@ -92,14 +115,14 @@ export class EmailService {
         subject,
         html,
         text,
+        attachments: options?.attachments,
       });
+      if (options?.privateDelivery && (!delivery.accepted?.length || delivery.rejected?.length))
+        throw new Error('SMTP did not accept the private message.');
 
-      this.logger.log(`Email successfully sent to ${to}`);
-    } catch (error) {
-      this.logger.error(
-        'Email delivery failed.',
-        error instanceof Error ? error.stack : undefined,
-      );
+      this.logger.log('Email accepted by SMTP.');
+    } catch {
+      this.logger.error('Email delivery failed.');
 
       throw new InternalServerErrorException(
         'Unable to send email. Please try again later.',

@@ -214,6 +214,16 @@ export type DepartmentWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Department"> | Date | string | null
+  supportTickets?: Prisma.SupportTicketListRelationFilter
+  trainingBatches?: Prisma.TrainingBatchListRelationFilter
+  projects?: Prisma.ProjectListRelationFilter
+  projectMembers?: Prisma.ProjectMemberListRelationFilter
+  executionWorkLogs?: Prisma.WorkLogListRelationFilter
+  proposals?: Prisma.ProposalListRelationFilter
+  quotations?: Prisma.QuotationListRelationFilter
+  deals?: Prisma.DealListRelationFilter
+  businessClients?: Prisma.ClientListRelationFilter
+  serviceOfferings?: Prisma.ServiceOfferingListRelationFilter
   parent?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
   children?: Prisma.DepartmentListRelationFilter
   users?: Prisma.UserDepartmentListRelationFilter
@@ -234,6 +244,16 @@ export type DepartmentOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  supportTickets?: Prisma.SupportTicketOrderByRelationAggregateInput
+  trainingBatches?: Prisma.TrainingBatchOrderByRelationAggregateInput
+  projects?: Prisma.ProjectOrderByRelationAggregateInput
+  projectMembers?: Prisma.ProjectMemberOrderByRelationAggregateInput
+  executionWorkLogs?: Prisma.WorkLogOrderByRelationAggregateInput
+  proposals?: Prisma.ProposalOrderByRelationAggregateInput
+  quotations?: Prisma.QuotationOrderByRelationAggregateInput
+  deals?: Prisma.DealOrderByRelationAggregateInput
+  businessClients?: Prisma.ClientOrderByRelationAggregateInput
+  serviceOfferings?: Prisma.ServiceOfferingOrderByRelationAggregateInput
   parent?: Prisma.DepartmentOrderByWithRelationInput
   children?: Prisma.DepartmentOrderByRelationAggregateInput
   users?: Prisma.UserDepartmentOrderByRelationAggregateInput
@@ -258,6 +278,16 @@ export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Department"> | Date | string | null
+  supportTickets?: Prisma.SupportTicketListRelationFilter
+  trainingBatches?: Prisma.TrainingBatchListRelationFilter
+  projects?: Prisma.ProjectListRelationFilter
+  projectMembers?: Prisma.ProjectMemberListRelationFilter
+  executionWorkLogs?: Prisma.WorkLogListRelationFilter
+  proposals?: Prisma.ProposalListRelationFilter
+  quotations?: Prisma.QuotationListRelationFilter
+  deals?: Prisma.DealListRelationFilter
+  businessClients?: Prisma.ClientListRelationFilter
+  serviceOfferings?: Prisma.ServiceOfferingListRelationFilter
   parent?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
   children?: Prisma.DepartmentListRelationFilter
   users?: Prisma.UserDepartmentListRelationFilter
@@ -307,6 +337,16 @@ export type DepartmentCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingCreateNestedManyWithoutDepartmentInput
   parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
   children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
   users?: Prisma.UserDepartmentCreateNestedManyWithoutDepartmentInput
@@ -327,6 +367,16 @@ export type DepartmentUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalUncheckedCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientUncheckedCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedCreateNestedManyWithoutDepartmentInput
   children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
   users?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutDepartmentInput
@@ -345,6 +395,16 @@ export type DepartmentUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUpdateManyWithoutDepartmentNestedInput
   parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
   children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
   users?: Prisma.UserDepartmentUpdateManyWithoutDepartmentNestedInput
@@ -365,6 +425,16 @@ export type DepartmentUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUncheckedUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUncheckedUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
   children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
   users?: Prisma.UserDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -621,6 +691,148 @@ export type DepartmentUpdateOneWithoutWeeklyOffPoliciesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutWeeklyOffPoliciesInput, Prisma.DepartmentUpdateWithoutWeeklyOffPoliciesInput>, Prisma.DepartmentUncheckedUpdateWithoutWeeklyOffPoliciesInput>
 }
 
+export type DepartmentCreateNestedOneWithoutBusinessClientsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutBusinessClientsInput, Prisma.DepartmentUncheckedCreateWithoutBusinessClientsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutBusinessClientsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneRequiredWithoutBusinessClientsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutBusinessClientsInput, Prisma.DepartmentUncheckedCreateWithoutBusinessClientsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutBusinessClientsInput
+  upsert?: Prisma.DepartmentUpsertWithoutBusinessClientsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutBusinessClientsInput, Prisma.DepartmentUpdateWithoutBusinessClientsInput>, Prisma.DepartmentUncheckedUpdateWithoutBusinessClientsInput>
+}
+
+export type DepartmentCreateNestedOneWithoutServiceOfferingsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutServiceOfferingsInput, Prisma.DepartmentUncheckedCreateWithoutServiceOfferingsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutServiceOfferingsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneRequiredWithoutServiceOfferingsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutServiceOfferingsInput, Prisma.DepartmentUncheckedCreateWithoutServiceOfferingsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutServiceOfferingsInput
+  upsert?: Prisma.DepartmentUpsertWithoutServiceOfferingsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutServiceOfferingsInput, Prisma.DepartmentUpdateWithoutServiceOfferingsInput>, Prisma.DepartmentUncheckedUpdateWithoutServiceOfferingsInput>
+}
+
+export type DepartmentCreateNestedOneWithoutDealsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutDealsInput, Prisma.DepartmentUncheckedCreateWithoutDealsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutDealsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneRequiredWithoutDealsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutDealsInput, Prisma.DepartmentUncheckedCreateWithoutDealsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutDealsInput
+  upsert?: Prisma.DepartmentUpsertWithoutDealsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutDealsInput, Prisma.DepartmentUpdateWithoutDealsInput>, Prisma.DepartmentUncheckedUpdateWithoutDealsInput>
+}
+
+export type DepartmentCreateNestedOneWithoutQuotationsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutQuotationsInput, Prisma.DepartmentUncheckedCreateWithoutQuotationsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutQuotationsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneRequiredWithoutQuotationsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutQuotationsInput, Prisma.DepartmentUncheckedCreateWithoutQuotationsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutQuotationsInput
+  upsert?: Prisma.DepartmentUpsertWithoutQuotationsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutQuotationsInput, Prisma.DepartmentUpdateWithoutQuotationsInput>, Prisma.DepartmentUncheckedUpdateWithoutQuotationsInput>
+}
+
+export type DepartmentCreateNestedOneWithoutProposalsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutProposalsInput, Prisma.DepartmentUncheckedCreateWithoutProposalsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutProposalsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneRequiredWithoutProposalsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutProposalsInput, Prisma.DepartmentUncheckedCreateWithoutProposalsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutProposalsInput
+  upsert?: Prisma.DepartmentUpsertWithoutProposalsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutProposalsInput, Prisma.DepartmentUpdateWithoutProposalsInput>, Prisma.DepartmentUncheckedUpdateWithoutProposalsInput>
+}
+
+export type DepartmentCreateNestedOneWithoutProjectsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutProjectsInput, Prisma.DepartmentUncheckedCreateWithoutProjectsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutProjectsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneRequiredWithoutProjectsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutProjectsInput, Prisma.DepartmentUncheckedCreateWithoutProjectsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutProjectsInput
+  upsert?: Prisma.DepartmentUpsertWithoutProjectsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutProjectsInput, Prisma.DepartmentUpdateWithoutProjectsInput>, Prisma.DepartmentUncheckedUpdateWithoutProjectsInput>
+}
+
+export type DepartmentCreateNestedOneWithoutProjectMembersInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutProjectMembersInput, Prisma.DepartmentUncheckedCreateWithoutProjectMembersInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutProjectMembersInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneRequiredWithoutProjectMembersNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutProjectMembersInput, Prisma.DepartmentUncheckedCreateWithoutProjectMembersInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutProjectMembersInput
+  upsert?: Prisma.DepartmentUpsertWithoutProjectMembersInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutProjectMembersInput, Prisma.DepartmentUpdateWithoutProjectMembersInput>, Prisma.DepartmentUncheckedUpdateWithoutProjectMembersInput>
+}
+
+export type DepartmentCreateNestedOneWithoutExecutionWorkLogsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutExecutionWorkLogsInput, Prisma.DepartmentUncheckedCreateWithoutExecutionWorkLogsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutExecutionWorkLogsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneRequiredWithoutExecutionWorkLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutExecutionWorkLogsInput, Prisma.DepartmentUncheckedCreateWithoutExecutionWorkLogsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutExecutionWorkLogsInput
+  upsert?: Prisma.DepartmentUpsertWithoutExecutionWorkLogsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutExecutionWorkLogsInput, Prisma.DepartmentUpdateWithoutExecutionWorkLogsInput>, Prisma.DepartmentUncheckedUpdateWithoutExecutionWorkLogsInput>
+}
+
+export type DepartmentCreateNestedOneWithoutTrainingBatchesInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutTrainingBatchesInput, Prisma.DepartmentUncheckedCreateWithoutTrainingBatchesInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutTrainingBatchesInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneRequiredWithoutTrainingBatchesNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutTrainingBatchesInput, Prisma.DepartmentUncheckedCreateWithoutTrainingBatchesInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutTrainingBatchesInput
+  upsert?: Prisma.DepartmentUpsertWithoutTrainingBatchesInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutTrainingBatchesInput, Prisma.DepartmentUpdateWithoutTrainingBatchesInput>, Prisma.DepartmentUncheckedUpdateWithoutTrainingBatchesInput>
+}
+
+export type DepartmentCreateNestedOneWithoutSupportTicketsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutSupportTicketsInput, Prisma.DepartmentUncheckedCreateWithoutSupportTicketsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutSupportTicketsInput
+  connect?: Prisma.DepartmentWhereUniqueInput
+}
+
+export type DepartmentUpdateOneWithoutSupportTicketsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutSupportTicketsInput, Prisma.DepartmentUncheckedCreateWithoutSupportTicketsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutSupportTicketsInput
+  upsert?: Prisma.DepartmentUpsertWithoutSupportTicketsInput
+  disconnect?: Prisma.DepartmentWhereInput | boolean
+  delete?: Prisma.DepartmentWhereInput | boolean
+  connect?: Prisma.DepartmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutSupportTicketsInput, Prisma.DepartmentUpdateWithoutSupportTicketsInput>, Prisma.DepartmentUncheckedUpdateWithoutSupportTicketsInput>
+}
+
 export type DepartmentCreateWithoutChildrenInput = {
   id?: string
   code: string
@@ -630,6 +842,16 @@ export type DepartmentCreateWithoutChildrenInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingCreateNestedManyWithoutDepartmentInput
   parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
   users?: Prisma.UserDepartmentCreateNestedManyWithoutDepartmentInput
   tasks?: Prisma.TaskCreateNestedManyWithoutDepartmentInput
@@ -649,6 +871,16 @@ export type DepartmentUncheckedCreateWithoutChildrenInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalUncheckedCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientUncheckedCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedCreateNestedManyWithoutDepartmentInput
   users?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutDepartmentInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutDepartmentInput
@@ -671,6 +903,16 @@ export type DepartmentCreateWithoutParentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingCreateNestedManyWithoutDepartmentInput
   children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
   users?: Prisma.UserDepartmentCreateNestedManyWithoutDepartmentInput
   tasks?: Prisma.TaskCreateNestedManyWithoutDepartmentInput
@@ -689,6 +931,16 @@ export type DepartmentUncheckedCreateWithoutParentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalUncheckedCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientUncheckedCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedCreateNestedManyWithoutDepartmentInput
   children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
   users?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutDepartmentInput
@@ -728,6 +980,16 @@ export type DepartmentUpdateWithoutChildrenInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUpdateManyWithoutDepartmentNestedInput
   parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
   users?: Prisma.UserDepartmentUpdateManyWithoutDepartmentNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutDepartmentNestedInput
@@ -747,6 +1009,16 @@ export type DepartmentUncheckedUpdateWithoutChildrenInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUncheckedUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUncheckedUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
   users?: Prisma.UserDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutDepartmentNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -795,6 +1067,16 @@ export type DepartmentCreateWithoutUsersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingCreateNestedManyWithoutDepartmentInput
   parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
   children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
   tasks?: Prisma.TaskCreateNestedManyWithoutDepartmentInput
@@ -814,6 +1096,16 @@ export type DepartmentUncheckedCreateWithoutUsersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalUncheckedCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientUncheckedCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedCreateNestedManyWithoutDepartmentInput
   children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutDepartmentInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutDepartmentInput
@@ -847,6 +1139,16 @@ export type DepartmentUpdateWithoutUsersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUpdateManyWithoutDepartmentNestedInput
   parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
   children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutDepartmentNestedInput
@@ -866,6 +1168,16 @@ export type DepartmentUncheckedUpdateWithoutUsersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUncheckedUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUncheckedUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
   children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutDepartmentNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -883,6 +1195,16 @@ export type DepartmentCreateWithoutTasksInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingCreateNestedManyWithoutDepartmentInput
   parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
   children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
   users?: Prisma.UserDepartmentCreateNestedManyWithoutDepartmentInput
@@ -902,6 +1224,16 @@ export type DepartmentUncheckedCreateWithoutTasksInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalUncheckedCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientUncheckedCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedCreateNestedManyWithoutDepartmentInput
   children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
   users?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutDepartmentInput
@@ -935,6 +1267,16 @@ export type DepartmentUpdateWithoutTasksInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUpdateManyWithoutDepartmentNestedInput
   parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
   children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
   users?: Prisma.UserDepartmentUpdateManyWithoutDepartmentNestedInput
@@ -954,6 +1296,16 @@ export type DepartmentUncheckedUpdateWithoutTasksInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUncheckedUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUncheckedUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
   children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
   users?: Prisma.UserDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -971,6 +1323,16 @@ export type DepartmentCreateWithoutLeadsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingCreateNestedManyWithoutDepartmentInput
   parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
   children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
   users?: Prisma.UserDepartmentCreateNestedManyWithoutDepartmentInput
@@ -990,6 +1352,16 @@ export type DepartmentUncheckedCreateWithoutLeadsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalUncheckedCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientUncheckedCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedCreateNestedManyWithoutDepartmentInput
   children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
   users?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutDepartmentInput
@@ -1023,6 +1395,16 @@ export type DepartmentUpdateWithoutLeadsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUpdateManyWithoutDepartmentNestedInput
   parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
   children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
   users?: Prisma.UserDepartmentUpdateManyWithoutDepartmentNestedInput
@@ -1042,6 +1424,16 @@ export type DepartmentUncheckedUpdateWithoutLeadsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUncheckedUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUncheckedUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
   children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
   users?: Prisma.UserDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -1059,6 +1451,16 @@ export type DepartmentCreateWithoutLeavePolicyVersionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingCreateNestedManyWithoutDepartmentInput
   parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
   children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
   users?: Prisma.UserDepartmentCreateNestedManyWithoutDepartmentInput
@@ -1078,6 +1480,16 @@ export type DepartmentUncheckedCreateWithoutLeavePolicyVersionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalUncheckedCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientUncheckedCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedCreateNestedManyWithoutDepartmentInput
   children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
   users?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutDepartmentInput
@@ -1111,6 +1523,16 @@ export type DepartmentUpdateWithoutLeavePolicyVersionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUpdateManyWithoutDepartmentNestedInput
   parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
   children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
   users?: Prisma.UserDepartmentUpdateManyWithoutDepartmentNestedInput
@@ -1130,6 +1552,16 @@ export type DepartmentUncheckedUpdateWithoutLeavePolicyVersionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUncheckedUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUncheckedUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
   children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
   users?: Prisma.UserDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -1147,6 +1579,16 @@ export type DepartmentCreateWithoutHolidaysInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingCreateNestedManyWithoutDepartmentInput
   parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
   children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
   users?: Prisma.UserDepartmentCreateNestedManyWithoutDepartmentInput
@@ -1166,6 +1608,16 @@ export type DepartmentUncheckedCreateWithoutHolidaysInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalUncheckedCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientUncheckedCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedCreateNestedManyWithoutDepartmentInput
   children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
   users?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutDepartmentInput
@@ -1199,6 +1651,16 @@ export type DepartmentUpdateWithoutHolidaysInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUpdateManyWithoutDepartmentNestedInput
   parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
   children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
   users?: Prisma.UserDepartmentUpdateManyWithoutDepartmentNestedInput
@@ -1218,6 +1680,16 @@ export type DepartmentUncheckedUpdateWithoutHolidaysInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUncheckedUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUncheckedUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
   children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
   users?: Prisma.UserDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -1235,6 +1707,16 @@ export type DepartmentCreateWithoutWeeklyOffPoliciesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingCreateNestedManyWithoutDepartmentInput
   parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
   children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
   users?: Prisma.UserDepartmentCreateNestedManyWithoutDepartmentInput
@@ -1254,6 +1736,16 @@ export type DepartmentUncheckedCreateWithoutWeeklyOffPoliciesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalUncheckedCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientUncheckedCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedCreateNestedManyWithoutDepartmentInput
   children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
   users?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutDepartmentInput
@@ -1287,6 +1779,16 @@ export type DepartmentUpdateWithoutWeeklyOffPoliciesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUpdateManyWithoutDepartmentNestedInput
   parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
   children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
   users?: Prisma.UserDepartmentUpdateManyWithoutDepartmentNestedInput
@@ -1306,12 +1808,1302 @@ export type DepartmentUncheckedUpdateWithoutWeeklyOffPoliciesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUncheckedUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUncheckedUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
   children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
   users?: Prisma.UserDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutDepartmentNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutDepartmentNestedInput
   leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedUpdateManyWithoutDepartmentNestedInput
   holidays?: Prisma.HolidayUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutBusinessClientsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  status?: $Enums.RecordStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingCreateNestedManyWithoutDepartmentInput
+  parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
+  children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
+  users?: Prisma.UserDepartmentCreateNestedManyWithoutDepartmentInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutDepartmentInput
+  leads?: Prisma.LeadCreateNestedManyWithoutDepartmentInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionCreateNestedManyWithoutDepartmentInput
+  holidays?: Prisma.HolidayCreateNestedManyWithoutDepartmentInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutBusinessClientsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  parentId?: string | null
+  status?: $Enums.RecordStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalUncheckedCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedCreateNestedManyWithoutDepartmentInput
+  children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
+  users?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutDepartmentInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutDepartmentInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedCreateNestedManyWithoutDepartmentInput
+  holidays?: Prisma.HolidayUncheckedCreateNestedManyWithoutDepartmentInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutBusinessClientsInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutBusinessClientsInput, Prisma.DepartmentUncheckedCreateWithoutBusinessClientsInput>
+}
+
+export type DepartmentUpsertWithoutBusinessClientsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutBusinessClientsInput, Prisma.DepartmentUncheckedUpdateWithoutBusinessClientsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutBusinessClientsInput, Prisma.DepartmentUncheckedCreateWithoutBusinessClientsInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutBusinessClientsInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutBusinessClientsInput, Prisma.DepartmentUncheckedUpdateWithoutBusinessClientsInput>
+}
+
+export type DepartmentUpdateWithoutBusinessClientsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUpdateManyWithoutDepartmentNestedInput
+  parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
+  users?: Prisma.UserDepartmentUpdateManyWithoutDepartmentNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutDepartmentNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutDepartmentNestedInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUpdateManyWithoutDepartmentNestedInput
+  holidays?: Prisma.HolidayUpdateManyWithoutDepartmentNestedInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutBusinessClientsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUncheckedUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
+  children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
+  users?: Prisma.UserDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutDepartmentNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutDepartmentNestedInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedUpdateManyWithoutDepartmentNestedInput
+  holidays?: Prisma.HolidayUncheckedUpdateManyWithoutDepartmentNestedInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutServiceOfferingsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  status?: $Enums.RecordStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientCreateNestedManyWithoutDepartmentInput
+  parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
+  children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
+  users?: Prisma.UserDepartmentCreateNestedManyWithoutDepartmentInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutDepartmentInput
+  leads?: Prisma.LeadCreateNestedManyWithoutDepartmentInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionCreateNestedManyWithoutDepartmentInput
+  holidays?: Prisma.HolidayCreateNestedManyWithoutDepartmentInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutServiceOfferingsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  parentId?: string | null
+  status?: $Enums.RecordStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalUncheckedCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientUncheckedCreateNestedManyWithoutDepartmentInput
+  children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
+  users?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutDepartmentInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutDepartmentInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedCreateNestedManyWithoutDepartmentInput
+  holidays?: Prisma.HolidayUncheckedCreateNestedManyWithoutDepartmentInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutServiceOfferingsInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutServiceOfferingsInput, Prisma.DepartmentUncheckedCreateWithoutServiceOfferingsInput>
+}
+
+export type DepartmentUpsertWithoutServiceOfferingsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutServiceOfferingsInput, Prisma.DepartmentUncheckedUpdateWithoutServiceOfferingsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutServiceOfferingsInput, Prisma.DepartmentUncheckedCreateWithoutServiceOfferingsInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutServiceOfferingsInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutServiceOfferingsInput, Prisma.DepartmentUncheckedUpdateWithoutServiceOfferingsInput>
+}
+
+export type DepartmentUpdateWithoutServiceOfferingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUpdateManyWithoutDepartmentNestedInput
+  parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
+  users?: Prisma.UserDepartmentUpdateManyWithoutDepartmentNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutDepartmentNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutDepartmentNestedInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUpdateManyWithoutDepartmentNestedInput
+  holidays?: Prisma.HolidayUpdateManyWithoutDepartmentNestedInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutServiceOfferingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUncheckedUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUncheckedUpdateManyWithoutDepartmentNestedInput
+  children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
+  users?: Prisma.UserDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutDepartmentNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutDepartmentNestedInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedUpdateManyWithoutDepartmentNestedInput
+  holidays?: Prisma.HolidayUncheckedUpdateManyWithoutDepartmentNestedInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutDealsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  status?: $Enums.RecordStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingCreateNestedManyWithoutDepartmentInput
+  parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
+  children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
+  users?: Prisma.UserDepartmentCreateNestedManyWithoutDepartmentInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutDepartmentInput
+  leads?: Prisma.LeadCreateNestedManyWithoutDepartmentInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionCreateNestedManyWithoutDepartmentInput
+  holidays?: Prisma.HolidayCreateNestedManyWithoutDepartmentInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutDealsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  parentId?: string | null
+  status?: $Enums.RecordStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalUncheckedCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientUncheckedCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedCreateNestedManyWithoutDepartmentInput
+  children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
+  users?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutDepartmentInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutDepartmentInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedCreateNestedManyWithoutDepartmentInput
+  holidays?: Prisma.HolidayUncheckedCreateNestedManyWithoutDepartmentInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutDealsInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutDealsInput, Prisma.DepartmentUncheckedCreateWithoutDealsInput>
+}
+
+export type DepartmentUpsertWithoutDealsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutDealsInput, Prisma.DepartmentUncheckedUpdateWithoutDealsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutDealsInput, Prisma.DepartmentUncheckedCreateWithoutDealsInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutDealsInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutDealsInput, Prisma.DepartmentUncheckedUpdateWithoutDealsInput>
+}
+
+export type DepartmentUpdateWithoutDealsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUpdateManyWithoutDepartmentNestedInput
+  parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
+  users?: Prisma.UserDepartmentUpdateManyWithoutDepartmentNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutDepartmentNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutDepartmentNestedInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUpdateManyWithoutDepartmentNestedInput
+  holidays?: Prisma.HolidayUpdateManyWithoutDepartmentNestedInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutDealsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUncheckedUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUncheckedUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
+  children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
+  users?: Prisma.UserDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutDepartmentNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutDepartmentNestedInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedUpdateManyWithoutDepartmentNestedInput
+  holidays?: Prisma.HolidayUncheckedUpdateManyWithoutDepartmentNestedInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutQuotationsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  status?: $Enums.RecordStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingCreateNestedManyWithoutDepartmentInput
+  parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
+  children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
+  users?: Prisma.UserDepartmentCreateNestedManyWithoutDepartmentInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutDepartmentInput
+  leads?: Prisma.LeadCreateNestedManyWithoutDepartmentInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionCreateNestedManyWithoutDepartmentInput
+  holidays?: Prisma.HolidayCreateNestedManyWithoutDepartmentInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutQuotationsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  parentId?: string | null
+  status?: $Enums.RecordStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalUncheckedCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientUncheckedCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedCreateNestedManyWithoutDepartmentInput
+  children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
+  users?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutDepartmentInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutDepartmentInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedCreateNestedManyWithoutDepartmentInput
+  holidays?: Prisma.HolidayUncheckedCreateNestedManyWithoutDepartmentInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutQuotationsInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutQuotationsInput, Prisma.DepartmentUncheckedCreateWithoutQuotationsInput>
+}
+
+export type DepartmentUpsertWithoutQuotationsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutQuotationsInput, Prisma.DepartmentUncheckedUpdateWithoutQuotationsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutQuotationsInput, Prisma.DepartmentUncheckedCreateWithoutQuotationsInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutQuotationsInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutQuotationsInput, Prisma.DepartmentUncheckedUpdateWithoutQuotationsInput>
+}
+
+export type DepartmentUpdateWithoutQuotationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUpdateManyWithoutDepartmentNestedInput
+  parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
+  users?: Prisma.UserDepartmentUpdateManyWithoutDepartmentNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutDepartmentNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutDepartmentNestedInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUpdateManyWithoutDepartmentNestedInput
+  holidays?: Prisma.HolidayUpdateManyWithoutDepartmentNestedInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutQuotationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUncheckedUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUncheckedUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
+  children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
+  users?: Prisma.UserDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutDepartmentNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutDepartmentNestedInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedUpdateManyWithoutDepartmentNestedInput
+  holidays?: Prisma.HolidayUncheckedUpdateManyWithoutDepartmentNestedInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutProposalsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  status?: $Enums.RecordStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingCreateNestedManyWithoutDepartmentInput
+  parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
+  children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
+  users?: Prisma.UserDepartmentCreateNestedManyWithoutDepartmentInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutDepartmentInput
+  leads?: Prisma.LeadCreateNestedManyWithoutDepartmentInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionCreateNestedManyWithoutDepartmentInput
+  holidays?: Prisma.HolidayCreateNestedManyWithoutDepartmentInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutProposalsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  parentId?: string | null
+  status?: $Enums.RecordStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientUncheckedCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedCreateNestedManyWithoutDepartmentInput
+  children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
+  users?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutDepartmentInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutDepartmentInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedCreateNestedManyWithoutDepartmentInput
+  holidays?: Prisma.HolidayUncheckedCreateNestedManyWithoutDepartmentInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutProposalsInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutProposalsInput, Prisma.DepartmentUncheckedCreateWithoutProposalsInput>
+}
+
+export type DepartmentUpsertWithoutProposalsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutProposalsInput, Prisma.DepartmentUncheckedUpdateWithoutProposalsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutProposalsInput, Prisma.DepartmentUncheckedCreateWithoutProposalsInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutProposalsInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutProposalsInput, Prisma.DepartmentUncheckedUpdateWithoutProposalsInput>
+}
+
+export type DepartmentUpdateWithoutProposalsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUpdateManyWithoutDepartmentNestedInput
+  parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
+  users?: Prisma.UserDepartmentUpdateManyWithoutDepartmentNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutDepartmentNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutDepartmentNestedInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUpdateManyWithoutDepartmentNestedInput
+  holidays?: Prisma.HolidayUpdateManyWithoutDepartmentNestedInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutProposalsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUncheckedUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
+  children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
+  users?: Prisma.UserDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutDepartmentNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutDepartmentNestedInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedUpdateManyWithoutDepartmentNestedInput
+  holidays?: Prisma.HolidayUncheckedUpdateManyWithoutDepartmentNestedInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutProjectsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  status?: $Enums.RecordStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingCreateNestedManyWithoutDepartmentInput
+  parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
+  children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
+  users?: Prisma.UserDepartmentCreateNestedManyWithoutDepartmentInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutDepartmentInput
+  leads?: Prisma.LeadCreateNestedManyWithoutDepartmentInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionCreateNestedManyWithoutDepartmentInput
+  holidays?: Prisma.HolidayCreateNestedManyWithoutDepartmentInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutProjectsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  parentId?: string | null
+  status?: $Enums.RecordStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalUncheckedCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientUncheckedCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedCreateNestedManyWithoutDepartmentInput
+  children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
+  users?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutDepartmentInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutDepartmentInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedCreateNestedManyWithoutDepartmentInput
+  holidays?: Prisma.HolidayUncheckedCreateNestedManyWithoutDepartmentInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutProjectsInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutProjectsInput, Prisma.DepartmentUncheckedCreateWithoutProjectsInput>
+}
+
+export type DepartmentUpsertWithoutProjectsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutProjectsInput, Prisma.DepartmentUncheckedUpdateWithoutProjectsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutProjectsInput, Prisma.DepartmentUncheckedCreateWithoutProjectsInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutProjectsInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutProjectsInput, Prisma.DepartmentUncheckedUpdateWithoutProjectsInput>
+}
+
+export type DepartmentUpdateWithoutProjectsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUpdateManyWithoutDepartmentNestedInput
+  parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
+  users?: Prisma.UserDepartmentUpdateManyWithoutDepartmentNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutDepartmentNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutDepartmentNestedInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUpdateManyWithoutDepartmentNestedInput
+  holidays?: Prisma.HolidayUpdateManyWithoutDepartmentNestedInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutProjectsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUncheckedUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUncheckedUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
+  children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
+  users?: Prisma.UserDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutDepartmentNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutDepartmentNestedInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedUpdateManyWithoutDepartmentNestedInput
+  holidays?: Prisma.HolidayUncheckedUpdateManyWithoutDepartmentNestedInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutProjectMembersInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  status?: $Enums.RecordStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingCreateNestedManyWithoutDepartmentInput
+  parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
+  children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
+  users?: Prisma.UserDepartmentCreateNestedManyWithoutDepartmentInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutDepartmentInput
+  leads?: Prisma.LeadCreateNestedManyWithoutDepartmentInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionCreateNestedManyWithoutDepartmentInput
+  holidays?: Prisma.HolidayCreateNestedManyWithoutDepartmentInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutProjectMembersInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  parentId?: string | null
+  status?: $Enums.RecordStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalUncheckedCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientUncheckedCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedCreateNestedManyWithoutDepartmentInput
+  children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
+  users?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutDepartmentInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutDepartmentInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedCreateNestedManyWithoutDepartmentInput
+  holidays?: Prisma.HolidayUncheckedCreateNestedManyWithoutDepartmentInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutProjectMembersInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutProjectMembersInput, Prisma.DepartmentUncheckedCreateWithoutProjectMembersInput>
+}
+
+export type DepartmentUpsertWithoutProjectMembersInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutProjectMembersInput, Prisma.DepartmentUncheckedUpdateWithoutProjectMembersInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutProjectMembersInput, Prisma.DepartmentUncheckedCreateWithoutProjectMembersInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutProjectMembersInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutProjectMembersInput, Prisma.DepartmentUncheckedUpdateWithoutProjectMembersInput>
+}
+
+export type DepartmentUpdateWithoutProjectMembersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUpdateManyWithoutDepartmentNestedInput
+  parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
+  users?: Prisma.UserDepartmentUpdateManyWithoutDepartmentNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutDepartmentNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutDepartmentNestedInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUpdateManyWithoutDepartmentNestedInput
+  holidays?: Prisma.HolidayUpdateManyWithoutDepartmentNestedInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutProjectMembersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUncheckedUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUncheckedUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
+  children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
+  users?: Prisma.UserDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutDepartmentNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutDepartmentNestedInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedUpdateManyWithoutDepartmentNestedInput
+  holidays?: Prisma.HolidayUncheckedUpdateManyWithoutDepartmentNestedInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutExecutionWorkLogsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  status?: $Enums.RecordStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingCreateNestedManyWithoutDepartmentInput
+  parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
+  children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
+  users?: Prisma.UserDepartmentCreateNestedManyWithoutDepartmentInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutDepartmentInput
+  leads?: Prisma.LeadCreateNestedManyWithoutDepartmentInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionCreateNestedManyWithoutDepartmentInput
+  holidays?: Prisma.HolidayCreateNestedManyWithoutDepartmentInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutExecutionWorkLogsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  parentId?: string | null
+  status?: $Enums.RecordStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutDepartmentInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalUncheckedCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientUncheckedCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedCreateNestedManyWithoutDepartmentInput
+  children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
+  users?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutDepartmentInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutDepartmentInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedCreateNestedManyWithoutDepartmentInput
+  holidays?: Prisma.HolidayUncheckedCreateNestedManyWithoutDepartmentInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutExecutionWorkLogsInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutExecutionWorkLogsInput, Prisma.DepartmentUncheckedCreateWithoutExecutionWorkLogsInput>
+}
+
+export type DepartmentUpsertWithoutExecutionWorkLogsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutExecutionWorkLogsInput, Prisma.DepartmentUncheckedUpdateWithoutExecutionWorkLogsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutExecutionWorkLogsInput, Prisma.DepartmentUncheckedCreateWithoutExecutionWorkLogsInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutExecutionWorkLogsInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutExecutionWorkLogsInput, Prisma.DepartmentUncheckedUpdateWithoutExecutionWorkLogsInput>
+}
+
+export type DepartmentUpdateWithoutExecutionWorkLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUpdateManyWithoutDepartmentNestedInput
+  parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
+  users?: Prisma.UserDepartmentUpdateManyWithoutDepartmentNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutDepartmentNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutDepartmentNestedInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUpdateManyWithoutDepartmentNestedInput
+  holidays?: Prisma.HolidayUpdateManyWithoutDepartmentNestedInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutExecutionWorkLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUncheckedUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUncheckedUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
+  children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
+  users?: Prisma.UserDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutDepartmentNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutDepartmentNestedInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedUpdateManyWithoutDepartmentNestedInput
+  holidays?: Prisma.HolidayUncheckedUpdateManyWithoutDepartmentNestedInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutTrainingBatchesInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  status?: $Enums.RecordStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingCreateNestedManyWithoutDepartmentInput
+  parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
+  children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
+  users?: Prisma.UserDepartmentCreateNestedManyWithoutDepartmentInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutDepartmentInput
+  leads?: Prisma.LeadCreateNestedManyWithoutDepartmentInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionCreateNestedManyWithoutDepartmentInput
+  holidays?: Prisma.HolidayCreateNestedManyWithoutDepartmentInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutTrainingBatchesInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  parentId?: string | null
+  status?: $Enums.RecordStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalUncheckedCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientUncheckedCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedCreateNestedManyWithoutDepartmentInput
+  children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
+  users?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutDepartmentInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutDepartmentInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedCreateNestedManyWithoutDepartmentInput
+  holidays?: Prisma.HolidayUncheckedCreateNestedManyWithoutDepartmentInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutTrainingBatchesInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutTrainingBatchesInput, Prisma.DepartmentUncheckedCreateWithoutTrainingBatchesInput>
+}
+
+export type DepartmentUpsertWithoutTrainingBatchesInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutTrainingBatchesInput, Prisma.DepartmentUncheckedUpdateWithoutTrainingBatchesInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutTrainingBatchesInput, Prisma.DepartmentUncheckedCreateWithoutTrainingBatchesInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutTrainingBatchesInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutTrainingBatchesInput, Prisma.DepartmentUncheckedUpdateWithoutTrainingBatchesInput>
+}
+
+export type DepartmentUpdateWithoutTrainingBatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUpdateManyWithoutDepartmentNestedInput
+  parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
+  users?: Prisma.UserDepartmentUpdateManyWithoutDepartmentNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutDepartmentNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutDepartmentNestedInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUpdateManyWithoutDepartmentNestedInput
+  holidays?: Prisma.HolidayUpdateManyWithoutDepartmentNestedInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutTrainingBatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUncheckedUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUncheckedUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
+  children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
+  users?: Prisma.UserDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutDepartmentNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutDepartmentNestedInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedUpdateManyWithoutDepartmentNestedInput
+  holidays?: Prisma.HolidayUncheckedUpdateManyWithoutDepartmentNestedInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUncheckedUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentCreateWithoutSupportTicketsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  status?: $Enums.RecordStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  trainingBatches?: Prisma.TrainingBatchCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingCreateNestedManyWithoutDepartmentInput
+  parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
+  children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
+  users?: Prisma.UserDepartmentCreateNestedManyWithoutDepartmentInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutDepartmentInput
+  leads?: Prisma.LeadCreateNestedManyWithoutDepartmentInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionCreateNestedManyWithoutDepartmentInput
+  holidays?: Prisma.HolidayCreateNestedManyWithoutDepartmentInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentUncheckedCreateWithoutSupportTicketsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  parentId?: string | null
+  status?: $Enums.RecordStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  trainingBatches?: Prisma.TrainingBatchUncheckedCreateNestedManyWithoutDepartmentInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutDepartmentInput
+  projectMembers?: Prisma.ProjectMemberUncheckedCreateNestedManyWithoutDepartmentInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutDepartmentInput
+  proposals?: Prisma.ProposalUncheckedCreateNestedManyWithoutDepartmentInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutDepartmentInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutDepartmentInput
+  businessClients?: Prisma.ClientUncheckedCreateNestedManyWithoutDepartmentInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedCreateNestedManyWithoutDepartmentInput
+  children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
+  users?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutDepartmentInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutDepartmentInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutDepartmentInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedCreateNestedManyWithoutDepartmentInput
+  holidays?: Prisma.HolidayUncheckedCreateNestedManyWithoutDepartmentInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUncheckedCreateNestedManyWithoutDepartmentInput
+}
+
+export type DepartmentCreateOrConnectWithoutSupportTicketsInput = {
+  where: Prisma.DepartmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutSupportTicketsInput, Prisma.DepartmentUncheckedCreateWithoutSupportTicketsInput>
+}
+
+export type DepartmentUpsertWithoutSupportTicketsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutSupportTicketsInput, Prisma.DepartmentUncheckedUpdateWithoutSupportTicketsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutSupportTicketsInput, Prisma.DepartmentUncheckedCreateWithoutSupportTicketsInput>
+  where?: Prisma.DepartmentWhereInput
+}
+
+export type DepartmentUpdateToOneWithWhereWithoutSupportTicketsInput = {
+  where?: Prisma.DepartmentWhereInput
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutSupportTicketsInput, Prisma.DepartmentUncheckedUpdateWithoutSupportTicketsInput>
+}
+
+export type DepartmentUpdateWithoutSupportTicketsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingBatches?: Prisma.TrainingBatchUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUpdateManyWithoutDepartmentNestedInput
+  parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
+  users?: Prisma.UserDepartmentUpdateManyWithoutDepartmentNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutDepartmentNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutDepartmentNestedInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUpdateManyWithoutDepartmentNestedInput
+  holidays?: Prisma.HolidayUpdateManyWithoutDepartmentNestedInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUpdateManyWithoutDepartmentNestedInput
+}
+
+export type DepartmentUncheckedUpdateWithoutSupportTicketsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trainingBatches?: Prisma.TrainingBatchUncheckedUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUncheckedUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUncheckedUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
+  children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
+  users?: Prisma.UserDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutDepartmentNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutDepartmentNestedInput
+  leavePolicyVersions?: Prisma.LeavePolicyVersionUncheckedUpdateManyWithoutDepartmentNestedInput
+  holidays?: Prisma.HolidayUncheckedUpdateManyWithoutDepartmentNestedInput
+  weeklyOffPolicies?: Prisma.WeeklyOffPolicyUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateManyParentInput = {
@@ -1334,6 +3126,16 @@ export type DepartmentUpdateWithoutParentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUpdateManyWithoutDepartmentNestedInput
   children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
   users?: Prisma.UserDepartmentUpdateManyWithoutDepartmentNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutDepartmentNestedInput
@@ -1352,6 +3154,16 @@ export type DepartmentUncheckedUpdateWithoutParentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportTickets?: Prisma.SupportTicketUncheckedUpdateManyWithoutDepartmentNestedInput
+  trainingBatches?: Prisma.TrainingBatchUncheckedUpdateManyWithoutDepartmentNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutDepartmentNestedInput
+  projectMembers?: Prisma.ProjectMemberUncheckedUpdateManyWithoutDepartmentNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutDepartmentNestedInput
+  proposals?: Prisma.ProposalUncheckedUpdateManyWithoutDepartmentNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutDepartmentNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutDepartmentNestedInput
+  businessClients?: Prisma.ClientUncheckedUpdateManyWithoutDepartmentNestedInput
+  serviceOfferings?: Prisma.ServiceOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
   children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
   users?: Prisma.UserDepartmentUncheckedUpdateManyWithoutDepartmentNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -1378,6 +3190,16 @@ export type DepartmentUncheckedUpdateManyWithoutParentInput = {
  */
 
 export type DepartmentCountOutputType = {
+  supportTickets: number
+  trainingBatches: number
+  projects: number
+  projectMembers: number
+  executionWorkLogs: number
+  proposals: number
+  quotations: number
+  deals: number
+  businessClients: number
+  serviceOfferings: number
   children: number
   users: number
   tasks: number
@@ -1388,6 +3210,16 @@ export type DepartmentCountOutputType = {
 }
 
 export type DepartmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  supportTickets?: boolean | DepartmentCountOutputTypeCountSupportTicketsArgs
+  trainingBatches?: boolean | DepartmentCountOutputTypeCountTrainingBatchesArgs
+  projects?: boolean | DepartmentCountOutputTypeCountProjectsArgs
+  projectMembers?: boolean | DepartmentCountOutputTypeCountProjectMembersArgs
+  executionWorkLogs?: boolean | DepartmentCountOutputTypeCountExecutionWorkLogsArgs
+  proposals?: boolean | DepartmentCountOutputTypeCountProposalsArgs
+  quotations?: boolean | DepartmentCountOutputTypeCountQuotationsArgs
+  deals?: boolean | DepartmentCountOutputTypeCountDealsArgs
+  businessClients?: boolean | DepartmentCountOutputTypeCountBusinessClientsArgs
+  serviceOfferings?: boolean | DepartmentCountOutputTypeCountServiceOfferingsArgs
   children?: boolean | DepartmentCountOutputTypeCountChildrenArgs
   users?: boolean | DepartmentCountOutputTypeCountUsersArgs
   tasks?: boolean | DepartmentCountOutputTypeCountTasksArgs
@@ -1405,6 +3237,76 @@ export type DepartmentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
    * Select specific fields to fetch from the DepartmentCountOutputType
    */
   select?: Prisma.DepartmentCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountSupportTicketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SupportTicketWhereInput
+}
+
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountTrainingBatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TrainingBatchWhereInput
+}
+
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountProjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectWhereInput
+}
+
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountProjectMembersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectMemberWhereInput
+}
+
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountExecutionWorkLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkLogWhereInput
+}
+
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountProposalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProposalWhereInput
+}
+
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountQuotationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.QuotationWhereInput
+}
+
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountDealsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DealWhereInput
+}
+
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountBusinessClientsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClientWhereInput
+}
+
+/**
+ * DepartmentCountOutputType without action
+ */
+export type DepartmentCountOutputTypeCountServiceOfferingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ServiceOfferingWhereInput
 }
 
 /**
@@ -1467,6 +3369,16 @@ export type DepartmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
+  supportTickets?: boolean | Prisma.Department$supportTicketsArgs<ExtArgs>
+  trainingBatches?: boolean | Prisma.Department$trainingBatchesArgs<ExtArgs>
+  projects?: boolean | Prisma.Department$projectsArgs<ExtArgs>
+  projectMembers?: boolean | Prisma.Department$projectMembersArgs<ExtArgs>
+  executionWorkLogs?: boolean | Prisma.Department$executionWorkLogsArgs<ExtArgs>
+  proposals?: boolean | Prisma.Department$proposalsArgs<ExtArgs>
+  quotations?: boolean | Prisma.Department$quotationsArgs<ExtArgs>
+  deals?: boolean | Prisma.Department$dealsArgs<ExtArgs>
+  businessClients?: boolean | Prisma.Department$businessClientsArgs<ExtArgs>
+  serviceOfferings?: boolean | Prisma.Department$serviceOfferingsArgs<ExtArgs>
   parent?: boolean | Prisma.Department$parentArgs<ExtArgs>
   children?: boolean | Prisma.Department$childrenArgs<ExtArgs>
   users?: boolean | Prisma.Department$usersArgs<ExtArgs>
@@ -1494,6 +3406,16 @@ export type DepartmentSelectScalar = {
 
 export type DepartmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "description" | "parentId" | "status" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["department"]>
 export type DepartmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  supportTickets?: boolean | Prisma.Department$supportTicketsArgs<ExtArgs>
+  trainingBatches?: boolean | Prisma.Department$trainingBatchesArgs<ExtArgs>
+  projects?: boolean | Prisma.Department$projectsArgs<ExtArgs>
+  projectMembers?: boolean | Prisma.Department$projectMembersArgs<ExtArgs>
+  executionWorkLogs?: boolean | Prisma.Department$executionWorkLogsArgs<ExtArgs>
+  proposals?: boolean | Prisma.Department$proposalsArgs<ExtArgs>
+  quotations?: boolean | Prisma.Department$quotationsArgs<ExtArgs>
+  deals?: boolean | Prisma.Department$dealsArgs<ExtArgs>
+  businessClients?: boolean | Prisma.Department$businessClientsArgs<ExtArgs>
+  serviceOfferings?: boolean | Prisma.Department$serviceOfferingsArgs<ExtArgs>
   parent?: boolean | Prisma.Department$parentArgs<ExtArgs>
   children?: boolean | Prisma.Department$childrenArgs<ExtArgs>
   users?: boolean | Prisma.Department$usersArgs<ExtArgs>
@@ -1508,6 +3430,16 @@ export type DepartmentInclude<ExtArgs extends runtime.Types.Extensions.InternalA
 export type $DepartmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Department"
   objects: {
+    supportTickets: Prisma.$SupportTicketPayload<ExtArgs>[]
+    trainingBatches: Prisma.$TrainingBatchPayload<ExtArgs>[]
+    projects: Prisma.$ProjectPayload<ExtArgs>[]
+    projectMembers: Prisma.$ProjectMemberPayload<ExtArgs>[]
+    executionWorkLogs: Prisma.$WorkLogPayload<ExtArgs>[]
+    proposals: Prisma.$ProposalPayload<ExtArgs>[]
+    quotations: Prisma.$QuotationPayload<ExtArgs>[]
+    deals: Prisma.$DealPayload<ExtArgs>[]
+    businessClients: Prisma.$ClientPayload<ExtArgs>[]
+    serviceOfferings: Prisma.$ServiceOfferingPayload<ExtArgs>[]
     parent: Prisma.$DepartmentPayload<ExtArgs> | null
     children: Prisma.$DepartmentPayload<ExtArgs>[]
     users: Prisma.$UserDepartmentPayload<ExtArgs>[]
@@ -1867,6 +3799,16 @@ readonly fields: DepartmentFieldRefs;
  */
 export interface Prisma__DepartmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  supportTickets<T extends Prisma.Department$supportTicketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$supportTicketsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupportTicketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  trainingBatches<T extends Prisma.Department$trainingBatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$trainingBatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrainingBatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  projects<T extends Prisma.Department$projectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  projectMembers<T extends Prisma.Department$projectMembersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$projectMembersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  executionWorkLogs<T extends Prisma.Department$executionWorkLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$executionWorkLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  proposals<T extends Prisma.Department$proposalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$proposalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProposalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  quotations<T extends Prisma.Department$quotationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$quotationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuotationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  deals<T extends Prisma.Department$dealsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$dealsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DealPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  businessClients<T extends Prisma.Department$businessClientsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$businessClientsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  serviceOfferings<T extends Prisma.Department$serviceOfferingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$serviceOfferingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServiceOfferingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   parent<T extends Prisma.Department$parentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$parentArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   children<T extends Prisma.Department$childrenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   users<T extends Prisma.Department$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$usersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserDepartmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2258,6 +4200,246 @@ export type DepartmentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many Departments to delete.
    */
   limit?: number
+}
+
+/**
+ * Department.supportTickets
+ */
+export type Department$supportTicketsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SupportTicket
+   */
+  select?: Prisma.SupportTicketSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SupportTicket
+   */
+  omit?: Prisma.SupportTicketOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupportTicketInclude<ExtArgs> | null
+  where?: Prisma.SupportTicketWhereInput
+  orderBy?: Prisma.SupportTicketOrderByWithRelationInput | Prisma.SupportTicketOrderByWithRelationInput[]
+  cursor?: Prisma.SupportTicketWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SupportTicketScalarFieldEnum | Prisma.SupportTicketScalarFieldEnum[]
+}
+
+/**
+ * Department.trainingBatches
+ */
+export type Department$trainingBatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TrainingBatch
+   */
+  select?: Prisma.TrainingBatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TrainingBatch
+   */
+  omit?: Prisma.TrainingBatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrainingBatchInclude<ExtArgs> | null
+  where?: Prisma.TrainingBatchWhereInput
+  orderBy?: Prisma.TrainingBatchOrderByWithRelationInput | Prisma.TrainingBatchOrderByWithRelationInput[]
+  cursor?: Prisma.TrainingBatchWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TrainingBatchScalarFieldEnum | Prisma.TrainingBatchScalarFieldEnum[]
+}
+
+/**
+ * Department.projects
+ */
+export type Department$projectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Project
+   */
+  select?: Prisma.ProjectSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Project
+   */
+  omit?: Prisma.ProjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
+  where?: Prisma.ProjectWhereInput
+  orderBy?: Prisma.ProjectOrderByWithRelationInput | Prisma.ProjectOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectScalarFieldEnum | Prisma.ProjectScalarFieldEnum[]
+}
+
+/**
+ * Department.projectMembers
+ */
+export type Department$projectMembersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectMember
+   */
+  select?: Prisma.ProjectMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectMember
+   */
+  omit?: Prisma.ProjectMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectMemberInclude<ExtArgs> | null
+  where?: Prisma.ProjectMemberWhereInput
+  orderBy?: Prisma.ProjectMemberOrderByWithRelationInput | Prisma.ProjectMemberOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectMemberWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectMemberScalarFieldEnum | Prisma.ProjectMemberScalarFieldEnum[]
+}
+
+/**
+ * Department.executionWorkLogs
+ */
+export type Department$executionWorkLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkLog
+   */
+  select?: Prisma.WorkLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkLog
+   */
+  omit?: Prisma.WorkLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkLogInclude<ExtArgs> | null
+  where?: Prisma.WorkLogWhereInput
+  orderBy?: Prisma.WorkLogOrderByWithRelationInput | Prisma.WorkLogOrderByWithRelationInput[]
+  cursor?: Prisma.WorkLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkLogScalarFieldEnum | Prisma.WorkLogScalarFieldEnum[]
+}
+
+/**
+ * Department.proposals
+ */
+export type Department$proposalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Proposal
+   */
+  select?: Prisma.ProposalSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Proposal
+   */
+  omit?: Prisma.ProposalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProposalInclude<ExtArgs> | null
+  where?: Prisma.ProposalWhereInput
+  orderBy?: Prisma.ProposalOrderByWithRelationInput | Prisma.ProposalOrderByWithRelationInput[]
+  cursor?: Prisma.ProposalWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProposalScalarFieldEnum | Prisma.ProposalScalarFieldEnum[]
+}
+
+/**
+ * Department.quotations
+ */
+export type Department$quotationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Quotation
+   */
+  select?: Prisma.QuotationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Quotation
+   */
+  omit?: Prisma.QuotationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuotationInclude<ExtArgs> | null
+  where?: Prisma.QuotationWhereInput
+  orderBy?: Prisma.QuotationOrderByWithRelationInput | Prisma.QuotationOrderByWithRelationInput[]
+  cursor?: Prisma.QuotationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.QuotationScalarFieldEnum | Prisma.QuotationScalarFieldEnum[]
+}
+
+/**
+ * Department.deals
+ */
+export type Department$dealsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Deal
+   */
+  select?: Prisma.DealSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Deal
+   */
+  omit?: Prisma.DealOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DealInclude<ExtArgs> | null
+  where?: Prisma.DealWhereInput
+  orderBy?: Prisma.DealOrderByWithRelationInput | Prisma.DealOrderByWithRelationInput[]
+  cursor?: Prisma.DealWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DealScalarFieldEnum | Prisma.DealScalarFieldEnum[]
+}
+
+/**
+ * Department.businessClients
+ */
+export type Department$businessClientsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Client
+   */
+  select?: Prisma.ClientSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Client
+   */
+  omit?: Prisma.ClientOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClientInclude<ExtArgs> | null
+  where?: Prisma.ClientWhereInput
+  orderBy?: Prisma.ClientOrderByWithRelationInput | Prisma.ClientOrderByWithRelationInput[]
+  cursor?: Prisma.ClientWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClientScalarFieldEnum | Prisma.ClientScalarFieldEnum[]
+}
+
+/**
+ * Department.serviceOfferings
+ */
+export type Department$serviceOfferingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ServiceOffering
+   */
+  select?: Prisma.ServiceOfferingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ServiceOffering
+   */
+  omit?: Prisma.ServiceOfferingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServiceOfferingInclude<ExtArgs> | null
+  where?: Prisma.ServiceOfferingWhereInput
+  orderBy?: Prisma.ServiceOfferingOrderByWithRelationInput | Prisma.ServiceOfferingOrderByWithRelationInput[]
+  cursor?: Prisma.ServiceOfferingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ServiceOfferingScalarFieldEnum | Prisma.ServiceOfferingScalarFieldEnum[]
 }
 
 /**

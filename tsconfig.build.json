@@ -3,6 +3,9 @@
   "compilerOptions": {
     "rootDir": "./src"
   },
+  "watchOptions": {
+    "excludeDirectories": ["**/node_modules", "**/dist", "**/scratch", "**/backups", "**/coverage", "**/storage", "**/uploads"]
+  },
   "include": ["src"],
   "exclude": ["node_modules", "test", "dist", "**/*spec.ts"]
 }

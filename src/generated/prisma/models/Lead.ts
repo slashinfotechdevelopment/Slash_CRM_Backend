@@ -42,6 +42,10 @@ export type LeadMinAggregateOutputType = {
   phone: string | null
   normalizedPhone: string | null
   activeNormalizedPhone: string | null
+  enquiryScope: string | null
+  serviceCategoryId: string | null
+  serviceOfferingId: string | null
+  offeringPlanId: string | null
   alternatePhone: string | null
   email: string | null
   companyName: string | null
@@ -94,6 +98,10 @@ export type LeadMaxAggregateOutputType = {
   phone: string | null
   normalizedPhone: string | null
   activeNormalizedPhone: string | null
+  enquiryScope: string | null
+  serviceCategoryId: string | null
+  serviceOfferingId: string | null
+  offeringPlanId: string | null
   alternatePhone: string | null
   email: string | null
   companyName: string | null
@@ -146,6 +154,10 @@ export type LeadCountAggregateOutputType = {
   phone: number
   normalizedPhone: number
   activeNormalizedPhone: number
+  enquiryScope: number
+  serviceCategoryId: number
+  serviceOfferingId: number
+  offeringPlanId: number
   alternatePhone: number
   email: number
   companyName: number
@@ -208,6 +220,10 @@ export type LeadMinAggregateInputType = {
   phone?: true
   normalizedPhone?: true
   activeNormalizedPhone?: true
+  enquiryScope?: true
+  serviceCategoryId?: true
+  serviceOfferingId?: true
+  offeringPlanId?: true
   alternatePhone?: true
   email?: true
   companyName?: true
@@ -260,6 +276,10 @@ export type LeadMaxAggregateInputType = {
   phone?: true
   normalizedPhone?: true
   activeNormalizedPhone?: true
+  enquiryScope?: true
+  serviceCategoryId?: true
+  serviceOfferingId?: true
+  offeringPlanId?: true
   alternatePhone?: true
   email?: true
   companyName?: true
@@ -312,6 +332,10 @@ export type LeadCountAggregateInputType = {
   phone?: true
   normalizedPhone?: true
   activeNormalizedPhone?: true
+  enquiryScope?: true
+  serviceCategoryId?: true
+  serviceOfferingId?: true
+  offeringPlanId?: true
   alternatePhone?: true
   email?: true
   companyName?: true
@@ -451,6 +475,10 @@ export type LeadGroupByOutputType = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone: string | null
+  enquiryScope: string | null
+  serviceCategoryId: string | null
+  serviceOfferingId: string | null
+  offeringPlanId: string | null
   alternatePhone: string | null
   email: string | null
   companyName: string | null
@@ -526,6 +554,10 @@ export type LeadWhereInput = {
   phone?: Prisma.StringFilter<"Lead"> | string
   normalizedPhone?: Prisma.StringFilter<"Lead"> | string
   activeNormalizedPhone?: Prisma.StringNullableFilter<"Lead"> | string | null
+  enquiryScope?: Prisma.StringNullableFilter<"Lead"> | string | null
+  serviceCategoryId?: Prisma.StringNullableFilter<"Lead"> | string | null
+  serviceOfferingId?: Prisma.StringNullableFilter<"Lead"> | string | null
+  offeringPlanId?: Prisma.StringNullableFilter<"Lead"> | string | null
   alternatePhone?: Prisma.StringNullableFilter<"Lead"> | string | null
   email?: Prisma.StringNullableFilter<"Lead"> | string | null
   companyName?: Prisma.StringNullableFilter<"Lead"> | string | null
@@ -568,6 +600,9 @@ export type LeadWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Lead"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Lead"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
+  supportReferences?: Prisma.SupportReferenceListRelationFilter
+  quotations?: Prisma.QuotationListRelationFilter
+  deal?: Prisma.XOR<Prisma.DealNullableScalarRelationFilter, Prisma.DealWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
   assignedTo?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -575,6 +610,9 @@ export type LeadWhereInput = {
   convertedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   deletedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   pipelineStage?: Prisma.XOR<Prisma.PipelineStageNullableScalarRelationFilter, Prisma.PipelineStageWhereInput> | null
+  serviceCategory?: Prisma.XOR<Prisma.ServiceCategoryNullableScalarRelationFilter, Prisma.ServiceCategoryWhereInput> | null
+  serviceOffering?: Prisma.XOR<Prisma.ServiceOfferingNullableScalarRelationFilter, Prisma.ServiceOfferingWhereInput> | null
+  offeringPlan?: Prisma.XOR<Prisma.OfferingPlanNullableScalarRelationFilter, Prisma.OfferingPlanWhereInput> | null
   activities?: Prisma.LeadActivityListRelationFilter
   followUps?: Prisma.LeadFollowUpListRelationFilter
 }
@@ -587,6 +625,10 @@ export type LeadOrderByWithRelationInput = {
   phone?: Prisma.SortOrder
   normalizedPhone?: Prisma.SortOrder
   activeNormalizedPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  enquiryScope?: Prisma.SortOrderInput | Prisma.SortOrder
+  serviceCategoryId?: Prisma.SortOrderInput | Prisma.SortOrder
+  serviceOfferingId?: Prisma.SortOrderInput | Prisma.SortOrder
+  offeringPlanId?: Prisma.SortOrderInput | Prisma.SortOrder
   alternatePhone?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   companyName?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -629,6 +671,9 @@ export type LeadOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  supportReferences?: Prisma.SupportReferenceOrderByRelationAggregateInput
+  quotations?: Prisma.QuotationOrderByRelationAggregateInput
+  deal?: Prisma.DealOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
   department?: Prisma.DepartmentOrderByWithRelationInput
   assignedTo?: Prisma.UserOrderByWithRelationInput
@@ -636,6 +681,9 @@ export type LeadOrderByWithRelationInput = {
   convertedBy?: Prisma.UserOrderByWithRelationInput
   deletedBy?: Prisma.UserOrderByWithRelationInput
   pipelineStage?: Prisma.PipelineStageOrderByWithRelationInput
+  serviceCategory?: Prisma.ServiceCategoryOrderByWithRelationInput
+  serviceOffering?: Prisma.ServiceOfferingOrderByWithRelationInput
+  offeringPlan?: Prisma.OfferingPlanOrderByWithRelationInput
   activities?: Prisma.LeadActivityOrderByRelationAggregateInput
   followUps?: Prisma.LeadFollowUpOrderByRelationAggregateInput
   _relevance?: Prisma.LeadOrderByRelevanceInput
@@ -644,7 +692,7 @@ export type LeadOrderByWithRelationInput = {
 export type LeadWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   leadCode?: string
-  activeNormalizedPhone?: string
+  normalizedPhone_enquiryScope?: Prisma.LeadNormalizedPhoneEnquiryScopeCompoundUniqueInput
   AND?: Prisma.LeadWhereInput | Prisma.LeadWhereInput[]
   OR?: Prisma.LeadWhereInput[]
   NOT?: Prisma.LeadWhereInput | Prisma.LeadWhereInput[]
@@ -652,6 +700,11 @@ export type LeadWhereUniqueInput = Prisma.AtLeast<{
   leadName?: Prisma.StringFilter<"Lead"> | string
   phone?: Prisma.StringFilter<"Lead"> | string
   normalizedPhone?: Prisma.StringFilter<"Lead"> | string
+  activeNormalizedPhone?: Prisma.StringNullableFilter<"Lead"> | string | null
+  enquiryScope?: Prisma.StringNullableFilter<"Lead"> | string | null
+  serviceCategoryId?: Prisma.StringNullableFilter<"Lead"> | string | null
+  serviceOfferingId?: Prisma.StringNullableFilter<"Lead"> | string | null
+  offeringPlanId?: Prisma.StringNullableFilter<"Lead"> | string | null
   alternatePhone?: Prisma.StringNullableFilter<"Lead"> | string | null
   email?: Prisma.StringNullableFilter<"Lead"> | string | null
   companyName?: Prisma.StringNullableFilter<"Lead"> | string | null
@@ -694,6 +747,9 @@ export type LeadWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Lead"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Lead"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
+  supportReferences?: Prisma.SupportReferenceListRelationFilter
+  quotations?: Prisma.QuotationListRelationFilter
+  deal?: Prisma.XOR<Prisma.DealNullableScalarRelationFilter, Prisma.DealWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
   assignedTo?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -701,9 +757,12 @@ export type LeadWhereUniqueInput = Prisma.AtLeast<{
   convertedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   deletedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   pipelineStage?: Prisma.XOR<Prisma.PipelineStageNullableScalarRelationFilter, Prisma.PipelineStageWhereInput> | null
+  serviceCategory?: Prisma.XOR<Prisma.ServiceCategoryNullableScalarRelationFilter, Prisma.ServiceCategoryWhereInput> | null
+  serviceOffering?: Prisma.XOR<Prisma.ServiceOfferingNullableScalarRelationFilter, Prisma.ServiceOfferingWhereInput> | null
+  offeringPlan?: Prisma.XOR<Prisma.OfferingPlanNullableScalarRelationFilter, Prisma.OfferingPlanWhereInput> | null
   activities?: Prisma.LeadActivityListRelationFilter
   followUps?: Prisma.LeadFollowUpListRelationFilter
-}, "id" | "leadCode" | "activeNormalizedPhone">
+}, "id" | "leadCode" | "normalizedPhone_enquiryScope">
 
 export type LeadOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -713,6 +772,10 @@ export type LeadOrderByWithAggregationInput = {
   phone?: Prisma.SortOrder
   normalizedPhone?: Prisma.SortOrder
   activeNormalizedPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  enquiryScope?: Prisma.SortOrderInput | Prisma.SortOrder
+  serviceCategoryId?: Prisma.SortOrderInput | Prisma.SortOrder
+  serviceOfferingId?: Prisma.SortOrderInput | Prisma.SortOrder
+  offeringPlanId?: Prisma.SortOrderInput | Prisma.SortOrder
   alternatePhone?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   companyName?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -773,6 +836,10 @@ export type LeadScalarWhereWithAggregatesInput = {
   phone?: Prisma.StringWithAggregatesFilter<"Lead"> | string
   normalizedPhone?: Prisma.StringWithAggregatesFilter<"Lead"> | string
   activeNormalizedPhone?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
+  enquiryScope?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
+  serviceCategoryId?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
+  serviceOfferingId?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
+  offeringPlanId?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
   alternatePhone?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
   email?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
   companyName?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
@@ -825,6 +892,7 @@ export type LeadCreateInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -860,6 +928,9 @@ export type LeadCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealCreateNestedOneWithoutSourceLeadInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedLeadsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutLeadsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedLeadsInput
@@ -867,6 +938,9 @@ export type LeadCreateInput = {
   convertedBy?: Prisma.UserCreateNestedOneWithoutConvertedLeadsInput
   deletedBy?: Prisma.UserCreateNestedOneWithoutDeletedLeadsInput
   pipelineStage?: Prisma.PipelineStageCreateNestedOneWithoutLeadsInput
+  serviceCategory?: Prisma.ServiceCategoryCreateNestedOneWithoutLeadsInput
+  serviceOffering?: Prisma.ServiceOfferingCreateNestedOneWithoutLeadsInput
+  offeringPlan?: Prisma.OfferingPlanCreateNestedOneWithoutLeadsInput
   activities?: Prisma.LeadActivityCreateNestedManyWithoutLeadInput
   followUps?: Prisma.LeadFollowUpCreateNestedManyWithoutLeadInput
 }
@@ -879,6 +953,10 @@ export type LeadUncheckedCreateInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -921,6 +999,9 @@ export type LeadUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealUncheckedCreateNestedOneWithoutSourceLeadInput
   activities?: Prisma.LeadActivityUncheckedCreateNestedManyWithoutLeadInput
   followUps?: Prisma.LeadFollowUpUncheckedCreateNestedManyWithoutLeadInput
 }
@@ -933,6 +1014,7 @@ export type LeadUpdateInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -968,6 +1050,9 @@ export type LeadUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUpdateOneWithoutSourceLeadNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedLeadsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutLeadsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedLeadsNestedInput
@@ -975,6 +1060,9 @@ export type LeadUpdateInput = {
   convertedBy?: Prisma.UserUpdateOneWithoutConvertedLeadsNestedInput
   deletedBy?: Prisma.UserUpdateOneWithoutDeletedLeadsNestedInput
   pipelineStage?: Prisma.PipelineStageUpdateOneWithoutLeadsNestedInput
+  serviceCategory?: Prisma.ServiceCategoryUpdateOneWithoutLeadsNestedInput
+  serviceOffering?: Prisma.ServiceOfferingUpdateOneWithoutLeadsNestedInput
+  offeringPlan?: Prisma.OfferingPlanUpdateOneWithoutLeadsNestedInput
   activities?: Prisma.LeadActivityUpdateManyWithoutLeadNestedInput
   followUps?: Prisma.LeadFollowUpUpdateManyWithoutLeadNestedInput
 }
@@ -987,6 +1075,10 @@ export type LeadUncheckedUpdateInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1029,6 +1121,9 @@ export type LeadUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUncheckedUpdateOneWithoutSourceLeadNestedInput
   activities?: Prisma.LeadActivityUncheckedUpdateManyWithoutLeadNestedInput
   followUps?: Prisma.LeadFollowUpUncheckedUpdateManyWithoutLeadNestedInput
 }
@@ -1041,6 +1136,10 @@ export type LeadCreateManyInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -1093,6 +1192,7 @@ export type LeadUpdateManyMutationInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1138,6 +1238,10 @@ export type LeadUncheckedUpdateManyInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1198,6 +1302,11 @@ export type LeadOrderByRelevanceInput = {
   search: string
 }
 
+export type LeadNormalizedPhoneEnquiryScopeCompoundUniqueInput = {
+  normalizedPhone: string
+  enquiryScope: string
+}
+
 export type LeadCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   leadCode?: Prisma.SortOrder
@@ -1206,6 +1315,10 @@ export type LeadCountOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   normalizedPhone?: Prisma.SortOrder
   activeNormalizedPhone?: Prisma.SortOrder
+  enquiryScope?: Prisma.SortOrder
+  serviceCategoryId?: Prisma.SortOrder
+  serviceOfferingId?: Prisma.SortOrder
+  offeringPlanId?: Prisma.SortOrder
   alternatePhone?: Prisma.SortOrder
   email?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
@@ -1262,6 +1375,10 @@ export type LeadMaxOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   normalizedPhone?: Prisma.SortOrder
   activeNormalizedPhone?: Prisma.SortOrder
+  enquiryScope?: Prisma.SortOrder
+  serviceCategoryId?: Prisma.SortOrder
+  serviceOfferingId?: Prisma.SortOrder
+  offeringPlanId?: Prisma.SortOrder
   alternatePhone?: Prisma.SortOrder
   email?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
@@ -1314,6 +1431,10 @@ export type LeadMinOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   normalizedPhone?: Prisma.SortOrder
   activeNormalizedPhone?: Prisma.SortOrder
+  enquiryScope?: Prisma.SortOrder
+  serviceCategoryId?: Prisma.SortOrder
+  serviceOfferingId?: Prisma.SortOrder
+  offeringPlanId?: Prisma.SortOrder
   alternatePhone?: Prisma.SortOrder
   email?: Prisma.SortOrder
   companyName?: Prisma.SortOrder
@@ -1365,6 +1486,11 @@ export type LeadSumOrderByAggregateInput = {
 export type LeadScalarRelationFilter = {
   is?: Prisma.LeadWhereInput
   isNot?: Prisma.LeadWhereInput
+}
+
+export type LeadNullableScalarRelationFilter = {
+  is?: Prisma.LeadWhereInput | null
+  isNot?: Prisma.LeadWhereInput | null
 }
 
 export type LeadCreateNestedManyWithoutCreatedByInput = {
@@ -1705,6 +1831,180 @@ export type LeadUpdateOneRequiredWithoutFollowUpsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LeadUpdateToOneWithWhereWithoutFollowUpsInput, Prisma.LeadUpdateWithoutFollowUpsInput>, Prisma.LeadUncheckedUpdateWithoutFollowUpsInput>
 }
 
+export type LeadCreateNestedManyWithoutServiceCategoryInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutServiceCategoryInput, Prisma.LeadUncheckedCreateWithoutServiceCategoryInput> | Prisma.LeadCreateWithoutServiceCategoryInput[] | Prisma.LeadUncheckedCreateWithoutServiceCategoryInput[]
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutServiceCategoryInput | Prisma.LeadCreateOrConnectWithoutServiceCategoryInput[]
+  createMany?: Prisma.LeadCreateManyServiceCategoryInputEnvelope
+  connect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+}
+
+export type LeadUncheckedCreateNestedManyWithoutServiceCategoryInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutServiceCategoryInput, Prisma.LeadUncheckedCreateWithoutServiceCategoryInput> | Prisma.LeadCreateWithoutServiceCategoryInput[] | Prisma.LeadUncheckedCreateWithoutServiceCategoryInput[]
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutServiceCategoryInput | Prisma.LeadCreateOrConnectWithoutServiceCategoryInput[]
+  createMany?: Prisma.LeadCreateManyServiceCategoryInputEnvelope
+  connect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+}
+
+export type LeadUpdateManyWithoutServiceCategoryNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutServiceCategoryInput, Prisma.LeadUncheckedCreateWithoutServiceCategoryInput> | Prisma.LeadCreateWithoutServiceCategoryInput[] | Prisma.LeadUncheckedCreateWithoutServiceCategoryInput[]
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutServiceCategoryInput | Prisma.LeadCreateOrConnectWithoutServiceCategoryInput[]
+  upsert?: Prisma.LeadUpsertWithWhereUniqueWithoutServiceCategoryInput | Prisma.LeadUpsertWithWhereUniqueWithoutServiceCategoryInput[]
+  createMany?: Prisma.LeadCreateManyServiceCategoryInputEnvelope
+  set?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  disconnect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  delete?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  connect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  update?: Prisma.LeadUpdateWithWhereUniqueWithoutServiceCategoryInput | Prisma.LeadUpdateWithWhereUniqueWithoutServiceCategoryInput[]
+  updateMany?: Prisma.LeadUpdateManyWithWhereWithoutServiceCategoryInput | Prisma.LeadUpdateManyWithWhereWithoutServiceCategoryInput[]
+  deleteMany?: Prisma.LeadScalarWhereInput | Prisma.LeadScalarWhereInput[]
+}
+
+export type LeadUncheckedUpdateManyWithoutServiceCategoryNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutServiceCategoryInput, Prisma.LeadUncheckedCreateWithoutServiceCategoryInput> | Prisma.LeadCreateWithoutServiceCategoryInput[] | Prisma.LeadUncheckedCreateWithoutServiceCategoryInput[]
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutServiceCategoryInput | Prisma.LeadCreateOrConnectWithoutServiceCategoryInput[]
+  upsert?: Prisma.LeadUpsertWithWhereUniqueWithoutServiceCategoryInput | Prisma.LeadUpsertWithWhereUniqueWithoutServiceCategoryInput[]
+  createMany?: Prisma.LeadCreateManyServiceCategoryInputEnvelope
+  set?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  disconnect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  delete?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  connect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  update?: Prisma.LeadUpdateWithWhereUniqueWithoutServiceCategoryInput | Prisma.LeadUpdateWithWhereUniqueWithoutServiceCategoryInput[]
+  updateMany?: Prisma.LeadUpdateManyWithWhereWithoutServiceCategoryInput | Prisma.LeadUpdateManyWithWhereWithoutServiceCategoryInput[]
+  deleteMany?: Prisma.LeadScalarWhereInput | Prisma.LeadScalarWhereInput[]
+}
+
+export type LeadCreateNestedManyWithoutServiceOfferingInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutServiceOfferingInput, Prisma.LeadUncheckedCreateWithoutServiceOfferingInput> | Prisma.LeadCreateWithoutServiceOfferingInput[] | Prisma.LeadUncheckedCreateWithoutServiceOfferingInput[]
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutServiceOfferingInput | Prisma.LeadCreateOrConnectWithoutServiceOfferingInput[]
+  createMany?: Prisma.LeadCreateManyServiceOfferingInputEnvelope
+  connect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+}
+
+export type LeadUncheckedCreateNestedManyWithoutServiceOfferingInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutServiceOfferingInput, Prisma.LeadUncheckedCreateWithoutServiceOfferingInput> | Prisma.LeadCreateWithoutServiceOfferingInput[] | Prisma.LeadUncheckedCreateWithoutServiceOfferingInput[]
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutServiceOfferingInput | Prisma.LeadCreateOrConnectWithoutServiceOfferingInput[]
+  createMany?: Prisma.LeadCreateManyServiceOfferingInputEnvelope
+  connect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+}
+
+export type LeadUpdateManyWithoutServiceOfferingNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutServiceOfferingInput, Prisma.LeadUncheckedCreateWithoutServiceOfferingInput> | Prisma.LeadCreateWithoutServiceOfferingInput[] | Prisma.LeadUncheckedCreateWithoutServiceOfferingInput[]
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutServiceOfferingInput | Prisma.LeadCreateOrConnectWithoutServiceOfferingInput[]
+  upsert?: Prisma.LeadUpsertWithWhereUniqueWithoutServiceOfferingInput | Prisma.LeadUpsertWithWhereUniqueWithoutServiceOfferingInput[]
+  createMany?: Prisma.LeadCreateManyServiceOfferingInputEnvelope
+  set?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  disconnect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  delete?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  connect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  update?: Prisma.LeadUpdateWithWhereUniqueWithoutServiceOfferingInput | Prisma.LeadUpdateWithWhereUniqueWithoutServiceOfferingInput[]
+  updateMany?: Prisma.LeadUpdateManyWithWhereWithoutServiceOfferingInput | Prisma.LeadUpdateManyWithWhereWithoutServiceOfferingInput[]
+  deleteMany?: Prisma.LeadScalarWhereInput | Prisma.LeadScalarWhereInput[]
+}
+
+export type LeadUncheckedUpdateManyWithoutServiceOfferingNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutServiceOfferingInput, Prisma.LeadUncheckedCreateWithoutServiceOfferingInput> | Prisma.LeadCreateWithoutServiceOfferingInput[] | Prisma.LeadUncheckedCreateWithoutServiceOfferingInput[]
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutServiceOfferingInput | Prisma.LeadCreateOrConnectWithoutServiceOfferingInput[]
+  upsert?: Prisma.LeadUpsertWithWhereUniqueWithoutServiceOfferingInput | Prisma.LeadUpsertWithWhereUniqueWithoutServiceOfferingInput[]
+  createMany?: Prisma.LeadCreateManyServiceOfferingInputEnvelope
+  set?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  disconnect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  delete?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  connect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  update?: Prisma.LeadUpdateWithWhereUniqueWithoutServiceOfferingInput | Prisma.LeadUpdateWithWhereUniqueWithoutServiceOfferingInput[]
+  updateMany?: Prisma.LeadUpdateManyWithWhereWithoutServiceOfferingInput | Prisma.LeadUpdateManyWithWhereWithoutServiceOfferingInput[]
+  deleteMany?: Prisma.LeadScalarWhereInput | Prisma.LeadScalarWhereInput[]
+}
+
+export type LeadCreateNestedManyWithoutOfferingPlanInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutOfferingPlanInput, Prisma.LeadUncheckedCreateWithoutOfferingPlanInput> | Prisma.LeadCreateWithoutOfferingPlanInput[] | Prisma.LeadUncheckedCreateWithoutOfferingPlanInput[]
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutOfferingPlanInput | Prisma.LeadCreateOrConnectWithoutOfferingPlanInput[]
+  createMany?: Prisma.LeadCreateManyOfferingPlanInputEnvelope
+  connect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+}
+
+export type LeadUncheckedCreateNestedManyWithoutOfferingPlanInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutOfferingPlanInput, Prisma.LeadUncheckedCreateWithoutOfferingPlanInput> | Prisma.LeadCreateWithoutOfferingPlanInput[] | Prisma.LeadUncheckedCreateWithoutOfferingPlanInput[]
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutOfferingPlanInput | Prisma.LeadCreateOrConnectWithoutOfferingPlanInput[]
+  createMany?: Prisma.LeadCreateManyOfferingPlanInputEnvelope
+  connect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+}
+
+export type LeadUpdateManyWithoutOfferingPlanNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutOfferingPlanInput, Prisma.LeadUncheckedCreateWithoutOfferingPlanInput> | Prisma.LeadCreateWithoutOfferingPlanInput[] | Prisma.LeadUncheckedCreateWithoutOfferingPlanInput[]
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutOfferingPlanInput | Prisma.LeadCreateOrConnectWithoutOfferingPlanInput[]
+  upsert?: Prisma.LeadUpsertWithWhereUniqueWithoutOfferingPlanInput | Prisma.LeadUpsertWithWhereUniqueWithoutOfferingPlanInput[]
+  createMany?: Prisma.LeadCreateManyOfferingPlanInputEnvelope
+  set?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  disconnect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  delete?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  connect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  update?: Prisma.LeadUpdateWithWhereUniqueWithoutOfferingPlanInput | Prisma.LeadUpdateWithWhereUniqueWithoutOfferingPlanInput[]
+  updateMany?: Prisma.LeadUpdateManyWithWhereWithoutOfferingPlanInput | Prisma.LeadUpdateManyWithWhereWithoutOfferingPlanInput[]
+  deleteMany?: Prisma.LeadScalarWhereInput | Prisma.LeadScalarWhereInput[]
+}
+
+export type LeadUncheckedUpdateManyWithoutOfferingPlanNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutOfferingPlanInput, Prisma.LeadUncheckedCreateWithoutOfferingPlanInput> | Prisma.LeadCreateWithoutOfferingPlanInput[] | Prisma.LeadUncheckedCreateWithoutOfferingPlanInput[]
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutOfferingPlanInput | Prisma.LeadCreateOrConnectWithoutOfferingPlanInput[]
+  upsert?: Prisma.LeadUpsertWithWhereUniqueWithoutOfferingPlanInput | Prisma.LeadUpsertWithWhereUniqueWithoutOfferingPlanInput[]
+  createMany?: Prisma.LeadCreateManyOfferingPlanInputEnvelope
+  set?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  disconnect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  delete?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  connect?: Prisma.LeadWhereUniqueInput | Prisma.LeadWhereUniqueInput[]
+  update?: Prisma.LeadUpdateWithWhereUniqueWithoutOfferingPlanInput | Prisma.LeadUpdateWithWhereUniqueWithoutOfferingPlanInput[]
+  updateMany?: Prisma.LeadUpdateManyWithWhereWithoutOfferingPlanInput | Prisma.LeadUpdateManyWithWhereWithoutOfferingPlanInput[]
+  deleteMany?: Prisma.LeadScalarWhereInput | Prisma.LeadScalarWhereInput[]
+}
+
+export type LeadCreateNestedOneWithoutDealInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutDealInput, Prisma.LeadUncheckedCreateWithoutDealInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutDealInput
+  connect?: Prisma.LeadWhereUniqueInput
+}
+
+export type LeadUpdateOneWithoutDealNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutDealInput, Prisma.LeadUncheckedCreateWithoutDealInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutDealInput
+  upsert?: Prisma.LeadUpsertWithoutDealInput
+  disconnect?: Prisma.LeadWhereInput | boolean
+  delete?: Prisma.LeadWhereInput | boolean
+  connect?: Prisma.LeadWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LeadUpdateToOneWithWhereWithoutDealInput, Prisma.LeadUpdateWithoutDealInput>, Prisma.LeadUncheckedUpdateWithoutDealInput>
+}
+
+export type LeadCreateNestedOneWithoutQuotationsInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutQuotationsInput, Prisma.LeadUncheckedCreateWithoutQuotationsInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutQuotationsInput
+  connect?: Prisma.LeadWhereUniqueInput
+}
+
+export type LeadUpdateOneWithoutQuotationsNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutQuotationsInput, Prisma.LeadUncheckedCreateWithoutQuotationsInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutQuotationsInput
+  upsert?: Prisma.LeadUpsertWithoutQuotationsInput
+  disconnect?: Prisma.LeadWhereInput | boolean
+  delete?: Prisma.LeadWhereInput | boolean
+  connect?: Prisma.LeadWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LeadUpdateToOneWithWhereWithoutQuotationsInput, Prisma.LeadUpdateWithoutQuotationsInput>, Prisma.LeadUncheckedUpdateWithoutQuotationsInput>
+}
+
+export type LeadCreateNestedOneWithoutSupportReferencesInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutSupportReferencesInput, Prisma.LeadUncheckedCreateWithoutSupportReferencesInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutSupportReferencesInput
+  connect?: Prisma.LeadWhereUniqueInput
+}
+
+export type LeadUpdateOneWithoutSupportReferencesNestedInput = {
+  create?: Prisma.XOR<Prisma.LeadCreateWithoutSupportReferencesInput, Prisma.LeadUncheckedCreateWithoutSupportReferencesInput>
+  connectOrCreate?: Prisma.LeadCreateOrConnectWithoutSupportReferencesInput
+  upsert?: Prisma.LeadUpsertWithoutSupportReferencesInput
+  disconnect?: Prisma.LeadWhereInput | boolean
+  delete?: Prisma.LeadWhereInput | boolean
+  connect?: Prisma.LeadWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LeadUpdateToOneWithWhereWithoutSupportReferencesInput, Prisma.LeadUpdateWithoutSupportReferencesInput>, Prisma.LeadUncheckedUpdateWithoutSupportReferencesInput>
+}
+
 export type LeadCreateWithoutCreatedByInput = {
   id?: string
   leadCode: string
@@ -1713,6 +2013,7 @@ export type LeadCreateWithoutCreatedByInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -1748,12 +2049,18 @@ export type LeadCreateWithoutCreatedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealCreateNestedOneWithoutSourceLeadInput
   department?: Prisma.DepartmentCreateNestedOneWithoutLeadsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedLeadsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedByLeadsInput
   convertedBy?: Prisma.UserCreateNestedOneWithoutConvertedLeadsInput
   deletedBy?: Prisma.UserCreateNestedOneWithoutDeletedLeadsInput
   pipelineStage?: Prisma.PipelineStageCreateNestedOneWithoutLeadsInput
+  serviceCategory?: Prisma.ServiceCategoryCreateNestedOneWithoutLeadsInput
+  serviceOffering?: Prisma.ServiceOfferingCreateNestedOneWithoutLeadsInput
+  offeringPlan?: Prisma.OfferingPlanCreateNestedOneWithoutLeadsInput
   activities?: Prisma.LeadActivityCreateNestedManyWithoutLeadInput
   followUps?: Prisma.LeadFollowUpCreateNestedManyWithoutLeadInput
 }
@@ -1766,6 +2073,10 @@ export type LeadUncheckedCreateWithoutCreatedByInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -1807,6 +2118,9 @@ export type LeadUncheckedCreateWithoutCreatedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealUncheckedCreateNestedOneWithoutSourceLeadInput
   activities?: Prisma.LeadActivityUncheckedCreateNestedManyWithoutLeadInput
   followUps?: Prisma.LeadFollowUpUncheckedCreateNestedManyWithoutLeadInput
 }
@@ -1829,6 +2143,7 @@ export type LeadCreateWithoutAssignedToInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -1864,12 +2179,18 @@ export type LeadCreateWithoutAssignedToInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealCreateNestedOneWithoutSourceLeadInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedLeadsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutLeadsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedByLeadsInput
   convertedBy?: Prisma.UserCreateNestedOneWithoutConvertedLeadsInput
   deletedBy?: Prisma.UserCreateNestedOneWithoutDeletedLeadsInput
   pipelineStage?: Prisma.PipelineStageCreateNestedOneWithoutLeadsInput
+  serviceCategory?: Prisma.ServiceCategoryCreateNestedOneWithoutLeadsInput
+  serviceOffering?: Prisma.ServiceOfferingCreateNestedOneWithoutLeadsInput
+  offeringPlan?: Prisma.OfferingPlanCreateNestedOneWithoutLeadsInput
   activities?: Prisma.LeadActivityCreateNestedManyWithoutLeadInput
   followUps?: Prisma.LeadFollowUpCreateNestedManyWithoutLeadInput
 }
@@ -1882,6 +2203,10 @@ export type LeadUncheckedCreateWithoutAssignedToInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -1923,6 +2248,9 @@ export type LeadUncheckedCreateWithoutAssignedToInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealUncheckedCreateNestedOneWithoutSourceLeadInput
   activities?: Prisma.LeadActivityUncheckedCreateNestedManyWithoutLeadInput
   followUps?: Prisma.LeadFollowUpUncheckedCreateNestedManyWithoutLeadInput
 }
@@ -1945,6 +2273,7 @@ export type LeadCreateWithoutAssignedByInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -1980,12 +2309,18 @@ export type LeadCreateWithoutAssignedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealCreateNestedOneWithoutSourceLeadInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedLeadsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutLeadsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedLeadsInput
   convertedBy?: Prisma.UserCreateNestedOneWithoutConvertedLeadsInput
   deletedBy?: Prisma.UserCreateNestedOneWithoutDeletedLeadsInput
   pipelineStage?: Prisma.PipelineStageCreateNestedOneWithoutLeadsInput
+  serviceCategory?: Prisma.ServiceCategoryCreateNestedOneWithoutLeadsInput
+  serviceOffering?: Prisma.ServiceOfferingCreateNestedOneWithoutLeadsInput
+  offeringPlan?: Prisma.OfferingPlanCreateNestedOneWithoutLeadsInput
   activities?: Prisma.LeadActivityCreateNestedManyWithoutLeadInput
   followUps?: Prisma.LeadFollowUpCreateNestedManyWithoutLeadInput
 }
@@ -1998,6 +2333,10 @@ export type LeadUncheckedCreateWithoutAssignedByInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -2039,6 +2378,9 @@ export type LeadUncheckedCreateWithoutAssignedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealUncheckedCreateNestedOneWithoutSourceLeadInput
   activities?: Prisma.LeadActivityUncheckedCreateNestedManyWithoutLeadInput
   followUps?: Prisma.LeadFollowUpUncheckedCreateNestedManyWithoutLeadInput
 }
@@ -2061,6 +2403,7 @@ export type LeadCreateWithoutConvertedByInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -2096,12 +2439,18 @@ export type LeadCreateWithoutConvertedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealCreateNestedOneWithoutSourceLeadInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedLeadsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutLeadsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedLeadsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedByLeadsInput
   deletedBy?: Prisma.UserCreateNestedOneWithoutDeletedLeadsInput
   pipelineStage?: Prisma.PipelineStageCreateNestedOneWithoutLeadsInput
+  serviceCategory?: Prisma.ServiceCategoryCreateNestedOneWithoutLeadsInput
+  serviceOffering?: Prisma.ServiceOfferingCreateNestedOneWithoutLeadsInput
+  offeringPlan?: Prisma.OfferingPlanCreateNestedOneWithoutLeadsInput
   activities?: Prisma.LeadActivityCreateNestedManyWithoutLeadInput
   followUps?: Prisma.LeadFollowUpCreateNestedManyWithoutLeadInput
 }
@@ -2114,6 +2463,10 @@ export type LeadUncheckedCreateWithoutConvertedByInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -2155,6 +2508,9 @@ export type LeadUncheckedCreateWithoutConvertedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealUncheckedCreateNestedOneWithoutSourceLeadInput
   activities?: Prisma.LeadActivityUncheckedCreateNestedManyWithoutLeadInput
   followUps?: Prisma.LeadFollowUpUncheckedCreateNestedManyWithoutLeadInput
 }
@@ -2177,6 +2533,7 @@ export type LeadCreateWithoutDeletedByInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -2212,12 +2569,18 @@ export type LeadCreateWithoutDeletedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealCreateNestedOneWithoutSourceLeadInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedLeadsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutLeadsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedLeadsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedByLeadsInput
   convertedBy?: Prisma.UserCreateNestedOneWithoutConvertedLeadsInput
   pipelineStage?: Prisma.PipelineStageCreateNestedOneWithoutLeadsInput
+  serviceCategory?: Prisma.ServiceCategoryCreateNestedOneWithoutLeadsInput
+  serviceOffering?: Prisma.ServiceOfferingCreateNestedOneWithoutLeadsInput
+  offeringPlan?: Prisma.OfferingPlanCreateNestedOneWithoutLeadsInput
   activities?: Prisma.LeadActivityCreateNestedManyWithoutLeadInput
   followUps?: Prisma.LeadFollowUpCreateNestedManyWithoutLeadInput
 }
@@ -2230,6 +2593,10 @@ export type LeadUncheckedCreateWithoutDeletedByInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -2271,6 +2638,9 @@ export type LeadUncheckedCreateWithoutDeletedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealUncheckedCreateNestedOneWithoutSourceLeadInput
   activities?: Prisma.LeadActivityUncheckedCreateNestedManyWithoutLeadInput
   followUps?: Prisma.LeadFollowUpUncheckedCreateNestedManyWithoutLeadInput
 }
@@ -2312,6 +2682,10 @@ export type LeadScalarWhereInput = {
   phone?: Prisma.StringFilter<"Lead"> | string
   normalizedPhone?: Prisma.StringFilter<"Lead"> | string
   activeNormalizedPhone?: Prisma.StringNullableFilter<"Lead"> | string | null
+  enquiryScope?: Prisma.StringNullableFilter<"Lead"> | string | null
+  serviceCategoryId?: Prisma.StringNullableFilter<"Lead"> | string | null
+  serviceOfferingId?: Prisma.StringNullableFilter<"Lead"> | string | null
+  offeringPlanId?: Prisma.StringNullableFilter<"Lead"> | string | null
   alternatePhone?: Prisma.StringNullableFilter<"Lead"> | string | null
   email?: Prisma.StringNullableFilter<"Lead"> | string | null
   companyName?: Prisma.StringNullableFilter<"Lead"> | string | null
@@ -2428,6 +2802,7 @@ export type LeadCreateWithoutDepartmentInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -2463,12 +2838,18 @@ export type LeadCreateWithoutDepartmentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealCreateNestedOneWithoutSourceLeadInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedLeadsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedLeadsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedByLeadsInput
   convertedBy?: Prisma.UserCreateNestedOneWithoutConvertedLeadsInput
   deletedBy?: Prisma.UserCreateNestedOneWithoutDeletedLeadsInput
   pipelineStage?: Prisma.PipelineStageCreateNestedOneWithoutLeadsInput
+  serviceCategory?: Prisma.ServiceCategoryCreateNestedOneWithoutLeadsInput
+  serviceOffering?: Prisma.ServiceOfferingCreateNestedOneWithoutLeadsInput
+  offeringPlan?: Prisma.OfferingPlanCreateNestedOneWithoutLeadsInput
   activities?: Prisma.LeadActivityCreateNestedManyWithoutLeadInput
   followUps?: Prisma.LeadFollowUpCreateNestedManyWithoutLeadInput
 }
@@ -2481,6 +2862,10 @@ export type LeadUncheckedCreateWithoutDepartmentInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -2522,6 +2907,9 @@ export type LeadUncheckedCreateWithoutDepartmentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealUncheckedCreateNestedOneWithoutSourceLeadInput
   activities?: Prisma.LeadActivityUncheckedCreateNestedManyWithoutLeadInput
   followUps?: Prisma.LeadFollowUpUncheckedCreateNestedManyWithoutLeadInput
 }
@@ -2560,6 +2948,7 @@ export type LeadCreateWithoutPipelineStageInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -2595,12 +2984,18 @@ export type LeadCreateWithoutPipelineStageInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealCreateNestedOneWithoutSourceLeadInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedLeadsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutLeadsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedLeadsInput
   assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedByLeadsInput
   convertedBy?: Prisma.UserCreateNestedOneWithoutConvertedLeadsInput
   deletedBy?: Prisma.UserCreateNestedOneWithoutDeletedLeadsInput
+  serviceCategory?: Prisma.ServiceCategoryCreateNestedOneWithoutLeadsInput
+  serviceOffering?: Prisma.ServiceOfferingCreateNestedOneWithoutLeadsInput
+  offeringPlan?: Prisma.OfferingPlanCreateNestedOneWithoutLeadsInput
   activities?: Prisma.LeadActivityCreateNestedManyWithoutLeadInput
   followUps?: Prisma.LeadFollowUpCreateNestedManyWithoutLeadInput
 }
@@ -2613,6 +3008,10 @@ export type LeadUncheckedCreateWithoutPipelineStageInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -2654,6 +3053,9 @@ export type LeadUncheckedCreateWithoutPipelineStageInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealUncheckedCreateNestedOneWithoutSourceLeadInput
   activities?: Prisma.LeadActivityUncheckedCreateNestedManyWithoutLeadInput
   followUps?: Prisma.LeadFollowUpUncheckedCreateNestedManyWithoutLeadInput
 }
@@ -2692,6 +3094,7 @@ export type LeadCreateWithoutActivitiesInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -2727,6 +3130,9 @@ export type LeadCreateWithoutActivitiesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealCreateNestedOneWithoutSourceLeadInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedLeadsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutLeadsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedLeadsInput
@@ -2734,6 +3140,9 @@ export type LeadCreateWithoutActivitiesInput = {
   convertedBy?: Prisma.UserCreateNestedOneWithoutConvertedLeadsInput
   deletedBy?: Prisma.UserCreateNestedOneWithoutDeletedLeadsInput
   pipelineStage?: Prisma.PipelineStageCreateNestedOneWithoutLeadsInput
+  serviceCategory?: Prisma.ServiceCategoryCreateNestedOneWithoutLeadsInput
+  serviceOffering?: Prisma.ServiceOfferingCreateNestedOneWithoutLeadsInput
+  offeringPlan?: Prisma.OfferingPlanCreateNestedOneWithoutLeadsInput
   followUps?: Prisma.LeadFollowUpCreateNestedManyWithoutLeadInput
 }
 
@@ -2745,6 +3154,10 @@ export type LeadUncheckedCreateWithoutActivitiesInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -2787,6 +3200,9 @@ export type LeadUncheckedCreateWithoutActivitiesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealUncheckedCreateNestedOneWithoutSourceLeadInput
   followUps?: Prisma.LeadFollowUpUncheckedCreateNestedManyWithoutLeadInput
 }
 
@@ -2814,6 +3230,7 @@ export type LeadUpdateWithoutActivitiesInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2849,6 +3266,9 @@ export type LeadUpdateWithoutActivitiesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUpdateOneWithoutSourceLeadNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedLeadsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutLeadsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedLeadsNestedInput
@@ -2856,6 +3276,9 @@ export type LeadUpdateWithoutActivitiesInput = {
   convertedBy?: Prisma.UserUpdateOneWithoutConvertedLeadsNestedInput
   deletedBy?: Prisma.UserUpdateOneWithoutDeletedLeadsNestedInput
   pipelineStage?: Prisma.PipelineStageUpdateOneWithoutLeadsNestedInput
+  serviceCategory?: Prisma.ServiceCategoryUpdateOneWithoutLeadsNestedInput
+  serviceOffering?: Prisma.ServiceOfferingUpdateOneWithoutLeadsNestedInput
+  offeringPlan?: Prisma.OfferingPlanUpdateOneWithoutLeadsNestedInput
   followUps?: Prisma.LeadFollowUpUpdateManyWithoutLeadNestedInput
 }
 
@@ -2867,6 +3290,10 @@ export type LeadUncheckedUpdateWithoutActivitiesInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2909,6 +3336,9 @@ export type LeadUncheckedUpdateWithoutActivitiesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUncheckedUpdateOneWithoutSourceLeadNestedInput
   followUps?: Prisma.LeadFollowUpUncheckedUpdateManyWithoutLeadNestedInput
 }
 
@@ -2920,6 +3350,7 @@ export type LeadCreateWithoutFollowUpsInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -2955,6 +3386,9 @@ export type LeadCreateWithoutFollowUpsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealCreateNestedOneWithoutSourceLeadInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedLeadsInput
   department?: Prisma.DepartmentCreateNestedOneWithoutLeadsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedLeadsInput
@@ -2962,6 +3396,9 @@ export type LeadCreateWithoutFollowUpsInput = {
   convertedBy?: Prisma.UserCreateNestedOneWithoutConvertedLeadsInput
   deletedBy?: Prisma.UserCreateNestedOneWithoutDeletedLeadsInput
   pipelineStage?: Prisma.PipelineStageCreateNestedOneWithoutLeadsInput
+  serviceCategory?: Prisma.ServiceCategoryCreateNestedOneWithoutLeadsInput
+  serviceOffering?: Prisma.ServiceOfferingCreateNestedOneWithoutLeadsInput
+  offeringPlan?: Prisma.OfferingPlanCreateNestedOneWithoutLeadsInput
   activities?: Prisma.LeadActivityCreateNestedManyWithoutLeadInput
 }
 
@@ -2973,6 +3410,10 @@ export type LeadUncheckedCreateWithoutFollowUpsInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -3015,6 +3456,9 @@ export type LeadUncheckedCreateWithoutFollowUpsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealUncheckedCreateNestedOneWithoutSourceLeadInput
   activities?: Prisma.LeadActivityUncheckedCreateNestedManyWithoutLeadInput
 }
 
@@ -3042,6 +3486,7 @@ export type LeadUpdateWithoutFollowUpsInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3077,6 +3522,9 @@ export type LeadUpdateWithoutFollowUpsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUpdateOneWithoutSourceLeadNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedLeadsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutLeadsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedLeadsNestedInput
@@ -3084,6 +3532,9 @@ export type LeadUpdateWithoutFollowUpsInput = {
   convertedBy?: Prisma.UserUpdateOneWithoutConvertedLeadsNestedInput
   deletedBy?: Prisma.UserUpdateOneWithoutDeletedLeadsNestedInput
   pipelineStage?: Prisma.PipelineStageUpdateOneWithoutLeadsNestedInput
+  serviceCategory?: Prisma.ServiceCategoryUpdateOneWithoutLeadsNestedInput
+  serviceOffering?: Prisma.ServiceOfferingUpdateOneWithoutLeadsNestedInput
+  offeringPlan?: Prisma.OfferingPlanUpdateOneWithoutLeadsNestedInput
   activities?: Prisma.LeadActivityUpdateManyWithoutLeadNestedInput
 }
 
@@ -3095,6 +3546,10 @@ export type LeadUncheckedUpdateWithoutFollowUpsInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3137,7 +3592,1214 @@ export type LeadUncheckedUpdateWithoutFollowUpsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUncheckedUpdateOneWithoutSourceLeadNestedInput
   activities?: Prisma.LeadActivityUncheckedUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadCreateWithoutServiceCategoryInput = {
+  id?: string
+  leadCode: string
+  leadDate?: Date | string
+  leadName: string
+  phone: string
+  normalizedPhone: string
+  activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  alternatePhone?: string | null
+  email?: string | null
+  companyName?: string | null
+  jobTitle?: string | null
+  website?: string | null
+  interestedCourse?: string | null
+  industry?: string | null
+  location?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string | null
+  pincode?: string | null
+  requirementDescription?: string | null
+  estimatedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  expectedClosingDate?: Date | string | null
+  feedback1?: string | null
+  feedback2?: string | null
+  feedback3?: string | null
+  source?: $Enums.LeadSource
+  sourceDetails?: string | null
+  campaignName?: string | null
+  assignedAt?: Date | string | null
+  priority?: $Enums.LeadPriority
+  status?: $Enums.LeadStatus
+  qualificationStatus?: $Enums.LeadQualificationStatus
+  unqualifiedReason?: string | null
+  lostReason?: string | null
+  lastContactedAt?: Date | string | null
+  lastActivityAt?: Date | string | null
+  convertedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealCreateNestedOneWithoutSourceLeadInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedLeadsInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutLeadsInput
+  assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedLeadsInput
+  assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedByLeadsInput
+  convertedBy?: Prisma.UserCreateNestedOneWithoutConvertedLeadsInput
+  deletedBy?: Prisma.UserCreateNestedOneWithoutDeletedLeadsInput
+  pipelineStage?: Prisma.PipelineStageCreateNestedOneWithoutLeadsInput
+  serviceOffering?: Prisma.ServiceOfferingCreateNestedOneWithoutLeadsInput
+  offeringPlan?: Prisma.OfferingPlanCreateNestedOneWithoutLeadsInput
+  activities?: Prisma.LeadActivityCreateNestedManyWithoutLeadInput
+  followUps?: Prisma.LeadFollowUpCreateNestedManyWithoutLeadInput
+}
+
+export type LeadUncheckedCreateWithoutServiceCategoryInput = {
+  id?: string
+  leadCode: string
+  leadDate?: Date | string
+  leadName: string
+  phone: string
+  normalizedPhone: string
+  activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
+  alternatePhone?: string | null
+  email?: string | null
+  companyName?: string | null
+  jobTitle?: string | null
+  website?: string | null
+  interestedCourse?: string | null
+  industry?: string | null
+  location?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string | null
+  pincode?: string | null
+  requirementDescription?: string | null
+  estimatedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  expectedClosingDate?: Date | string | null
+  feedback1?: string | null
+  feedback2?: string | null
+  feedback3?: string | null
+  source?: $Enums.LeadSource
+  sourceDetails?: string | null
+  campaignName?: string | null
+  createdById: string
+  departmentId?: string | null
+  assignedToId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  priority?: $Enums.LeadPriority
+  status?: $Enums.LeadStatus
+  qualificationStatus?: $Enums.LeadQualificationStatus
+  pipelineStageId?: string | null
+  unqualifiedReason?: string | null
+  lostReason?: string | null
+  lastContactedAt?: Date | string | null
+  lastActivityAt?: Date | string | null
+  convertedAt?: Date | string | null
+  convertedById?: string | null
+  deletedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealUncheckedCreateNestedOneWithoutSourceLeadInput
+  activities?: Prisma.LeadActivityUncheckedCreateNestedManyWithoutLeadInput
+  followUps?: Prisma.LeadFollowUpUncheckedCreateNestedManyWithoutLeadInput
+}
+
+export type LeadCreateOrConnectWithoutServiceCategoryInput = {
+  where: Prisma.LeadWhereUniqueInput
+  create: Prisma.XOR<Prisma.LeadCreateWithoutServiceCategoryInput, Prisma.LeadUncheckedCreateWithoutServiceCategoryInput>
+}
+
+export type LeadCreateManyServiceCategoryInputEnvelope = {
+  data: Prisma.LeadCreateManyServiceCategoryInput | Prisma.LeadCreateManyServiceCategoryInput[]
+  skipDuplicates?: boolean
+}
+
+export type LeadUpsertWithWhereUniqueWithoutServiceCategoryInput = {
+  where: Prisma.LeadWhereUniqueInput
+  update: Prisma.XOR<Prisma.LeadUpdateWithoutServiceCategoryInput, Prisma.LeadUncheckedUpdateWithoutServiceCategoryInput>
+  create: Prisma.XOR<Prisma.LeadCreateWithoutServiceCategoryInput, Prisma.LeadUncheckedCreateWithoutServiceCategoryInput>
+}
+
+export type LeadUpdateWithWhereUniqueWithoutServiceCategoryInput = {
+  where: Prisma.LeadWhereUniqueInput
+  data: Prisma.XOR<Prisma.LeadUpdateWithoutServiceCategoryInput, Prisma.LeadUncheckedUpdateWithoutServiceCategoryInput>
+}
+
+export type LeadUpdateManyWithWhereWithoutServiceCategoryInput = {
+  where: Prisma.LeadScalarWhereInput
+  data: Prisma.XOR<Prisma.LeadUpdateManyMutationInput, Prisma.LeadUncheckedUpdateManyWithoutServiceCategoryInput>
+}
+
+export type LeadCreateWithoutServiceOfferingInput = {
+  id?: string
+  leadCode: string
+  leadDate?: Date | string
+  leadName: string
+  phone: string
+  normalizedPhone: string
+  activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  alternatePhone?: string | null
+  email?: string | null
+  companyName?: string | null
+  jobTitle?: string | null
+  website?: string | null
+  interestedCourse?: string | null
+  industry?: string | null
+  location?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string | null
+  pincode?: string | null
+  requirementDescription?: string | null
+  estimatedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  expectedClosingDate?: Date | string | null
+  feedback1?: string | null
+  feedback2?: string | null
+  feedback3?: string | null
+  source?: $Enums.LeadSource
+  sourceDetails?: string | null
+  campaignName?: string | null
+  assignedAt?: Date | string | null
+  priority?: $Enums.LeadPriority
+  status?: $Enums.LeadStatus
+  qualificationStatus?: $Enums.LeadQualificationStatus
+  unqualifiedReason?: string | null
+  lostReason?: string | null
+  lastContactedAt?: Date | string | null
+  lastActivityAt?: Date | string | null
+  convertedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealCreateNestedOneWithoutSourceLeadInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedLeadsInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutLeadsInput
+  assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedLeadsInput
+  assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedByLeadsInput
+  convertedBy?: Prisma.UserCreateNestedOneWithoutConvertedLeadsInput
+  deletedBy?: Prisma.UserCreateNestedOneWithoutDeletedLeadsInput
+  pipelineStage?: Prisma.PipelineStageCreateNestedOneWithoutLeadsInput
+  serviceCategory?: Prisma.ServiceCategoryCreateNestedOneWithoutLeadsInput
+  offeringPlan?: Prisma.OfferingPlanCreateNestedOneWithoutLeadsInput
+  activities?: Prisma.LeadActivityCreateNestedManyWithoutLeadInput
+  followUps?: Prisma.LeadFollowUpCreateNestedManyWithoutLeadInput
+}
+
+export type LeadUncheckedCreateWithoutServiceOfferingInput = {
+  id?: string
+  leadCode: string
+  leadDate?: Date | string
+  leadName: string
+  phone: string
+  normalizedPhone: string
+  activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  offeringPlanId?: string | null
+  alternatePhone?: string | null
+  email?: string | null
+  companyName?: string | null
+  jobTitle?: string | null
+  website?: string | null
+  interestedCourse?: string | null
+  industry?: string | null
+  location?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string | null
+  pincode?: string | null
+  requirementDescription?: string | null
+  estimatedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  expectedClosingDate?: Date | string | null
+  feedback1?: string | null
+  feedback2?: string | null
+  feedback3?: string | null
+  source?: $Enums.LeadSource
+  sourceDetails?: string | null
+  campaignName?: string | null
+  createdById: string
+  departmentId?: string | null
+  assignedToId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  priority?: $Enums.LeadPriority
+  status?: $Enums.LeadStatus
+  qualificationStatus?: $Enums.LeadQualificationStatus
+  pipelineStageId?: string | null
+  unqualifiedReason?: string | null
+  lostReason?: string | null
+  lastContactedAt?: Date | string | null
+  lastActivityAt?: Date | string | null
+  convertedAt?: Date | string | null
+  convertedById?: string | null
+  deletedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealUncheckedCreateNestedOneWithoutSourceLeadInput
+  activities?: Prisma.LeadActivityUncheckedCreateNestedManyWithoutLeadInput
+  followUps?: Prisma.LeadFollowUpUncheckedCreateNestedManyWithoutLeadInput
+}
+
+export type LeadCreateOrConnectWithoutServiceOfferingInput = {
+  where: Prisma.LeadWhereUniqueInput
+  create: Prisma.XOR<Prisma.LeadCreateWithoutServiceOfferingInput, Prisma.LeadUncheckedCreateWithoutServiceOfferingInput>
+}
+
+export type LeadCreateManyServiceOfferingInputEnvelope = {
+  data: Prisma.LeadCreateManyServiceOfferingInput | Prisma.LeadCreateManyServiceOfferingInput[]
+  skipDuplicates?: boolean
+}
+
+export type LeadUpsertWithWhereUniqueWithoutServiceOfferingInput = {
+  where: Prisma.LeadWhereUniqueInput
+  update: Prisma.XOR<Prisma.LeadUpdateWithoutServiceOfferingInput, Prisma.LeadUncheckedUpdateWithoutServiceOfferingInput>
+  create: Prisma.XOR<Prisma.LeadCreateWithoutServiceOfferingInput, Prisma.LeadUncheckedCreateWithoutServiceOfferingInput>
+}
+
+export type LeadUpdateWithWhereUniqueWithoutServiceOfferingInput = {
+  where: Prisma.LeadWhereUniqueInput
+  data: Prisma.XOR<Prisma.LeadUpdateWithoutServiceOfferingInput, Prisma.LeadUncheckedUpdateWithoutServiceOfferingInput>
+}
+
+export type LeadUpdateManyWithWhereWithoutServiceOfferingInput = {
+  where: Prisma.LeadScalarWhereInput
+  data: Prisma.XOR<Prisma.LeadUpdateManyMutationInput, Prisma.LeadUncheckedUpdateManyWithoutServiceOfferingInput>
+}
+
+export type LeadCreateWithoutOfferingPlanInput = {
+  id?: string
+  leadCode: string
+  leadDate?: Date | string
+  leadName: string
+  phone: string
+  normalizedPhone: string
+  activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  alternatePhone?: string | null
+  email?: string | null
+  companyName?: string | null
+  jobTitle?: string | null
+  website?: string | null
+  interestedCourse?: string | null
+  industry?: string | null
+  location?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string | null
+  pincode?: string | null
+  requirementDescription?: string | null
+  estimatedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  expectedClosingDate?: Date | string | null
+  feedback1?: string | null
+  feedback2?: string | null
+  feedback3?: string | null
+  source?: $Enums.LeadSource
+  sourceDetails?: string | null
+  campaignName?: string | null
+  assignedAt?: Date | string | null
+  priority?: $Enums.LeadPriority
+  status?: $Enums.LeadStatus
+  qualificationStatus?: $Enums.LeadQualificationStatus
+  unqualifiedReason?: string | null
+  lostReason?: string | null
+  lastContactedAt?: Date | string | null
+  lastActivityAt?: Date | string | null
+  convertedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealCreateNestedOneWithoutSourceLeadInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedLeadsInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutLeadsInput
+  assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedLeadsInput
+  assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedByLeadsInput
+  convertedBy?: Prisma.UserCreateNestedOneWithoutConvertedLeadsInput
+  deletedBy?: Prisma.UserCreateNestedOneWithoutDeletedLeadsInput
+  pipelineStage?: Prisma.PipelineStageCreateNestedOneWithoutLeadsInput
+  serviceCategory?: Prisma.ServiceCategoryCreateNestedOneWithoutLeadsInput
+  serviceOffering?: Prisma.ServiceOfferingCreateNestedOneWithoutLeadsInput
+  activities?: Prisma.LeadActivityCreateNestedManyWithoutLeadInput
+  followUps?: Prisma.LeadFollowUpCreateNestedManyWithoutLeadInput
+}
+
+export type LeadUncheckedCreateWithoutOfferingPlanInput = {
+  id?: string
+  leadCode: string
+  leadDate?: Date | string
+  leadName: string
+  phone: string
+  normalizedPhone: string
+  activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  alternatePhone?: string | null
+  email?: string | null
+  companyName?: string | null
+  jobTitle?: string | null
+  website?: string | null
+  interestedCourse?: string | null
+  industry?: string | null
+  location?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string | null
+  pincode?: string | null
+  requirementDescription?: string | null
+  estimatedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  expectedClosingDate?: Date | string | null
+  feedback1?: string | null
+  feedback2?: string | null
+  feedback3?: string | null
+  source?: $Enums.LeadSource
+  sourceDetails?: string | null
+  campaignName?: string | null
+  createdById: string
+  departmentId?: string | null
+  assignedToId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  priority?: $Enums.LeadPriority
+  status?: $Enums.LeadStatus
+  qualificationStatus?: $Enums.LeadQualificationStatus
+  pipelineStageId?: string | null
+  unqualifiedReason?: string | null
+  lostReason?: string | null
+  lastContactedAt?: Date | string | null
+  lastActivityAt?: Date | string | null
+  convertedAt?: Date | string | null
+  convertedById?: string | null
+  deletedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealUncheckedCreateNestedOneWithoutSourceLeadInput
+  activities?: Prisma.LeadActivityUncheckedCreateNestedManyWithoutLeadInput
+  followUps?: Prisma.LeadFollowUpUncheckedCreateNestedManyWithoutLeadInput
+}
+
+export type LeadCreateOrConnectWithoutOfferingPlanInput = {
+  where: Prisma.LeadWhereUniqueInput
+  create: Prisma.XOR<Prisma.LeadCreateWithoutOfferingPlanInput, Prisma.LeadUncheckedCreateWithoutOfferingPlanInput>
+}
+
+export type LeadCreateManyOfferingPlanInputEnvelope = {
+  data: Prisma.LeadCreateManyOfferingPlanInput | Prisma.LeadCreateManyOfferingPlanInput[]
+  skipDuplicates?: boolean
+}
+
+export type LeadUpsertWithWhereUniqueWithoutOfferingPlanInput = {
+  where: Prisma.LeadWhereUniqueInput
+  update: Prisma.XOR<Prisma.LeadUpdateWithoutOfferingPlanInput, Prisma.LeadUncheckedUpdateWithoutOfferingPlanInput>
+  create: Prisma.XOR<Prisma.LeadCreateWithoutOfferingPlanInput, Prisma.LeadUncheckedCreateWithoutOfferingPlanInput>
+}
+
+export type LeadUpdateWithWhereUniqueWithoutOfferingPlanInput = {
+  where: Prisma.LeadWhereUniqueInput
+  data: Prisma.XOR<Prisma.LeadUpdateWithoutOfferingPlanInput, Prisma.LeadUncheckedUpdateWithoutOfferingPlanInput>
+}
+
+export type LeadUpdateManyWithWhereWithoutOfferingPlanInput = {
+  where: Prisma.LeadScalarWhereInput
+  data: Prisma.XOR<Prisma.LeadUpdateManyMutationInput, Prisma.LeadUncheckedUpdateManyWithoutOfferingPlanInput>
+}
+
+export type LeadCreateWithoutDealInput = {
+  id?: string
+  leadCode: string
+  leadDate?: Date | string
+  leadName: string
+  phone: string
+  normalizedPhone: string
+  activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  alternatePhone?: string | null
+  email?: string | null
+  companyName?: string | null
+  jobTitle?: string | null
+  website?: string | null
+  interestedCourse?: string | null
+  industry?: string | null
+  location?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string | null
+  pincode?: string | null
+  requirementDescription?: string | null
+  estimatedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  expectedClosingDate?: Date | string | null
+  feedback1?: string | null
+  feedback2?: string | null
+  feedback3?: string | null
+  source?: $Enums.LeadSource
+  sourceDetails?: string | null
+  campaignName?: string | null
+  assignedAt?: Date | string | null
+  priority?: $Enums.LeadPriority
+  status?: $Enums.LeadStatus
+  qualificationStatus?: $Enums.LeadQualificationStatus
+  unqualifiedReason?: string | null
+  lostReason?: string | null
+  lastContactedAt?: Date | string | null
+  lastActivityAt?: Date | string | null
+  convertedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutLeadInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedLeadsInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutLeadsInput
+  assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedLeadsInput
+  assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedByLeadsInput
+  convertedBy?: Prisma.UserCreateNestedOneWithoutConvertedLeadsInput
+  deletedBy?: Prisma.UserCreateNestedOneWithoutDeletedLeadsInput
+  pipelineStage?: Prisma.PipelineStageCreateNestedOneWithoutLeadsInput
+  serviceCategory?: Prisma.ServiceCategoryCreateNestedOneWithoutLeadsInput
+  serviceOffering?: Prisma.ServiceOfferingCreateNestedOneWithoutLeadsInput
+  offeringPlan?: Prisma.OfferingPlanCreateNestedOneWithoutLeadsInput
+  activities?: Prisma.LeadActivityCreateNestedManyWithoutLeadInput
+  followUps?: Prisma.LeadFollowUpCreateNestedManyWithoutLeadInput
+}
+
+export type LeadUncheckedCreateWithoutDealInput = {
+  id?: string
+  leadCode: string
+  leadDate?: Date | string
+  leadName: string
+  phone: string
+  normalizedPhone: string
+  activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
+  alternatePhone?: string | null
+  email?: string | null
+  companyName?: string | null
+  jobTitle?: string | null
+  website?: string | null
+  interestedCourse?: string | null
+  industry?: string | null
+  location?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string | null
+  pincode?: string | null
+  requirementDescription?: string | null
+  estimatedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  expectedClosingDate?: Date | string | null
+  feedback1?: string | null
+  feedback2?: string | null
+  feedback3?: string | null
+  source?: $Enums.LeadSource
+  sourceDetails?: string | null
+  campaignName?: string | null
+  createdById: string
+  departmentId?: string | null
+  assignedToId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  priority?: $Enums.LeadPriority
+  status?: $Enums.LeadStatus
+  qualificationStatus?: $Enums.LeadQualificationStatus
+  pipelineStageId?: string | null
+  unqualifiedReason?: string | null
+  lostReason?: string | null
+  lastContactedAt?: Date | string | null
+  lastActivityAt?: Date | string | null
+  convertedAt?: Date | string | null
+  convertedById?: string | null
+  deletedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedCreateNestedManyWithoutLeadInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutLeadInput
+  activities?: Prisma.LeadActivityUncheckedCreateNestedManyWithoutLeadInput
+  followUps?: Prisma.LeadFollowUpUncheckedCreateNestedManyWithoutLeadInput
+}
+
+export type LeadCreateOrConnectWithoutDealInput = {
+  where: Prisma.LeadWhereUniqueInput
+  create: Prisma.XOR<Prisma.LeadCreateWithoutDealInput, Prisma.LeadUncheckedCreateWithoutDealInput>
+}
+
+export type LeadUpsertWithoutDealInput = {
+  update: Prisma.XOR<Prisma.LeadUpdateWithoutDealInput, Prisma.LeadUncheckedUpdateWithoutDealInput>
+  create: Prisma.XOR<Prisma.LeadCreateWithoutDealInput, Prisma.LeadUncheckedCreateWithoutDealInput>
+  where?: Prisma.LeadWhereInput
+}
+
+export type LeadUpdateToOneWithWhereWithoutDealInput = {
+  where?: Prisma.LeadWhereInput
+  data: Prisma.XOR<Prisma.LeadUpdateWithoutDealInput, Prisma.LeadUncheckedUpdateWithoutDealInput>
+}
+
+export type LeadUpdateWithoutDealInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  leadDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interestedCourse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requirementDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expectedClosingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  feedback1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  sourceDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaignName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumLeadPriorityFieldUpdateOperationsInput | $Enums.LeadPriority
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  qualificationStatus?: Prisma.EnumLeadQualificationStatusFieldUpdateOperationsInput | $Enums.LeadQualificationStatus
+  unqualifiedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutLeadNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedLeadsNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutLeadsNestedInput
+  assignedTo?: Prisma.UserUpdateOneWithoutAssignedLeadsNestedInput
+  assignedBy?: Prisma.UserUpdateOneWithoutAssignedByLeadsNestedInput
+  convertedBy?: Prisma.UserUpdateOneWithoutConvertedLeadsNestedInput
+  deletedBy?: Prisma.UserUpdateOneWithoutDeletedLeadsNestedInput
+  pipelineStage?: Prisma.PipelineStageUpdateOneWithoutLeadsNestedInput
+  serviceCategory?: Prisma.ServiceCategoryUpdateOneWithoutLeadsNestedInput
+  serviceOffering?: Prisma.ServiceOfferingUpdateOneWithoutLeadsNestedInput
+  offeringPlan?: Prisma.OfferingPlanUpdateOneWithoutLeadsNestedInput
+  activities?: Prisma.LeadActivityUpdateManyWithoutLeadNestedInput
+  followUps?: Prisma.LeadFollowUpUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadUncheckedUpdateWithoutDealInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  leadDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interestedCourse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requirementDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expectedClosingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  feedback1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  sourceDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaignName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumLeadPriorityFieldUpdateOperationsInput | $Enums.LeadPriority
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  qualificationStatus?: Prisma.EnumLeadQualificationStatusFieldUpdateOperationsInput | $Enums.LeadQualificationStatus
+  pipelineStageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unqualifiedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutLeadNestedInput
+  activities?: Prisma.LeadActivityUncheckedUpdateManyWithoutLeadNestedInput
+  followUps?: Prisma.LeadFollowUpUncheckedUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadCreateWithoutQuotationsInput = {
+  id?: string
+  leadCode: string
+  leadDate?: Date | string
+  leadName: string
+  phone: string
+  normalizedPhone: string
+  activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  alternatePhone?: string | null
+  email?: string | null
+  companyName?: string | null
+  jobTitle?: string | null
+  website?: string | null
+  interestedCourse?: string | null
+  industry?: string | null
+  location?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string | null
+  pincode?: string | null
+  requirementDescription?: string | null
+  estimatedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  expectedClosingDate?: Date | string | null
+  feedback1?: string | null
+  feedback2?: string | null
+  feedback3?: string | null
+  source?: $Enums.LeadSource
+  sourceDetails?: string | null
+  campaignName?: string | null
+  assignedAt?: Date | string | null
+  priority?: $Enums.LeadPriority
+  status?: $Enums.LeadStatus
+  qualificationStatus?: $Enums.LeadQualificationStatus
+  unqualifiedReason?: string | null
+  lostReason?: string | null
+  lastContactedAt?: Date | string | null
+  lastActivityAt?: Date | string | null
+  convertedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealCreateNestedOneWithoutSourceLeadInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedLeadsInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutLeadsInput
+  assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedLeadsInput
+  assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedByLeadsInput
+  convertedBy?: Prisma.UserCreateNestedOneWithoutConvertedLeadsInput
+  deletedBy?: Prisma.UserCreateNestedOneWithoutDeletedLeadsInput
+  pipelineStage?: Prisma.PipelineStageCreateNestedOneWithoutLeadsInput
+  serviceCategory?: Prisma.ServiceCategoryCreateNestedOneWithoutLeadsInput
+  serviceOffering?: Prisma.ServiceOfferingCreateNestedOneWithoutLeadsInput
+  offeringPlan?: Prisma.OfferingPlanCreateNestedOneWithoutLeadsInput
+  activities?: Prisma.LeadActivityCreateNestedManyWithoutLeadInput
+  followUps?: Prisma.LeadFollowUpCreateNestedManyWithoutLeadInput
+}
+
+export type LeadUncheckedCreateWithoutQuotationsInput = {
+  id?: string
+  leadCode: string
+  leadDate?: Date | string
+  leadName: string
+  phone: string
+  normalizedPhone: string
+  activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
+  alternatePhone?: string | null
+  email?: string | null
+  companyName?: string | null
+  jobTitle?: string | null
+  website?: string | null
+  interestedCourse?: string | null
+  industry?: string | null
+  location?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string | null
+  pincode?: string | null
+  requirementDescription?: string | null
+  estimatedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  expectedClosingDate?: Date | string | null
+  feedback1?: string | null
+  feedback2?: string | null
+  feedback3?: string | null
+  source?: $Enums.LeadSource
+  sourceDetails?: string | null
+  campaignName?: string | null
+  createdById: string
+  departmentId?: string | null
+  assignedToId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  priority?: $Enums.LeadPriority
+  status?: $Enums.LeadStatus
+  qualificationStatus?: $Enums.LeadQualificationStatus
+  pipelineStageId?: string | null
+  unqualifiedReason?: string | null
+  lostReason?: string | null
+  lastContactedAt?: Date | string | null
+  lastActivityAt?: Date | string | null
+  convertedAt?: Date | string | null
+  convertedById?: string | null
+  deletedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealUncheckedCreateNestedOneWithoutSourceLeadInput
+  activities?: Prisma.LeadActivityUncheckedCreateNestedManyWithoutLeadInput
+  followUps?: Prisma.LeadFollowUpUncheckedCreateNestedManyWithoutLeadInput
+}
+
+export type LeadCreateOrConnectWithoutQuotationsInput = {
+  where: Prisma.LeadWhereUniqueInput
+  create: Prisma.XOR<Prisma.LeadCreateWithoutQuotationsInput, Prisma.LeadUncheckedCreateWithoutQuotationsInput>
+}
+
+export type LeadUpsertWithoutQuotationsInput = {
+  update: Prisma.XOR<Prisma.LeadUpdateWithoutQuotationsInput, Prisma.LeadUncheckedUpdateWithoutQuotationsInput>
+  create: Prisma.XOR<Prisma.LeadCreateWithoutQuotationsInput, Prisma.LeadUncheckedCreateWithoutQuotationsInput>
+  where?: Prisma.LeadWhereInput
+}
+
+export type LeadUpdateToOneWithWhereWithoutQuotationsInput = {
+  where?: Prisma.LeadWhereInput
+  data: Prisma.XOR<Prisma.LeadUpdateWithoutQuotationsInput, Prisma.LeadUncheckedUpdateWithoutQuotationsInput>
+}
+
+export type LeadUpdateWithoutQuotationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  leadDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interestedCourse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requirementDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expectedClosingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  feedback1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  sourceDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaignName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumLeadPriorityFieldUpdateOperationsInput | $Enums.LeadPriority
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  qualificationStatus?: Prisma.EnumLeadQualificationStatusFieldUpdateOperationsInput | $Enums.LeadQualificationStatus
+  unqualifiedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUpdateOneWithoutSourceLeadNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedLeadsNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutLeadsNestedInput
+  assignedTo?: Prisma.UserUpdateOneWithoutAssignedLeadsNestedInput
+  assignedBy?: Prisma.UserUpdateOneWithoutAssignedByLeadsNestedInput
+  convertedBy?: Prisma.UserUpdateOneWithoutConvertedLeadsNestedInput
+  deletedBy?: Prisma.UserUpdateOneWithoutDeletedLeadsNestedInput
+  pipelineStage?: Prisma.PipelineStageUpdateOneWithoutLeadsNestedInput
+  serviceCategory?: Prisma.ServiceCategoryUpdateOneWithoutLeadsNestedInput
+  serviceOffering?: Prisma.ServiceOfferingUpdateOneWithoutLeadsNestedInput
+  offeringPlan?: Prisma.OfferingPlanUpdateOneWithoutLeadsNestedInput
+  activities?: Prisma.LeadActivityUpdateManyWithoutLeadNestedInput
+  followUps?: Prisma.LeadFollowUpUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadUncheckedUpdateWithoutQuotationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  leadDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interestedCourse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requirementDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expectedClosingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  feedback1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  sourceDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaignName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumLeadPriorityFieldUpdateOperationsInput | $Enums.LeadPriority
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  qualificationStatus?: Prisma.EnumLeadQualificationStatusFieldUpdateOperationsInput | $Enums.LeadQualificationStatus
+  pipelineStageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unqualifiedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUncheckedUpdateOneWithoutSourceLeadNestedInput
+  activities?: Prisma.LeadActivityUncheckedUpdateManyWithoutLeadNestedInput
+  followUps?: Prisma.LeadFollowUpUncheckedUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadCreateWithoutSupportReferencesInput = {
+  id?: string
+  leadCode: string
+  leadDate?: Date | string
+  leadName: string
+  phone: string
+  normalizedPhone: string
+  activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  alternatePhone?: string | null
+  email?: string | null
+  companyName?: string | null
+  jobTitle?: string | null
+  website?: string | null
+  interestedCourse?: string | null
+  industry?: string | null
+  location?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string | null
+  pincode?: string | null
+  requirementDescription?: string | null
+  estimatedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  expectedClosingDate?: Date | string | null
+  feedback1?: string | null
+  feedback2?: string | null
+  feedback3?: string | null
+  source?: $Enums.LeadSource
+  sourceDetails?: string | null
+  campaignName?: string | null
+  assignedAt?: Date | string | null
+  priority?: $Enums.LeadPriority
+  status?: $Enums.LeadStatus
+  qualificationStatus?: $Enums.LeadQualificationStatus
+  unqualifiedReason?: string | null
+  lostReason?: string | null
+  lastContactedAt?: Date | string | null
+  lastActivityAt?: Date | string | null
+  convertedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  quotations?: Prisma.QuotationCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealCreateNestedOneWithoutSourceLeadInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedLeadsInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutLeadsInput
+  assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedLeadsInput
+  assignedBy?: Prisma.UserCreateNestedOneWithoutAssignedByLeadsInput
+  convertedBy?: Prisma.UserCreateNestedOneWithoutConvertedLeadsInput
+  deletedBy?: Prisma.UserCreateNestedOneWithoutDeletedLeadsInput
+  pipelineStage?: Prisma.PipelineStageCreateNestedOneWithoutLeadsInput
+  serviceCategory?: Prisma.ServiceCategoryCreateNestedOneWithoutLeadsInput
+  serviceOffering?: Prisma.ServiceOfferingCreateNestedOneWithoutLeadsInput
+  offeringPlan?: Prisma.OfferingPlanCreateNestedOneWithoutLeadsInput
+  activities?: Prisma.LeadActivityCreateNestedManyWithoutLeadInput
+  followUps?: Prisma.LeadFollowUpCreateNestedManyWithoutLeadInput
+}
+
+export type LeadUncheckedCreateWithoutSupportReferencesInput = {
+  id?: string
+  leadCode: string
+  leadDate?: Date | string
+  leadName: string
+  phone: string
+  normalizedPhone: string
+  activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
+  alternatePhone?: string | null
+  email?: string | null
+  companyName?: string | null
+  jobTitle?: string | null
+  website?: string | null
+  interestedCourse?: string | null
+  industry?: string | null
+  location?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string | null
+  pincode?: string | null
+  requirementDescription?: string | null
+  estimatedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  expectedClosingDate?: Date | string | null
+  feedback1?: string | null
+  feedback2?: string | null
+  feedback3?: string | null
+  source?: $Enums.LeadSource
+  sourceDetails?: string | null
+  campaignName?: string | null
+  createdById: string
+  departmentId?: string | null
+  assignedToId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  priority?: $Enums.LeadPriority
+  status?: $Enums.LeadStatus
+  qualificationStatus?: $Enums.LeadQualificationStatus
+  pipelineStageId?: string | null
+  unqualifiedReason?: string | null
+  lostReason?: string | null
+  lastContactedAt?: Date | string | null
+  lastActivityAt?: Date | string | null
+  convertedAt?: Date | string | null
+  convertedById?: string | null
+  deletedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutLeadInput
+  deal?: Prisma.DealUncheckedCreateNestedOneWithoutSourceLeadInput
+  activities?: Prisma.LeadActivityUncheckedCreateNestedManyWithoutLeadInput
+  followUps?: Prisma.LeadFollowUpUncheckedCreateNestedManyWithoutLeadInput
+}
+
+export type LeadCreateOrConnectWithoutSupportReferencesInput = {
+  where: Prisma.LeadWhereUniqueInput
+  create: Prisma.XOR<Prisma.LeadCreateWithoutSupportReferencesInput, Prisma.LeadUncheckedCreateWithoutSupportReferencesInput>
+}
+
+export type LeadUpsertWithoutSupportReferencesInput = {
+  update: Prisma.XOR<Prisma.LeadUpdateWithoutSupportReferencesInput, Prisma.LeadUncheckedUpdateWithoutSupportReferencesInput>
+  create: Prisma.XOR<Prisma.LeadCreateWithoutSupportReferencesInput, Prisma.LeadUncheckedCreateWithoutSupportReferencesInput>
+  where?: Prisma.LeadWhereInput
+}
+
+export type LeadUpdateToOneWithWhereWithoutSupportReferencesInput = {
+  where?: Prisma.LeadWhereInput
+  data: Prisma.XOR<Prisma.LeadUpdateWithoutSupportReferencesInput, Prisma.LeadUncheckedUpdateWithoutSupportReferencesInput>
+}
+
+export type LeadUpdateWithoutSupportReferencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  leadDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interestedCourse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requirementDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expectedClosingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  feedback1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  sourceDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaignName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumLeadPriorityFieldUpdateOperationsInput | $Enums.LeadPriority
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  qualificationStatus?: Prisma.EnumLeadQualificationStatusFieldUpdateOperationsInput | $Enums.LeadQualificationStatus
+  unqualifiedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  quotations?: Prisma.QuotationUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUpdateOneWithoutSourceLeadNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedLeadsNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutLeadsNestedInput
+  assignedTo?: Prisma.UserUpdateOneWithoutAssignedLeadsNestedInput
+  assignedBy?: Prisma.UserUpdateOneWithoutAssignedByLeadsNestedInput
+  convertedBy?: Prisma.UserUpdateOneWithoutConvertedLeadsNestedInput
+  deletedBy?: Prisma.UserUpdateOneWithoutDeletedLeadsNestedInput
+  pipelineStage?: Prisma.PipelineStageUpdateOneWithoutLeadsNestedInput
+  serviceCategory?: Prisma.ServiceCategoryUpdateOneWithoutLeadsNestedInput
+  serviceOffering?: Prisma.ServiceOfferingUpdateOneWithoutLeadsNestedInput
+  offeringPlan?: Prisma.OfferingPlanUpdateOneWithoutLeadsNestedInput
+  activities?: Prisma.LeadActivityUpdateManyWithoutLeadNestedInput
+  followUps?: Prisma.LeadFollowUpUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadUncheckedUpdateWithoutSupportReferencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  leadDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interestedCourse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requirementDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expectedClosingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  feedback1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  sourceDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaignName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumLeadPriorityFieldUpdateOperationsInput | $Enums.LeadPriority
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  qualificationStatus?: Prisma.EnumLeadQualificationStatusFieldUpdateOperationsInput | $Enums.LeadQualificationStatus
+  pipelineStageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unqualifiedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUncheckedUpdateOneWithoutSourceLeadNestedInput
+  activities?: Prisma.LeadActivityUncheckedUpdateManyWithoutLeadNestedInput
+  followUps?: Prisma.LeadFollowUpUncheckedUpdateManyWithoutLeadNestedInput
 }
 
 export type LeadCreateManyCreatedByInput = {
@@ -3148,6 +4810,10 @@ export type LeadCreateManyCreatedByInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -3199,6 +4865,10 @@ export type LeadCreateManyAssignedToInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -3250,6 +4920,10 @@ export type LeadCreateManyAssignedByInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -3301,6 +4975,10 @@ export type LeadCreateManyConvertedByInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -3352,6 +5030,10 @@ export type LeadCreateManyDeletedByInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -3403,6 +5085,7 @@ export type LeadUpdateWithoutCreatedByInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3438,12 +5121,18 @@ export type LeadUpdateWithoutCreatedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUpdateOneWithoutSourceLeadNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutLeadsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedLeadsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedByLeadsNestedInput
   convertedBy?: Prisma.UserUpdateOneWithoutConvertedLeadsNestedInput
   deletedBy?: Prisma.UserUpdateOneWithoutDeletedLeadsNestedInput
   pipelineStage?: Prisma.PipelineStageUpdateOneWithoutLeadsNestedInput
+  serviceCategory?: Prisma.ServiceCategoryUpdateOneWithoutLeadsNestedInput
+  serviceOffering?: Prisma.ServiceOfferingUpdateOneWithoutLeadsNestedInput
+  offeringPlan?: Prisma.OfferingPlanUpdateOneWithoutLeadsNestedInput
   activities?: Prisma.LeadActivityUpdateManyWithoutLeadNestedInput
   followUps?: Prisma.LeadFollowUpUpdateManyWithoutLeadNestedInput
 }
@@ -3456,6 +5145,10 @@ export type LeadUncheckedUpdateWithoutCreatedByInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3497,6 +5190,9 @@ export type LeadUncheckedUpdateWithoutCreatedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUncheckedUpdateOneWithoutSourceLeadNestedInput
   activities?: Prisma.LeadActivityUncheckedUpdateManyWithoutLeadNestedInput
   followUps?: Prisma.LeadFollowUpUncheckedUpdateManyWithoutLeadNestedInput
 }
@@ -3509,6 +5205,10 @@ export type LeadUncheckedUpdateManyWithoutCreatedByInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3560,6 +5260,7 @@ export type LeadUpdateWithoutAssignedToInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3595,12 +5296,18 @@ export type LeadUpdateWithoutAssignedToInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUpdateOneWithoutSourceLeadNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedLeadsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutLeadsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedByLeadsNestedInput
   convertedBy?: Prisma.UserUpdateOneWithoutConvertedLeadsNestedInput
   deletedBy?: Prisma.UserUpdateOneWithoutDeletedLeadsNestedInput
   pipelineStage?: Prisma.PipelineStageUpdateOneWithoutLeadsNestedInput
+  serviceCategory?: Prisma.ServiceCategoryUpdateOneWithoutLeadsNestedInput
+  serviceOffering?: Prisma.ServiceOfferingUpdateOneWithoutLeadsNestedInput
+  offeringPlan?: Prisma.OfferingPlanUpdateOneWithoutLeadsNestedInput
   activities?: Prisma.LeadActivityUpdateManyWithoutLeadNestedInput
   followUps?: Prisma.LeadFollowUpUpdateManyWithoutLeadNestedInput
 }
@@ -3613,6 +5320,10 @@ export type LeadUncheckedUpdateWithoutAssignedToInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3654,6 +5365,9 @@ export type LeadUncheckedUpdateWithoutAssignedToInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUncheckedUpdateOneWithoutSourceLeadNestedInput
   activities?: Prisma.LeadActivityUncheckedUpdateManyWithoutLeadNestedInput
   followUps?: Prisma.LeadFollowUpUncheckedUpdateManyWithoutLeadNestedInput
 }
@@ -3666,6 +5380,10 @@ export type LeadUncheckedUpdateManyWithoutAssignedToInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3717,6 +5435,7 @@ export type LeadUpdateWithoutAssignedByInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3752,12 +5471,18 @@ export type LeadUpdateWithoutAssignedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUpdateOneWithoutSourceLeadNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedLeadsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutLeadsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedLeadsNestedInput
   convertedBy?: Prisma.UserUpdateOneWithoutConvertedLeadsNestedInput
   deletedBy?: Prisma.UserUpdateOneWithoutDeletedLeadsNestedInput
   pipelineStage?: Prisma.PipelineStageUpdateOneWithoutLeadsNestedInput
+  serviceCategory?: Prisma.ServiceCategoryUpdateOneWithoutLeadsNestedInput
+  serviceOffering?: Prisma.ServiceOfferingUpdateOneWithoutLeadsNestedInput
+  offeringPlan?: Prisma.OfferingPlanUpdateOneWithoutLeadsNestedInput
   activities?: Prisma.LeadActivityUpdateManyWithoutLeadNestedInput
   followUps?: Prisma.LeadFollowUpUpdateManyWithoutLeadNestedInput
 }
@@ -3770,6 +5495,10 @@ export type LeadUncheckedUpdateWithoutAssignedByInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3811,6 +5540,9 @@ export type LeadUncheckedUpdateWithoutAssignedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUncheckedUpdateOneWithoutSourceLeadNestedInput
   activities?: Prisma.LeadActivityUncheckedUpdateManyWithoutLeadNestedInput
   followUps?: Prisma.LeadFollowUpUncheckedUpdateManyWithoutLeadNestedInput
 }
@@ -3823,6 +5555,10 @@ export type LeadUncheckedUpdateManyWithoutAssignedByInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3874,6 +5610,7 @@ export type LeadUpdateWithoutConvertedByInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3909,12 +5646,18 @@ export type LeadUpdateWithoutConvertedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUpdateOneWithoutSourceLeadNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedLeadsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutLeadsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedLeadsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedByLeadsNestedInput
   deletedBy?: Prisma.UserUpdateOneWithoutDeletedLeadsNestedInput
   pipelineStage?: Prisma.PipelineStageUpdateOneWithoutLeadsNestedInput
+  serviceCategory?: Prisma.ServiceCategoryUpdateOneWithoutLeadsNestedInput
+  serviceOffering?: Prisma.ServiceOfferingUpdateOneWithoutLeadsNestedInput
+  offeringPlan?: Prisma.OfferingPlanUpdateOneWithoutLeadsNestedInput
   activities?: Prisma.LeadActivityUpdateManyWithoutLeadNestedInput
   followUps?: Prisma.LeadFollowUpUpdateManyWithoutLeadNestedInput
 }
@@ -3927,6 +5670,10 @@ export type LeadUncheckedUpdateWithoutConvertedByInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3968,6 +5715,9 @@ export type LeadUncheckedUpdateWithoutConvertedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUncheckedUpdateOneWithoutSourceLeadNestedInput
   activities?: Prisma.LeadActivityUncheckedUpdateManyWithoutLeadNestedInput
   followUps?: Prisma.LeadFollowUpUncheckedUpdateManyWithoutLeadNestedInput
 }
@@ -3980,6 +5730,10 @@ export type LeadUncheckedUpdateManyWithoutConvertedByInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4031,6 +5785,7 @@ export type LeadUpdateWithoutDeletedByInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4066,12 +5821,18 @@ export type LeadUpdateWithoutDeletedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUpdateOneWithoutSourceLeadNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedLeadsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutLeadsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedLeadsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedByLeadsNestedInput
   convertedBy?: Prisma.UserUpdateOneWithoutConvertedLeadsNestedInput
   pipelineStage?: Prisma.PipelineStageUpdateOneWithoutLeadsNestedInput
+  serviceCategory?: Prisma.ServiceCategoryUpdateOneWithoutLeadsNestedInput
+  serviceOffering?: Prisma.ServiceOfferingUpdateOneWithoutLeadsNestedInput
+  offeringPlan?: Prisma.OfferingPlanUpdateOneWithoutLeadsNestedInput
   activities?: Prisma.LeadActivityUpdateManyWithoutLeadNestedInput
   followUps?: Prisma.LeadFollowUpUpdateManyWithoutLeadNestedInput
 }
@@ -4084,6 +5845,10 @@ export type LeadUncheckedUpdateWithoutDeletedByInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4125,6 +5890,9 @@ export type LeadUncheckedUpdateWithoutDeletedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUncheckedUpdateOneWithoutSourceLeadNestedInput
   activities?: Prisma.LeadActivityUncheckedUpdateManyWithoutLeadNestedInput
   followUps?: Prisma.LeadFollowUpUncheckedUpdateManyWithoutLeadNestedInput
 }
@@ -4137,6 +5905,10 @@ export type LeadUncheckedUpdateManyWithoutDeletedByInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4188,6 +5960,10 @@ export type LeadCreateManyDepartmentInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -4239,6 +6015,7 @@ export type LeadUpdateWithoutDepartmentInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4274,12 +6051,18 @@ export type LeadUpdateWithoutDepartmentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUpdateOneWithoutSourceLeadNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedLeadsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedLeadsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedByLeadsNestedInput
   convertedBy?: Prisma.UserUpdateOneWithoutConvertedLeadsNestedInput
   deletedBy?: Prisma.UserUpdateOneWithoutDeletedLeadsNestedInput
   pipelineStage?: Prisma.PipelineStageUpdateOneWithoutLeadsNestedInput
+  serviceCategory?: Prisma.ServiceCategoryUpdateOneWithoutLeadsNestedInput
+  serviceOffering?: Prisma.ServiceOfferingUpdateOneWithoutLeadsNestedInput
+  offeringPlan?: Prisma.OfferingPlanUpdateOneWithoutLeadsNestedInput
   activities?: Prisma.LeadActivityUpdateManyWithoutLeadNestedInput
   followUps?: Prisma.LeadFollowUpUpdateManyWithoutLeadNestedInput
 }
@@ -4292,6 +6075,10 @@ export type LeadUncheckedUpdateWithoutDepartmentInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4333,6 +6120,9 @@ export type LeadUncheckedUpdateWithoutDepartmentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUncheckedUpdateOneWithoutSourceLeadNestedInput
   activities?: Prisma.LeadActivityUncheckedUpdateManyWithoutLeadNestedInput
   followUps?: Prisma.LeadFollowUpUncheckedUpdateManyWithoutLeadNestedInput
 }
@@ -4345,6 +6135,10 @@ export type LeadUncheckedUpdateManyWithoutDepartmentInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4396,6 +6190,10 @@ export type LeadCreateManyPipelineStageInput = {
   phone: string
   normalizedPhone: string
   activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
   alternatePhone?: string | null
   email?: string | null
   companyName?: string | null
@@ -4447,6 +6245,7 @@ export type LeadUpdateWithoutPipelineStageInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4482,12 +6281,18 @@ export type LeadUpdateWithoutPipelineStageInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUpdateOneWithoutSourceLeadNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedLeadsNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutLeadsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedLeadsNestedInput
   assignedBy?: Prisma.UserUpdateOneWithoutAssignedByLeadsNestedInput
   convertedBy?: Prisma.UserUpdateOneWithoutConvertedLeadsNestedInput
   deletedBy?: Prisma.UserUpdateOneWithoutDeletedLeadsNestedInput
+  serviceCategory?: Prisma.ServiceCategoryUpdateOneWithoutLeadsNestedInput
+  serviceOffering?: Prisma.ServiceOfferingUpdateOneWithoutLeadsNestedInput
+  offeringPlan?: Prisma.OfferingPlanUpdateOneWithoutLeadsNestedInput
   activities?: Prisma.LeadActivityUpdateManyWithoutLeadNestedInput
   followUps?: Prisma.LeadFollowUpUpdateManyWithoutLeadNestedInput
 }
@@ -4500,6 +6305,10 @@ export type LeadUncheckedUpdateWithoutPipelineStageInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4541,6 +6350,9 @@ export type LeadUncheckedUpdateWithoutPipelineStageInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUncheckedUpdateOneWithoutSourceLeadNestedInput
   activities?: Prisma.LeadActivityUncheckedUpdateManyWithoutLeadNestedInput
   followUps?: Prisma.LeadFollowUpUncheckedUpdateManyWithoutLeadNestedInput
 }
@@ -4553,6 +6365,10 @@ export type LeadUncheckedUpdateManyWithoutPipelineStageInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
   activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4584,6 +6400,690 @@ export type LeadUncheckedUpdateManyWithoutPipelineStageInput = {
   priority?: Prisma.EnumLeadPriorityFieldUpdateOperationsInput | $Enums.LeadPriority
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   qualificationStatus?: Prisma.EnumLeadQualificationStatusFieldUpdateOperationsInput | $Enums.LeadQualificationStatus
+  unqualifiedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type LeadCreateManyServiceCategoryInput = {
+  id?: string
+  leadCode: string
+  leadDate?: Date | string
+  leadName: string
+  phone: string
+  normalizedPhone: string
+  activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceOfferingId?: string | null
+  offeringPlanId?: string | null
+  alternatePhone?: string | null
+  email?: string | null
+  companyName?: string | null
+  jobTitle?: string | null
+  website?: string | null
+  interestedCourse?: string | null
+  industry?: string | null
+  location?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string | null
+  pincode?: string | null
+  requirementDescription?: string | null
+  estimatedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  expectedClosingDate?: Date | string | null
+  feedback1?: string | null
+  feedback2?: string | null
+  feedback3?: string | null
+  source?: $Enums.LeadSource
+  sourceDetails?: string | null
+  campaignName?: string | null
+  createdById: string
+  departmentId?: string | null
+  assignedToId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  priority?: $Enums.LeadPriority
+  status?: $Enums.LeadStatus
+  qualificationStatus?: $Enums.LeadQualificationStatus
+  pipelineStageId?: string | null
+  unqualifiedReason?: string | null
+  lostReason?: string | null
+  lastContactedAt?: Date | string | null
+  lastActivityAt?: Date | string | null
+  convertedAt?: Date | string | null
+  convertedById?: string | null
+  deletedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type LeadUpdateWithoutServiceCategoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  leadDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interestedCourse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requirementDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expectedClosingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  feedback1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  sourceDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaignName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumLeadPriorityFieldUpdateOperationsInput | $Enums.LeadPriority
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  qualificationStatus?: Prisma.EnumLeadQualificationStatusFieldUpdateOperationsInput | $Enums.LeadQualificationStatus
+  unqualifiedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUpdateOneWithoutSourceLeadNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedLeadsNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutLeadsNestedInput
+  assignedTo?: Prisma.UserUpdateOneWithoutAssignedLeadsNestedInput
+  assignedBy?: Prisma.UserUpdateOneWithoutAssignedByLeadsNestedInput
+  convertedBy?: Prisma.UserUpdateOneWithoutConvertedLeadsNestedInput
+  deletedBy?: Prisma.UserUpdateOneWithoutDeletedLeadsNestedInput
+  pipelineStage?: Prisma.PipelineStageUpdateOneWithoutLeadsNestedInput
+  serviceOffering?: Prisma.ServiceOfferingUpdateOneWithoutLeadsNestedInput
+  offeringPlan?: Prisma.OfferingPlanUpdateOneWithoutLeadsNestedInput
+  activities?: Prisma.LeadActivityUpdateManyWithoutLeadNestedInput
+  followUps?: Prisma.LeadFollowUpUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadUncheckedUpdateWithoutServiceCategoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  leadDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interestedCourse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requirementDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expectedClosingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  feedback1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  sourceDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaignName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumLeadPriorityFieldUpdateOperationsInput | $Enums.LeadPriority
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  qualificationStatus?: Prisma.EnumLeadQualificationStatusFieldUpdateOperationsInput | $Enums.LeadQualificationStatus
+  pipelineStageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unqualifiedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUncheckedUpdateOneWithoutSourceLeadNestedInput
+  activities?: Prisma.LeadActivityUncheckedUpdateManyWithoutLeadNestedInput
+  followUps?: Prisma.LeadFollowUpUncheckedUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadUncheckedUpdateManyWithoutServiceCategoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  leadDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceOfferingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interestedCourse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requirementDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expectedClosingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  feedback1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  sourceDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaignName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumLeadPriorityFieldUpdateOperationsInput | $Enums.LeadPriority
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  qualificationStatus?: Prisma.EnumLeadQualificationStatusFieldUpdateOperationsInput | $Enums.LeadQualificationStatus
+  pipelineStageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unqualifiedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type LeadCreateManyServiceOfferingInput = {
+  id?: string
+  leadCode: string
+  leadDate?: Date | string
+  leadName: string
+  phone: string
+  normalizedPhone: string
+  activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  offeringPlanId?: string | null
+  alternatePhone?: string | null
+  email?: string | null
+  companyName?: string | null
+  jobTitle?: string | null
+  website?: string | null
+  interestedCourse?: string | null
+  industry?: string | null
+  location?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string | null
+  pincode?: string | null
+  requirementDescription?: string | null
+  estimatedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  expectedClosingDate?: Date | string | null
+  feedback1?: string | null
+  feedback2?: string | null
+  feedback3?: string | null
+  source?: $Enums.LeadSource
+  sourceDetails?: string | null
+  campaignName?: string | null
+  createdById: string
+  departmentId?: string | null
+  assignedToId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  priority?: $Enums.LeadPriority
+  status?: $Enums.LeadStatus
+  qualificationStatus?: $Enums.LeadQualificationStatus
+  pipelineStageId?: string | null
+  unqualifiedReason?: string | null
+  lostReason?: string | null
+  lastContactedAt?: Date | string | null
+  lastActivityAt?: Date | string | null
+  convertedAt?: Date | string | null
+  convertedById?: string | null
+  deletedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type LeadUpdateWithoutServiceOfferingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  leadDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interestedCourse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requirementDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expectedClosingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  feedback1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  sourceDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaignName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumLeadPriorityFieldUpdateOperationsInput | $Enums.LeadPriority
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  qualificationStatus?: Prisma.EnumLeadQualificationStatusFieldUpdateOperationsInput | $Enums.LeadQualificationStatus
+  unqualifiedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUpdateOneWithoutSourceLeadNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedLeadsNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutLeadsNestedInput
+  assignedTo?: Prisma.UserUpdateOneWithoutAssignedLeadsNestedInput
+  assignedBy?: Prisma.UserUpdateOneWithoutAssignedByLeadsNestedInput
+  convertedBy?: Prisma.UserUpdateOneWithoutConvertedLeadsNestedInput
+  deletedBy?: Prisma.UserUpdateOneWithoutDeletedLeadsNestedInput
+  pipelineStage?: Prisma.PipelineStageUpdateOneWithoutLeadsNestedInput
+  serviceCategory?: Prisma.ServiceCategoryUpdateOneWithoutLeadsNestedInput
+  offeringPlan?: Prisma.OfferingPlanUpdateOneWithoutLeadsNestedInput
+  activities?: Prisma.LeadActivityUpdateManyWithoutLeadNestedInput
+  followUps?: Prisma.LeadFollowUpUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadUncheckedUpdateWithoutServiceOfferingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  leadDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interestedCourse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requirementDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expectedClosingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  feedback1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  sourceDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaignName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumLeadPriorityFieldUpdateOperationsInput | $Enums.LeadPriority
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  qualificationStatus?: Prisma.EnumLeadQualificationStatusFieldUpdateOperationsInput | $Enums.LeadQualificationStatus
+  pipelineStageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unqualifiedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUncheckedUpdateOneWithoutSourceLeadNestedInput
+  activities?: Prisma.LeadActivityUncheckedUpdateManyWithoutLeadNestedInput
+  followUps?: Prisma.LeadFollowUpUncheckedUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadUncheckedUpdateManyWithoutServiceOfferingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  leadDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  offeringPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interestedCourse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requirementDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expectedClosingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  feedback1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  sourceDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaignName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumLeadPriorityFieldUpdateOperationsInput | $Enums.LeadPriority
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  qualificationStatus?: Prisma.EnumLeadQualificationStatusFieldUpdateOperationsInput | $Enums.LeadQualificationStatus
+  pipelineStageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unqualifiedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type LeadCreateManyOfferingPlanInput = {
+  id?: string
+  leadCode: string
+  leadDate?: Date | string
+  leadName: string
+  phone: string
+  normalizedPhone: string
+  activeNormalizedPhone?: string | null
+  enquiryScope?: string | null
+  serviceCategoryId?: string | null
+  alternatePhone?: string | null
+  email?: string | null
+  companyName?: string | null
+  jobTitle?: string | null
+  website?: string | null
+  interestedCourse?: string | null
+  industry?: string | null
+  location?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  country?: string | null
+  pincode?: string | null
+  requirementDescription?: string | null
+  estimatedValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  expectedClosingDate?: Date | string | null
+  feedback1?: string | null
+  feedback2?: string | null
+  feedback3?: string | null
+  source?: $Enums.LeadSource
+  sourceDetails?: string | null
+  campaignName?: string | null
+  createdById: string
+  departmentId?: string | null
+  assignedToId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  priority?: $Enums.LeadPriority
+  status?: $Enums.LeadStatus
+  qualificationStatus?: $Enums.LeadQualificationStatus
+  pipelineStageId?: string | null
+  unqualifiedReason?: string | null
+  lostReason?: string | null
+  lastContactedAt?: Date | string | null
+  lastActivityAt?: Date | string | null
+  convertedAt?: Date | string | null
+  convertedById?: string | null
+  deletedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type LeadUpdateWithoutOfferingPlanInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  leadDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interestedCourse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requirementDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expectedClosingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  feedback1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  sourceDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaignName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumLeadPriorityFieldUpdateOperationsInput | $Enums.LeadPriority
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  qualificationStatus?: Prisma.EnumLeadQualificationStatusFieldUpdateOperationsInput | $Enums.LeadQualificationStatus
+  unqualifiedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUpdateOneWithoutSourceLeadNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedLeadsNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutLeadsNestedInput
+  assignedTo?: Prisma.UserUpdateOneWithoutAssignedLeadsNestedInput
+  assignedBy?: Prisma.UserUpdateOneWithoutAssignedByLeadsNestedInput
+  convertedBy?: Prisma.UserUpdateOneWithoutConvertedLeadsNestedInput
+  deletedBy?: Prisma.UserUpdateOneWithoutDeletedLeadsNestedInput
+  pipelineStage?: Prisma.PipelineStageUpdateOneWithoutLeadsNestedInput
+  serviceCategory?: Prisma.ServiceCategoryUpdateOneWithoutLeadsNestedInput
+  serviceOffering?: Prisma.ServiceOfferingUpdateOneWithoutLeadsNestedInput
+  activities?: Prisma.LeadActivityUpdateManyWithoutLeadNestedInput
+  followUps?: Prisma.LeadFollowUpUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadUncheckedUpdateWithoutOfferingPlanInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  leadDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interestedCourse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requirementDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expectedClosingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  feedback1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  sourceDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaignName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumLeadPriorityFieldUpdateOperationsInput | $Enums.LeadPriority
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  qualificationStatus?: Prisma.EnumLeadQualificationStatusFieldUpdateOperationsInput | $Enums.LeadQualificationStatus
+  pipelineStageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unqualifiedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActivityAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  convertedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supportReferences?: Prisma.SupportReferenceUncheckedUpdateManyWithoutLeadNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutLeadNestedInput
+  deal?: Prisma.DealUncheckedUpdateOneWithoutSourceLeadNestedInput
+  activities?: Prisma.LeadActivityUncheckedUpdateManyWithoutLeadNestedInput
+  followUps?: Prisma.LeadFollowUpUncheckedUpdateManyWithoutLeadNestedInput
+}
+
+export type LeadUncheckedUpdateManyWithoutOfferingPlanInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  leadCode?: Prisma.StringFieldUpdateOperationsInput | string
+  leadDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leadName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  normalizedPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  activeNormalizedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  enquiryScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alternatePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interestedCourse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requirementDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expectedClosingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  feedback1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedback3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
+  sourceDetails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  campaignName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  priority?: Prisma.EnumLeadPriorityFieldUpdateOperationsInput | $Enums.LeadPriority
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  qualificationStatus?: Prisma.EnumLeadQualificationStatusFieldUpdateOperationsInput | $Enums.LeadQualificationStatus
+  pipelineStageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unqualifiedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lostReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4602,11 +7102,15 @@ export type LeadUncheckedUpdateManyWithoutPipelineStageInput = {
  */
 
 export type LeadCountOutputType = {
+  supportReferences: number
+  quotations: number
   activities: number
   followUps: number
 }
 
 export type LeadCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  supportReferences?: boolean | LeadCountOutputTypeCountSupportReferencesArgs
+  quotations?: boolean | LeadCountOutputTypeCountQuotationsArgs
   activities?: boolean | LeadCountOutputTypeCountActivitiesArgs
   followUps?: boolean | LeadCountOutputTypeCountFollowUpsArgs
 }
@@ -4619,6 +7123,20 @@ export type LeadCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the LeadCountOutputType
    */
   select?: Prisma.LeadCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * LeadCountOutputType without action
+ */
+export type LeadCountOutputTypeCountSupportReferencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SupportReferenceWhereInput
+}
+
+/**
+ * LeadCountOutputType without action
+ */
+export type LeadCountOutputTypeCountQuotationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.QuotationWhereInput
 }
 
 /**
@@ -4644,6 +7162,10 @@ export type LeadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   phone?: boolean
   normalizedPhone?: boolean
   activeNormalizedPhone?: boolean
+  enquiryScope?: boolean
+  serviceCategoryId?: boolean
+  serviceOfferingId?: boolean
+  offeringPlanId?: boolean
   alternatePhone?: boolean
   email?: boolean
   companyName?: boolean
@@ -4686,6 +7208,9 @@ export type LeadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
+  supportReferences?: boolean | Prisma.Lead$supportReferencesArgs<ExtArgs>
+  quotations?: boolean | Prisma.Lead$quotationsArgs<ExtArgs>
+  deal?: boolean | Prisma.Lead$dealArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   department?: boolean | Prisma.Lead$departmentArgs<ExtArgs>
   assignedTo?: boolean | Prisma.Lead$assignedToArgs<ExtArgs>
@@ -4693,6 +7218,9 @@ export type LeadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   convertedBy?: boolean | Prisma.Lead$convertedByArgs<ExtArgs>
   deletedBy?: boolean | Prisma.Lead$deletedByArgs<ExtArgs>
   pipelineStage?: boolean | Prisma.Lead$pipelineStageArgs<ExtArgs>
+  serviceCategory?: boolean | Prisma.Lead$serviceCategoryArgs<ExtArgs>
+  serviceOffering?: boolean | Prisma.Lead$serviceOfferingArgs<ExtArgs>
+  offeringPlan?: boolean | Prisma.Lead$offeringPlanArgs<ExtArgs>
   activities?: boolean | Prisma.Lead$activitiesArgs<ExtArgs>
   followUps?: boolean | Prisma.Lead$followUpsArgs<ExtArgs>
   _count?: boolean | Prisma.LeadCountOutputTypeDefaultArgs<ExtArgs>
@@ -4708,6 +7236,10 @@ export type LeadSelectScalar = {
   phone?: boolean
   normalizedPhone?: boolean
   activeNormalizedPhone?: boolean
+  enquiryScope?: boolean
+  serviceCategoryId?: boolean
+  serviceOfferingId?: boolean
+  offeringPlanId?: boolean
   alternatePhone?: boolean
   email?: boolean
   companyName?: boolean
@@ -4752,8 +7284,11 @@ export type LeadSelectScalar = {
   deletedAt?: boolean
 }
 
-export type LeadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "leadCode" | "leadDate" | "leadName" | "phone" | "normalizedPhone" | "activeNormalizedPhone" | "alternatePhone" | "email" | "companyName" | "jobTitle" | "website" | "interestedCourse" | "industry" | "location" | "address" | "city" | "state" | "country" | "pincode" | "requirementDescription" | "estimatedValue" | "currency" | "expectedClosingDate" | "feedback1" | "feedback2" | "feedback3" | "source" | "sourceDetails" | "campaignName" | "createdById" | "departmentId" | "assignedToId" | "assignedById" | "assignedAt" | "priority" | "status" | "qualificationStatus" | "pipelineStageId" | "unqualifiedReason" | "lostReason" | "lastContactedAt" | "lastActivityAt" | "convertedAt" | "convertedById" | "deletedById" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["lead"]>
+export type LeadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "leadCode" | "leadDate" | "leadName" | "phone" | "normalizedPhone" | "activeNormalizedPhone" | "enquiryScope" | "serviceCategoryId" | "serviceOfferingId" | "offeringPlanId" | "alternatePhone" | "email" | "companyName" | "jobTitle" | "website" | "interestedCourse" | "industry" | "location" | "address" | "city" | "state" | "country" | "pincode" | "requirementDescription" | "estimatedValue" | "currency" | "expectedClosingDate" | "feedback1" | "feedback2" | "feedback3" | "source" | "sourceDetails" | "campaignName" | "createdById" | "departmentId" | "assignedToId" | "assignedById" | "assignedAt" | "priority" | "status" | "qualificationStatus" | "pipelineStageId" | "unqualifiedReason" | "lostReason" | "lastContactedAt" | "lastActivityAt" | "convertedAt" | "convertedById" | "deletedById" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["lead"]>
 export type LeadInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  supportReferences?: boolean | Prisma.Lead$supportReferencesArgs<ExtArgs>
+  quotations?: boolean | Prisma.Lead$quotationsArgs<ExtArgs>
+  deal?: boolean | Prisma.Lead$dealArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   department?: boolean | Prisma.Lead$departmentArgs<ExtArgs>
   assignedTo?: boolean | Prisma.Lead$assignedToArgs<ExtArgs>
@@ -4761,6 +7296,9 @@ export type LeadInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   convertedBy?: boolean | Prisma.Lead$convertedByArgs<ExtArgs>
   deletedBy?: boolean | Prisma.Lead$deletedByArgs<ExtArgs>
   pipelineStage?: boolean | Prisma.Lead$pipelineStageArgs<ExtArgs>
+  serviceCategory?: boolean | Prisma.Lead$serviceCategoryArgs<ExtArgs>
+  serviceOffering?: boolean | Prisma.Lead$serviceOfferingArgs<ExtArgs>
+  offeringPlan?: boolean | Prisma.Lead$offeringPlanArgs<ExtArgs>
   activities?: boolean | Prisma.Lead$activitiesArgs<ExtArgs>
   followUps?: boolean | Prisma.Lead$followUpsArgs<ExtArgs>
   _count?: boolean | Prisma.LeadCountOutputTypeDefaultArgs<ExtArgs>
@@ -4769,6 +7307,9 @@ export type LeadInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type $LeadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Lead"
   objects: {
+    supportReferences: Prisma.$SupportReferencePayload<ExtArgs>[]
+    quotations: Prisma.$QuotationPayload<ExtArgs>[]
+    deal: Prisma.$DealPayload<ExtArgs> | null
     createdBy: Prisma.$UserPayload<ExtArgs>
     department: Prisma.$DepartmentPayload<ExtArgs> | null
     assignedTo: Prisma.$UserPayload<ExtArgs> | null
@@ -4776,6 +7317,9 @@ export type $LeadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     convertedBy: Prisma.$UserPayload<ExtArgs> | null
     deletedBy: Prisma.$UserPayload<ExtArgs> | null
     pipelineStage: Prisma.$PipelineStagePayload<ExtArgs> | null
+    serviceCategory: Prisma.$ServiceCategoryPayload<ExtArgs> | null
+    serviceOffering: Prisma.$ServiceOfferingPayload<ExtArgs> | null
+    offeringPlan: Prisma.$OfferingPlanPayload<ExtArgs> | null
     activities: Prisma.$LeadActivityPayload<ExtArgs>[]
     followUps: Prisma.$LeadFollowUpPayload<ExtArgs>[]
   }
@@ -4787,6 +7331,10 @@ export type $LeadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     phone: string
     normalizedPhone: string
     activeNormalizedPhone: string | null
+    enquiryScope: string | null
+    serviceCategoryId: string | null
+    serviceOfferingId: string | null
+    offeringPlanId: string | null
     alternatePhone: string | null
     email: string | null
     companyName: string | null
@@ -5169,6 +7717,9 @@ readonly fields: LeadFieldRefs;
  */
 export interface Prisma__LeadClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  supportReferences<T extends Prisma.Lead$supportReferencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$supportReferencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupportReferencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  quotations<T extends Prisma.Lead$quotationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$quotationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuotationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  deal<T extends Prisma.Lead$dealArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$dealArgs<ExtArgs>>): Prisma.Prisma__DealClient<runtime.Types.Result.GetResult<Prisma.$DealPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   department<T extends Prisma.Lead$departmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$departmentArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   assignedTo<T extends Prisma.Lead$assignedToArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$assignedToArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -5176,6 +7727,9 @@ export interface Prisma__LeadClient<T, Null = never, ExtArgs extends runtime.Typ
   convertedBy<T extends Prisma.Lead$convertedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$convertedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   deletedBy<T extends Prisma.Lead$deletedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$deletedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   pipelineStage<T extends Prisma.Lead$pipelineStageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$pipelineStageArgs<ExtArgs>>): Prisma.Prisma__PipelineStageClient<runtime.Types.Result.GetResult<Prisma.$PipelineStagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  serviceCategory<T extends Prisma.Lead$serviceCategoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$serviceCategoryArgs<ExtArgs>>): Prisma.Prisma__ServiceCategoryClient<runtime.Types.Result.GetResult<Prisma.$ServiceCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  serviceOffering<T extends Prisma.Lead$serviceOfferingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$serviceOfferingArgs<ExtArgs>>): Prisma.Prisma__ServiceOfferingClient<runtime.Types.Result.GetResult<Prisma.$ServiceOfferingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  offeringPlan<T extends Prisma.Lead$offeringPlanArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$offeringPlanArgs<ExtArgs>>): Prisma.Prisma__OfferingPlanClient<runtime.Types.Result.GetResult<Prisma.$OfferingPlanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   activities<T extends Prisma.Lead$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   followUps<T extends Prisma.Lead$followUpsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lead$followUpsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadFollowUpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -5214,6 +7768,10 @@ export interface LeadFieldRefs {
   readonly phone: Prisma.FieldRef<"Lead", 'String'>
   readonly normalizedPhone: Prisma.FieldRef<"Lead", 'String'>
   readonly activeNormalizedPhone: Prisma.FieldRef<"Lead", 'String'>
+  readonly enquiryScope: Prisma.FieldRef<"Lead", 'String'>
+  readonly serviceCategoryId: Prisma.FieldRef<"Lead", 'String'>
+  readonly serviceOfferingId: Prisma.FieldRef<"Lead", 'String'>
+  readonly offeringPlanId: Prisma.FieldRef<"Lead", 'String'>
   readonly alternatePhone: Prisma.FieldRef<"Lead", 'String'>
   readonly email: Prisma.FieldRef<"Lead", 'String'>
   readonly companyName: Prisma.FieldRef<"Lead", 'String'>
@@ -5604,6 +8162,73 @@ export type LeadDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
+ * Lead.supportReferences
+ */
+export type Lead$supportReferencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SupportReference
+   */
+  select?: Prisma.SupportReferenceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SupportReference
+   */
+  omit?: Prisma.SupportReferenceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupportReferenceInclude<ExtArgs> | null
+  where?: Prisma.SupportReferenceWhereInput
+  orderBy?: Prisma.SupportReferenceOrderByWithRelationInput | Prisma.SupportReferenceOrderByWithRelationInput[]
+  cursor?: Prisma.SupportReferenceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SupportReferenceScalarFieldEnum | Prisma.SupportReferenceScalarFieldEnum[]
+}
+
+/**
+ * Lead.quotations
+ */
+export type Lead$quotationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Quotation
+   */
+  select?: Prisma.QuotationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Quotation
+   */
+  omit?: Prisma.QuotationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuotationInclude<ExtArgs> | null
+  where?: Prisma.QuotationWhereInput
+  orderBy?: Prisma.QuotationOrderByWithRelationInput | Prisma.QuotationOrderByWithRelationInput[]
+  cursor?: Prisma.QuotationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.QuotationScalarFieldEnum | Prisma.QuotationScalarFieldEnum[]
+}
+
+/**
+ * Lead.deal
+ */
+export type Lead$dealArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Deal
+   */
+  select?: Prisma.DealSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Deal
+   */
+  omit?: Prisma.DealOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DealInclude<ExtArgs> | null
+  where?: Prisma.DealWhereInput
+}
+
+/**
  * Lead.department
  */
 export type Lead$departmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5715,6 +8340,63 @@ export type Lead$pipelineStageArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   include?: Prisma.PipelineStageInclude<ExtArgs> | null
   where?: Prisma.PipelineStageWhereInput
+}
+
+/**
+ * Lead.serviceCategory
+ */
+export type Lead$serviceCategoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ServiceCategory
+   */
+  select?: Prisma.ServiceCategorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ServiceCategory
+   */
+  omit?: Prisma.ServiceCategoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServiceCategoryInclude<ExtArgs> | null
+  where?: Prisma.ServiceCategoryWhereInput
+}
+
+/**
+ * Lead.serviceOffering
+ */
+export type Lead$serviceOfferingArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ServiceOffering
+   */
+  select?: Prisma.ServiceOfferingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ServiceOffering
+   */
+  omit?: Prisma.ServiceOfferingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServiceOfferingInclude<ExtArgs> | null
+  where?: Prisma.ServiceOfferingWhereInput
+}
+
+/**
+ * Lead.offeringPlan
+ */
+export type Lead$offeringPlanArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OfferingPlan
+   */
+  select?: Prisma.OfferingPlanSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OfferingPlan
+   */
+  omit?: Prisma.OfferingPlanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfferingPlanInclude<ExtArgs> | null
+  where?: Prisma.OfferingPlanWhereInput
 }
 
 /**

@@ -8,12 +8,14 @@
   "scripts": {
     "dev": "nest start --watch",
     "start": "nest start",
-    "build": "nest build",
+    "build": "node ops/slash-development-build.cjs build",
     "start:prod": "node dist/main",
     "format": "prettier --write \"src/**/*.ts\"",
-    "lint": "eslint \"{src,test}/**/*.ts\"",
+    "lint": "oxlint -c oxlint.json src test",
     "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
-    "test:e2e": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config ./test/jest-e2e.json"
+    "test:e2e": "node test/e2e/run.cjs",
+    "check:architecture": "node scripts/architecture/architecture-check.cjs",
+    "test:architecture": "node --test scripts/architecture/architecture-check.test.cjs"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
@@ -33,11 +35,12 @@
     "helmet": "^8.3.0",
     "mariadb": "^3.5.4",
     "nodemailer": "^10.3.1",
+    "puppeteer-core": "25.18.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1"
   },
   "devDependencies": {
-    "@nestjs/cli": "^12.0.0",
+    "@nestjs/cli": "12.0.14",
     "@nestjs/mau": "^0.2.6",
     "@nestjs/schematics": "^12.0.0",
     "@nestjs/testing": "^12.0.1",
@@ -58,5 +61,35 @@
     "tsconfig-paths": "^4.2.0",
     "tsx": "^4.23.15",
     "typescript": "^6.0.2"
+  },
+  "overrides": {
+    "@nestjs/mau": {
+      "undici": "6.29.1"
+    },
+    "@prisma/config": {
+      "effect": "3.22.1"
+    },
+    "@nestjs/cli": {
+      "minimatch": "11.0.12"
+    },
+    "@jest/reporters": {
+      "glob": "14.0.6"
+    },
+    "jest-config": {
+      "glob": "14.0.6"
+    },
+    "jest-runtime": {
+      "glob": "14.0.6"
+    },
+    "test-exclude": {
+      "glob": "14.0.6",
+      "minimatch": "11.0.12"
+    },
+    "glob": {
+      "minimatch": "11.0.12"
+    },
+    "external-editor": {
+      "tmp": "0.2.7"
+    }
   }
 }

@@ -1,0 +1,28 @@
+# New migrations use LF across platforms.
+/prisma/migrations/**/migration.sql text eol=lf
+
+# Previously applied files retain the exact line endings recorded in their checksums.
+/prisma/migrations/20261031063658_initial_crm_foundation/migration.sql -text !eol
+/prisma/migrations/20261104071500_add_attendance_subsystem/migration.sql -text !eol
+/prisma/migrations/20261104122847_add_attendance_reconciliation_and_quarantine/migration.sql -text !eol
+/prisma/migrations/20261104125000_add_attendance_anomaly_table_and_system_closure_audit/migration.sql -text !eol
+/prisma/migrations/20261105095456_add_task_management_subsystem/migration.sql -text !eol
+/prisma/migrations/20261105104510_add_task_timer_subsystem/migration.sql -text !eol
+/prisma/migrations/20261105113000_enhance_task_timer_integrity/migration.sql -text !eol
+/prisma/migrations/20261105120000_add_task_workflow_and_collaboration/migration.sql -text !eol
+/prisma/migrations/20261105130000_add_task_status_change_pause_reason/migration.sql -text !eol
+/prisma/migrations/20261106110000_add_media_scan_status_and_checksum/migration.sql -text !eol
+/prisma/migrations/20261110120000_add_lead_management_module/migration.sql -text !eol
+/prisma/migrations/20261114144500_add_admin_dashboard_indexes/migration.sql -text !eol
+/prisma/migrations/20261114164000_add_leave_management_subsystem/migration.sql -text !eol
+/prisma/migrations/20261125110000_add_service_catalog_foundation/migration.sql -text !eol
+/prisma/migrations/20261125150000_add_course_catalog_management/migration.sql -text !eol
+/prisma/migrations/20261125170000_restore_task_time_columns/migration.sql -text !eol
+/prisma/migrations/20261125180000_add_internships_and_catalog_media/migration.sql -text !eol
+/prisma/migrations/20261126110000_add_offering_employee_assignments/migration.sql -text !eol
+/prisma/migrations/20261127110000_add_client_management/migration.sql -text !eol
+/prisma/migrations/20261127120000_add_lead_enquiry_classification/migration.sql -text !eol
+/prisma/migrations/20261127130000_retire_legacy_lead_phone_unique/migration.sql -text !eol
+/prisma/migrations/20261127140000_add_deal_management/migration.sql -text !eol
+/prisma/migrations/20261130120000_add_commercial_documents/migration.sql -text !eol
+/prisma/migrations/20261204120000_add_dashboard_layouts/migration.sql -text !eol

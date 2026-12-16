@@ -9,12 +9,103 @@
 * 🟢 You can import this file directly.
 */
 
+export const DocumentType = {
+  QUOTATION: 'QUOTATION',
+  PROPOSAL: 'PROPOSAL',
+  PROJECT: 'PROJECT',
+  INVOICE: 'INVOICE',
+  PAYMENT_RECEIPT: 'PAYMENT_RECEIPT',
+  CREDIT_NOTE: 'CREDIT_NOTE',
+  CHANGE_ORDER: 'CHANGE_ORDER',
+  BILL_OF_SUPPLY: 'BILL_OF_SUPPLY',
+  PROFORMA_INVOICE: 'PROFORMA_INVOICE',
+  ADVANCE_REQUEST: 'ADVANCE_REQUEST',
+  DEBIT_NOTE: 'DEBIT_NOTE',
+  RECEIPT_VOUCHER: 'RECEIPT_VOUCHER',
+  REFUND_VOUCHER: 'REFUND_VOUCHER'
+} as const
+
+export type DocumentType = (typeof DocumentType)[keyof typeof DocumentType]
+
+
+export const NumberedDocumentType = {
+  QUOTATION: 'QUOTATION',
+  PROPOSAL: 'PROPOSAL',
+  PROJECT: 'PROJECT',
+  INVOICE: 'INVOICE',
+  PAYMENT_RECEIPT: 'PAYMENT_RECEIPT',
+  CREDIT_NOTE: 'CREDIT_NOTE',
+  CHANGE_ORDER: 'CHANGE_ORDER',
+  BILL_OF_SUPPLY: 'BILL_OF_SUPPLY',
+  PROFORMA_INVOICE: 'PROFORMA_INVOICE',
+  ADVANCE_REQUEST: 'ADVANCE_REQUEST',
+  DEBIT_NOTE: 'DEBIT_NOTE',
+  RECEIPT_VOUCHER: 'RECEIPT_VOUCHER',
+  REFUND_VOUCHER: 'REFUND_VOUCHER',
+  TICKET: 'TICKET'
+} as const
+
+export type NumberedDocumentType = (typeof NumberedDocumentType)[keyof typeof NumberedDocumentType]
+
+
+export const DocumentPreferenceKind = {
+  QUOTATION: 'QUOTATION',
+  INVOICE: 'INVOICE'
+} as const
+
+export type DocumentPreferenceKind = (typeof DocumentPreferenceKind)[keyof typeof DocumentPreferenceKind]
+
+
+export const DocumentYearFormat = {
+  NONE: 'NONE',
+  SHORT_RANGE: 'SHORT_RANGE',
+  FULL_RANGE: 'FULL_RANGE',
+  START_YEAR: 'START_YEAR'
+} as const
+
+export type DocumentYearFormat = (typeof DocumentYearFormat)[keyof typeof DocumentYearFormat]
+
+
+export const DocumentResetPolicy = {
+  NEVER: 'NEVER',
+  FINANCIAL_YEAR: 'FINANCIAL_YEAR'
+} as const
+
+export type DocumentResetPolicy = (typeof DocumentResetPolicy)[keyof typeof DocumentResetPolicy]
+
+
+export const DocumentAdvanceMode = {
+  INHERIT: 'INHERIT',
+  NONE: 'NONE',
+  FIXED: 'FIXED',
+  PERCENT: 'PERCENT'
+} as const
+
+export type DocumentAdvanceMode = (typeof DocumentAdvanceMode)[keyof typeof DocumentAdvanceMode]
+
+
+export const DocumentTaxDisplay = {
+  SUMMARY: 'SUMMARY',
+  ITEMIZED: 'ITEMIZED'
+} as const
+
+export type DocumentTaxDisplay = (typeof DocumentTaxDisplay)[keyof typeof DocumentTaxDisplay]
+
+
 export const RecordStatus = {
   ACTIVE: 'ACTIVE',
   INACTIVE: 'INACTIVE'
 } as const
 
 export type RecordStatus = (typeof RecordStatus)[keyof typeof RecordStatus]
+
+
+export const OfferingAssignmentResponsibility = {
+  TRAINER: 'TRAINER',
+  MENTOR: 'MENTOR'
+} as const
+
+export type OfferingAssignmentResponsibility = (typeof OfferingAssignmentResponsibility)[keyof typeof OfferingAssignmentResponsibility]
 
 
 export const OtpPurpose = {
@@ -450,3 +541,603 @@ export const WorkCalendarScope = {
 } as const
 
 export type WorkCalendarScope = (typeof WorkCalendarScope)[keyof typeof WorkCalendarScope]
+
+
+export const OfferingType = {
+  DEVELOPMENT: 'DEVELOPMENT',
+  COURSE: 'COURSE',
+  INTERNSHIP: 'INTERNSHIP'
+} as const
+
+export type OfferingType = (typeof OfferingType)[keyof typeof OfferingType]
+
+
+export const CatalogStatus = {
+  DRAFT: 'DRAFT',
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE'
+} as const
+
+export type CatalogStatus = (typeof CatalogStatus)[keyof typeof CatalogStatus]
+
+
+export const PricingModel = {
+  FIXED: 'FIXED',
+  HOURLY: 'HOURLY',
+  CUSTOM_QUOTE: 'CUSTOM_QUOTE'
+} as const
+
+export type PricingModel = (typeof PricingModel)[keyof typeof PricingModel]
+
+
+export const DurationUnit = {
+  DAY: 'DAY',
+  WEEK: 'WEEK',
+  MONTH: 'MONTH'
+} as const
+
+export type DurationUnit = (typeof DurationUnit)[keyof typeof DurationUnit]
+
+
+export const BusinessClientType = {
+  INDIVIDUAL: 'INDIVIDUAL',
+  COMPANY: 'COMPANY'
+} as const
+
+export type BusinessClientType = (typeof BusinessClientType)[keyof typeof BusinessClientType]
+
+
+export const DeliveryMode = {
+  ONLINE: 'ONLINE',
+  OFFLINE: 'OFFLINE',
+  HYBRID: 'HYBRID'
+} as const
+
+export type DeliveryMode = (typeof DeliveryMode)[keyof typeof DeliveryMode]
+
+
+export const TaxTreatment = {
+  NONE: 'NONE',
+  EXCLUSIVE: 'EXCLUSIVE',
+  INCLUSIVE: 'INCLUSIVE'
+} as const
+
+export type TaxTreatment = (typeof TaxTreatment)[keyof typeof TaxTreatment]
+
+
+export const DiscountType = {
+  FIXED: 'FIXED',
+  PERCENT: 'PERCENT'
+} as const
+
+export type DiscountType = (typeof DiscountType)[keyof typeof DiscountType]
+
+
+export const InternshipFinancialType = {
+  FREE: 'FREE',
+  FEE_BASED: 'FEE_BASED',
+  STIPEND_BASED: 'STIPEND_BASED'
+} as const
+
+export type InternshipFinancialType = (typeof InternshipFinancialType)[keyof typeof InternshipFinancialType]
+
+
+export const StipendFrequency = {
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  ONE_TIME: 'ONE_TIME'
+} as const
+
+export type StipendFrequency = (typeof StipendFrequency)[keyof typeof StipendFrequency]
+
+
+export const DealStatus = {
+  DRAFT: 'DRAFT',
+  CONFIRMED: 'CONFIRMED',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type DealStatus = (typeof DealStatus)[keyof typeof DealStatus]
+
+
+export const DealPricingKind = {
+  FIXED: 'FIXED',
+  HOURLY: 'HOURLY',
+  CUSTOM_QUOTE: 'CUSTOM_QUOTE',
+  COURSE: 'COURSE',
+  FREE: 'FREE',
+  FEE_BASED: 'FEE_BASED',
+  STIPEND_BASED: 'STIPEND_BASED'
+} as const
+
+export type DealPricingKind = (typeof DealPricingKind)[keyof typeof DealPricingKind]
+
+
+export const CatalogMediaPurpose = {
+  BANNER: 'BANNER',
+  BROCHURE: 'BROCHURE',
+  SAMPLE_CERTIFICATE: 'SAMPLE_CERTIFICATE',
+  SERVICE_IMAGE: 'SERVICE_IMAGE',
+  SUPPORTING_DOCUMENT: 'SUPPORTING_DOCUMENT'
+} as const
+
+export type CatalogMediaPurpose = (typeof CatalogMediaPurpose)[keyof typeof CatalogMediaPurpose]
+
+
+export const QuotationStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  APPROVAL_REJECTED: 'APPROVAL_REJECTED',
+  APPROVED: 'APPROVED',
+  ISSUED: 'ISSUED',
+  SUPERSEDED: 'SUPERSEDED',
+  EXPIRED: 'EXPIRED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type QuotationStatus = (typeof QuotationStatus)[keyof typeof QuotationStatus]
+
+
+export const ExecutionWorkType = {
+  INTERNAL: 'INTERNAL',
+  DEVELOPMENT: 'DEVELOPMENT',
+  COURSE: 'COURSE',
+  INTERNSHIP: 'INTERNSHIP'
+} as const
+
+export type ExecutionWorkType = (typeof ExecutionWorkType)[keyof typeof ExecutionWorkType]
+
+
+export const ProjectStatus = {
+  DRAFT: 'DRAFT',
+  PLANNED: 'PLANNED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  ON_HOLD: 'ON_HOLD',
+  IN_REVIEW: 'IN_REVIEW',
+  COMPLETED: 'COMPLETED',
+  CLOSED: 'CLOSED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type ProjectStatus = (typeof ProjectStatus)[keyof typeof ProjectStatus]
+
+
+export const ProjectSourceType = {
+  DIRECT: 'DIRECT',
+  DEAL: 'DEAL',
+  ACCEPTED_QUOTATION: 'ACCEPTED_QUOTATION'
+} as const
+
+export type ProjectSourceType = (typeof ProjectSourceType)[keyof typeof ProjectSourceType]
+
+
+export const ProjectProgressMethod = {
+  TASKS: 'TASKS',
+  MILESTONES: 'MILESTONES',
+  MANUAL: 'MANUAL'
+} as const
+
+export type ProjectProgressMethod = (typeof ProjectProgressMethod)[keyof typeof ProjectProgressMethod]
+
+
+export const ExecutionReviewStatus = {
+  DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type ExecutionReviewStatus = (typeof ExecutionReviewStatus)[keyof typeof ExecutionReviewStatus]
+
+
+export const WorkTimerState = {
+  NONE: 'NONE',
+  RUNNING: 'RUNNING',
+  PAUSED: 'PAUSED',
+  STOPPED: 'STOPPED'
+} as const
+
+export type WorkTimerState = (typeof WorkTimerState)[keyof typeof WorkTimerState]
+
+
+export const TrainingKind = {
+  COURSE: 'COURSE',
+  INTERNSHIP: 'INTERNSHIP'
+} as const
+
+export type TrainingKind = (typeof TrainingKind)[keyof typeof TrainingKind]
+
+
+export const TrainingBatchStatus = {
+  DRAFT: 'DRAFT',
+  PLANNED: 'PLANNED',
+  ACTIVE: 'ACTIVE',
+  ON_HOLD: 'ON_HOLD',
+  COMPLETED: 'COMPLETED',
+  CLOSED: 'CLOSED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type TrainingBatchStatus = (typeof TrainingBatchStatus)[keyof typeof TrainingBatchStatus]
+
+
+export const TrainingAttendanceBasis = {
+  DAILY: 'DAILY',
+  SESSION: 'SESSION'
+} as const
+
+export type TrainingAttendanceBasis = (typeof TrainingAttendanceBasis)[keyof typeof TrainingAttendanceBasis]
+
+
+export const TrainingResult = {
+  PASSED: 'PASSED',
+  FAILED: 'FAILED'
+} as const
+
+export type TrainingResult = (typeof TrainingResult)[keyof typeof TrainingResult]
+
+
+export const TrainingChangeKind = {
+  TRANSFER: 'TRANSFER',
+  EXTENSION: 'EXTENSION'
+} as const
+
+export type TrainingChangeKind = (typeof TrainingChangeKind)[keyof typeof TrainingChangeKind]
+
+
+export const TrainingSessionStatus = {
+  SCHEDULED: 'SCHEDULED',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type TrainingSessionStatus = (typeof TrainingSessionStatus)[keyof typeof TrainingSessionStatus]
+
+
+export const TrainingAttendanceStatus = {
+  PRESENT: 'PRESENT',
+  ABSENT: 'ABSENT',
+  LATE: 'LATE',
+  EXCUSED: 'EXCUSED',
+  LEAVE: 'LEAVE'
+} as const
+
+export type TrainingAttendanceStatus = (typeof TrainingAttendanceStatus)[keyof typeof TrainingAttendanceStatus]
+
+
+export const TrainingActivityKind = {
+  EXERCISE: 'EXERCISE',
+  ASSIGNMENT: 'ASSIGNMENT',
+  PRACTICAL: 'PRACTICAL',
+  WORK: 'WORK',
+  OBJECTIVE: 'OBJECTIVE',
+  REPORT: 'REPORT'
+} as const
+
+export type TrainingActivityKind = (typeof TrainingActivityKind)[keyof typeof TrainingActivityKind]
+
+
+export const TrainingSubmissionStatus = {
+  PENDING: 'PENDING',
+  SUBMITTED: 'SUBMITTED',
+  REVISION_REQUESTED: 'REVISION_REQUESTED',
+  COMPLETED: 'COMPLETED'
+} as const
+
+export type TrainingSubmissionStatus = (typeof TrainingSubmissionStatus)[keyof typeof TrainingSubmissionStatus]
+
+
+export const TrainingStipendStatus = {
+  CALCULATED: 'CALCULATED',
+  APPROVED: 'APPROVED',
+  VOID: 'VOID'
+} as const
+
+export type TrainingStipendStatus = (typeof TrainingStipendStatus)[keyof typeof TrainingStipendStatus]
+
+
+export const BillingSource = {
+  QUOTATION: 'QUOTATION',
+  DEAL: 'DEAL',
+  PROJECT: 'PROJECT',
+  ENROLLMENT: 'ENROLLMENT',
+  CHANGE_ORDER: 'CHANGE_ORDER',
+  DIRECT: 'DIRECT'
+} as const
+
+export type BillingSource = (typeof BillingSource)[keyof typeof BillingSource]
+
+
+export const BillingKind = {
+  INVOICE: 'INVOICE',
+  BILL_OF_SUPPLY: 'BILL_OF_SUPPLY',
+  PROFORMA_INVOICE: 'PROFORMA_INVOICE',
+  ADVANCE_REQUEST: 'ADVANCE_REQUEST',
+  CREDIT_NOTE: 'CREDIT_NOTE',
+  DEBIT_NOTE: 'DEBIT_NOTE'
+} as const
+
+export type BillingKind = (typeof BillingKind)[keyof typeof BillingKind]
+
+
+export const BillingStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  APPROVED: 'APPROVED',
+  ISSUED: 'ISSUED',
+  REJECTED: 'REJECTED',
+  WITHDRAWN: 'WITHDRAWN',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type BillingStatus = (typeof BillingStatus)[keyof typeof BillingStatus]
+
+
+export const BillingMethod = {
+  FULL: 'FULL',
+  ADVANCE: 'ADVANCE',
+  MILESTONE: 'MILESTONE',
+  HOURLY: 'HOURLY',
+  RECURRING: 'RECURRING',
+  INSTALLMENT: 'INSTALLMENT',
+  FINAL: 'FINAL',
+  CHANGE_ORDER: 'CHANGE_ORDER',
+  DIRECT: 'DIRECT'
+} as const
+
+export type BillingMethod = (typeof BillingMethod)[keyof typeof BillingMethod]
+
+
+export const PaymentKind = {
+  INVOICE_PAYMENT: 'INVOICE_PAYMENT',
+  ADVANCE_RECEIPT: 'ADVANCE_RECEIPT'
+} as const
+
+export type PaymentKind = (typeof PaymentKind)[keyof typeof PaymentKind]
+
+
+export const PaymentStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_VERIFICATION: 'PENDING_VERIFICATION',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  APPROVED: 'APPROVED',
+  PENDING_CLEARANCE: 'PENDING_CLEARANCE',
+  CONFIRMED: 'CONFIRMED',
+  BOUNCED: 'BOUNCED',
+  REJECTED: 'REJECTED',
+  FAILED: 'FAILED',
+  REVERSED: 'REVERSED'
+} as const
+
+export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
+
+
+export const AllocationEventType = {
+  ALLOCATE: 'ALLOCATE',
+  RELEASE: 'RELEASE',
+  ADVANCE_APPLY: 'ADVANCE_APPLY',
+  ADVANCE_UNAPPLY: 'ADVANCE_UNAPPLY'
+} as const
+
+export type AllocationEventType = (typeof AllocationEventType)[keyof typeof AllocationEventType]
+
+
+export const ReceiptKind = {
+  PAYMENT_RECEIPT: 'PAYMENT_RECEIPT',
+  RECEIPT_VOUCHER: 'RECEIPT_VOUCHER',
+  REFUND_VOUCHER: 'REFUND_VOUCHER'
+} as const
+
+export type ReceiptKind = (typeof ReceiptKind)[keyof typeof ReceiptKind]
+
+
+export const RefundStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  APPROVED: 'APPROVED',
+  DISBURSED: 'DISBURSED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type RefundStatus = (typeof RefundStatus)[keyof typeof RefundStatus]
+
+
+export const ReversalKind = {
+  REVERSAL: 'REVERSAL',
+  CHEQUE_BOUNCE: 'CHEQUE_BOUNCE'
+} as const
+
+export type ReversalKind = (typeof ReversalKind)[keyof typeof ReversalKind]
+
+
+export const ReversalStatus = {
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  APPROVED: 'APPROVED',
+  CONFIRMED: 'CONFIRMED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type ReversalStatus = (typeof ReversalStatus)[keyof typeof ReversalStatus]
+
+
+export const DisputeStatus = {
+  OPEN: 'OPEN',
+  WON: 'WON',
+  LOST: 'LOST'
+} as const
+
+export type DisputeStatus = (typeof DisputeStatus)[keyof typeof DisputeStatus]
+
+
+export const FinancialPeriodStatus = {
+  OPEN: 'OPEN',
+  CLOSED: 'CLOSED'
+} as const
+
+export type FinancialPeriodStatus = (typeof FinancialPeriodStatus)[keyof typeof FinancialPeriodStatus]
+
+
+export const BankDirection = {
+  CREDIT: 'CREDIT',
+  DEBIT: 'DEBIT'
+} as const
+
+export type BankDirection = (typeof BankDirection)[keyof typeof BankDirection]
+
+
+export const BankLineStatus = {
+  UNMATCHED: 'UNMATCHED',
+  PARTIAL: 'PARTIAL',
+  RECONCILED: 'RECONCILED'
+} as const
+
+export type BankLineStatus = (typeof BankLineStatus)[keyof typeof BankLineStatus]
+
+
+export const ReconciliationTarget = {
+  CUSTOMER_PAYMENT: 'CUSTOMER_PAYMENT',
+  PAYMENT_REFUND: 'PAYMENT_REFUND',
+  STIPEND_DISBURSEMENT: 'STIPEND_DISBURSEMENT',
+  GATEWAY_CHARGE: 'GATEWAY_CHARGE',
+  BANK_SETTLEMENT: 'BANK_SETTLEMENT'
+} as const
+
+export type ReconciliationTarget = (typeof ReconciliationTarget)[keyof typeof ReconciliationTarget]
+
+
+export const StipendDisbursementStatus = {
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  APPROVED: 'APPROVED',
+  DISBURSED: 'DISBURSED',
+  REJECTED: 'REJECTED',
+  REVERSED: 'REVERSED'
+} as const
+
+export type StipendDisbursementStatus = (typeof StipendDisbursementStatus)[keyof typeof StipendDisbursementStatus]
+
+
+export const GatewayMode = {
+  DISABLED: 'DISABLED',
+  SIMULATED: 'SIMULATED'
+} as const
+
+export type GatewayMode = (typeof GatewayMode)[keyof typeof GatewayMode]
+
+
+export const GatewayIntentStatus = {
+  CREATED: 'CREATED',
+  PENDING: 'PENDING',
+  SUCCEEDED_SIMULATED: 'SUCCEEDED_SIMULATED',
+  FAILED_SIMULATED: 'FAILED_SIMULATED',
+  CANCELLED_SIMULATED: 'CANCELLED_SIMULATED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type GatewayIntentStatus = (typeof GatewayIntentStatus)[keyof typeof GatewayIntentStatus]
+
+
+export const SupportType = {
+  CUSTOMER_SUPPORT: 'CUSTOMER_SUPPORT',
+  INTERNAL_SUPPORT: 'INTERNAL_SUPPORT'
+} as const
+
+export type SupportType = (typeof SupportType)[keyof typeof SupportType]
+
+
+export const SupportSource = {
+  MANUAL: 'MANUAL',
+  PHONE: 'PHONE',
+  EMAIL: 'EMAIL',
+  WHATSAPP: 'WHATSAPP',
+  WEB: 'WEB'
+} as const
+
+export type SupportSource = (typeof SupportSource)[keyof typeof SupportSource]
+
+
+export const SupportStatus = {
+  OPEN: 'OPEN',
+  ASSIGNED: 'ASSIGNED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  WAITING_CUSTOMER: 'WAITING_CUSTOMER',
+  ON_HOLD: 'ON_HOLD',
+  RESOLVED: 'RESOLVED',
+  CLOSED: 'CLOSED',
+  REOPENED: 'REOPENED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type SupportStatus = (typeof SupportStatus)[keyof typeof SupportStatus]
+
+
+export const SupportEventKind = {
+  CREATED: 'CREATED',
+  ASSIGNED: 'ASSIGNED',
+  REASSIGNED: 'REASSIGNED',
+  CUSTOMER_REPLIED: 'CUSTOMER_REPLIED',
+  EMPLOYEE_REPLIED: 'EMPLOYEE_REPLIED',
+  PRIVATE_NOTE_ADDED: 'PRIVATE_NOTE_ADDED',
+  STATUS_CHANGED: 'STATUS_CHANGED',
+  RESOLVED: 'RESOLVED',
+  CLOSED: 'CLOSED',
+  REOPENED: 'REOPENED',
+  TASK_LINKED: 'TASK_LINKED',
+  ATTACHMENT_ADDED: 'ATTACHMENT_ADDED',
+  LINK_CREATED: 'LINK_CREATED',
+  LINK_REVOKED: 'LINK_REVOKED'
+} as const
+
+export type SupportEventKind = (typeof SupportEventKind)[keyof typeof SupportEventKind]
+
+
+export const SupportMessageVisibility = {
+  PUBLIC: 'PUBLIC',
+  PRIVATE: 'PRIVATE'
+} as const
+
+export type SupportMessageVisibility = (typeof SupportMessageVisibility)[keyof typeof SupportMessageVisibility]
+
+
+export const NotificationChannel = {
+  IN_APP: 'IN_APP',
+  EMAIL: 'EMAIL'
+} as const
+
+export type NotificationChannel = (typeof NotificationChannel)[keyof typeof NotificationChannel]
+
+
+export const NotificationDeliveryState = {
+  PENDING: 'PENDING',
+  SCHEDULED: 'SCHEDULED',
+  PROCESSING: 'PROCESSING',
+  IN_APP_AVAILABLE: 'IN_APP_AVAILABLE',
+  SMTP_ACCEPTED: 'SMTP_ACCEPTED',
+  FAILED: 'FAILED',
+  RETRY_SCHEDULED: 'RETRY_SCHEDULED',
+  SUPPRESSED: 'SUPPRESSED',
+  CANCELLED: 'CANCELLED',
+  UNCERTAIN: 'UNCERTAIN'
+} as const
+
+export type NotificationDeliveryState = (typeof NotificationDeliveryState)[keyof typeof NotificationDeliveryState]
+
+
+export const NotificationRecipientKind = {
+  USER: 'USER',
+  CONTACT: 'CONTACT',
+  PARTICIPANT: 'PARTICIPANT'
+} as const
+
+export type NotificationRecipientKind = (typeof NotificationRecipientKind)[keyof typeof NotificationRecipientKind]
+
+
+export const DashboardTargetType = {
+  SYSTEM: 'SYSTEM',
+  ROLE: 'ROLE',
+  DEPARTMENT: 'DEPARTMENT',
+  EMPLOYEE: 'EMPLOYEE'
+} as const
+
+export type DashboardTargetType = (typeof DashboardTargetType)[keyof typeof DashboardTargetType]

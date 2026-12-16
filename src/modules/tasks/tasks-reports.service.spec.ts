@@ -1,13 +1,20 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ForbiddenException } from '@nestjs/common';
-import { TasksReportsService } from './tasks-reports.service';
+import { TaskPersonalDashboardService } from './services/task-personal-dashboard.service';
+import { TaskTeamDashboardService } from './services/task-team-dashboard.service';
+import { TaskOrganizationDashboardService } from './services/task-organization-dashboard.service';
+import { TaskOutcomeReportService } from './services/task-outcome-report.service';
+import { TaskCompletionMetricsService } from './services/task-completion-metrics.service';
 import { PrismaService } from '../../database/prisma.service';
-import { UsersService } from '../users/users.service';
-import { TasksTimerService } from './tasks-timer.service';
+import { UserScopeService } from '../users/services/user-scope.service';
+import { TaskTimerStatusService } from './services/task-timer-status.service';
 import { DataScope, TaskPriority, TaskReviewOutcome, TaskStatus, TaskTimerStatus } from '../../generated/prisma/enums';
 
 describe('TasksReportsService (Unit Tests)', () => {
-  let service: TasksReportsService;
+  let taskPersonalDashboardService: TaskPersonalDashboardService;
+  let taskTeamDashboardService: TaskTeamDashboardService;
+  let taskOrganizationDashboardService: TaskOrganizationDashboardService;
+  let taskOutcomeReportService: TaskOutcomeReportService;
   let prismaMock: any;
   let usersServiceMock: any;
   let tasksTimerServiceMock: any;
@@ -68,20 +75,27 @@ describe('TasksReportsService (Unit Tests)', () => {
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
-        TasksReportsService,
+        TaskPersonalDashboardService,
+        TaskTeamDashboardService,
+        TaskOrganizationDashboardService,
+        TaskOutcomeReportService,
+        TaskCompletionMetricsService,
         { provide: PrismaService, useValue: prismaMock },
-        { provide: UsersService, useValue: usersServiceMock },
-        { provide: TasksTimerService, useValue: tasksTimerServiceMock },
+        { provide: UserScopeService, useValue: usersServiceMock },
+        { provide: TaskTimerStatusService, useValue: tasksTimerServiceMock },
       ],
     }).compile();
 
-    service = module.get<TasksReportsService>(TasksReportsService);
+    taskPersonalDashboardService = module.get(TaskPersonalDashboardService);
+    taskTeamDashboardService = module.get(TaskTeamDashboardService);
+    taskOrganizationDashboardService = module.get(TaskOrganizationDashboardService);
+    taskOutcomeReportService = module.get(TaskOutcomeReportService);
   });
 
   describe('getEmployeeDashboard', () => {
     it('should reject CLIENT users with ForbiddenException', async () => {
       await expect(
-        service.getEmployeeDashboard('client_1', 'CLIENT', {}),
+        taskPersonalDashboardService.getEmployeeDashboard('client_1', 'CLIENT', {}),
       ).rejects.toThrow(ForbiddenException);
     });
 
@@ -107,7 +121,7 @@ describe('TasksReportsService (Unit Tests)', () => {
       prismaMock.taskActivityLog.findMany.mockResolvedValue([]);
       prismaMock.taskReview.findMany.mockResolvedValue([]);
 
-      const result = await service.getEmployeeDashboard('user_1', 'EMPLOYEE', {});
+      const result = await taskPersonalDashboardService.getEmployeeDashboard('user_1', 'EMPLOYEE', {});
       expect(result.success).toBe(true);
       expect(result.data.totalTasks).toBe(10);
       expect(result.data.statusCounts[TaskStatus.TODO]).toBe(2);
@@ -121,14 +135,14 @@ describe('TasksReportsService (Unit Tests)', () => {
   describe('getTeamDashboard', () => {
     it('should reject CLIENT user type', async () => {
       await expect(
-        service.getTeamDashboard('client_1', 'CLIENT', {}),
+        taskTeamDashboardService.getTeamDashboard('client_1', 'CLIENT', {}),
       ).rejects.toThrow(ForbiddenException);
     });
 
     it('should reject actor with OWN scope', async () => {
       usersServiceMock.resolveActorDataScope.mockResolvedValue(DataScope.OWN);
       await expect(
-        service.getTeamDashboard('user_1', 'EMPLOYEE', {}),
+        taskTeamDashboardService.getTeamDashboard('user_1', 'EMPLOYEE', {}),
       ).rejects.toThrow(ForbiddenException);
     });
 
@@ -154,7 +168,7 @@ describe('TasksReportsService (Unit Tests)', () => {
       prismaMock.taskTimeEntry.findMany.mockResolvedValue([]);
       prismaMock.taskActivityLog.findMany.mockResolvedValue([]);
 
-      const result = await service.getTeamDashboard('manager_1', 'EMPLOYEE', {});
+      const result = await taskTeamDashboardService.getTeamDashboard('manager_1', 'EMPLOYEE', {});
       expect(result.success).toBe(true);
       expect(result.data.totalTasks).toBe(5);
       expect(result.data.employeeDistribution.length).toBe(1);
@@ -166,7 +180,7 @@ describe('TasksReportsService (Unit Tests)', () => {
   describe('getOrganizationDashboard', () => {
     it('should reject EMPLOYEE user type', async () => {
       await expect(
-        service.getOrganizationDashboard('emp_1', 'EMPLOYEE', {}),
+        taskOrganizationDashboardService.getOrganizationDashboard('emp_1', 'EMPLOYEE', {}),
       ).rejects.toThrow(ForbiddenException);
     });
 
@@ -186,7 +200,7 @@ describe('TasksReportsService (Unit Tests)', () => {
       prismaMock.taskTimePause.aggregate.mockResolvedValue({ _sum: { pauseDurationSeconds: 7200 } });
       prismaMock.taskTimeEntry.count.mockResolvedValue(3);
 
-      const result = await service.getOrganizationDashboard('admin_1', 'ADMIN', {});
+      const result = await taskOrganizationDashboardService.getOrganizationDashboard('admin_1', 'ADMIN', {});
       expect(result.success).toBe(true);
       expect(result.data.totalTasks).toBe(20);
       expect(result.data.departmentDistribution[0].completionPercentage).toBe(90);
@@ -208,7 +222,7 @@ describe('TasksReportsService (Unit Tests)', () => {
 
       prismaMock.task.count.mockResolvedValue(1); // overdue
 
-      const result = await service.getTaskSummaryReport('user_1', 'EMPLOYEE', {});
+      const result = await taskOutcomeReportService.getTaskSummaryReport('user_1', 'EMPLOYEE', {});
       expect(result.success).toBe(true);
       expect(result.data.totalTasks).toBe(10);
       expect(result.data.completedTasks).toBe(4);
@@ -234,7 +248,7 @@ describe('TasksReportsService (Unit Tests)', () => {
         return [];
       });
 
-      const result = await service.getTaskSummaryReport('user_1', 'EMPLOYEE', {
+      const result = await taskOutcomeReportService.getTaskSummaryReport('user_1', 'EMPLOYEE', {
         startDate: '2026-11-01',
         endDate: '2026-11-05',
       });
@@ -260,7 +274,7 @@ describe('TasksReportsService (Unit Tests)', () => {
           { submittedAt: new Date('2026-11-02T10:00:00Z'), reviewedAt: new Date('2026-11-02T12:00:00Z') }, // 7200s
         ]); // finalized reviews
 
-      const result = await service.getReviewSummaryReport('pm_1', 'EMPLOYEE', {});
+      const result = await taskOutcomeReportService.getReviewSummaryReport('pm_1', 'EMPLOYEE', {});
       expect(result.success).toBe(true);
       expect(result.data.approvedCount).toBe(2);
       expect(result.data.awaitingReviewCount).toBe(1);

@@ -385,29 +385,9 @@ export type UserTypeMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type UserTypeScalarRelationFilter = {
-  is?: Prisma.UserTypeWhereInput
-  isNot?: Prisma.UserTypeWhereInput
-}
-
-export type StringFieldUpdateOperationsInput = {
-  set?: string
-}
-
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
-export type EnumRecordStatusFieldUpdateOperationsInput = {
-  set?: $Enums.RecordStatus
-}
-
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
+export type UserTypeNullableScalarRelationFilter = {
+  is?: Prisma.UserTypeWhereInput | null
+  isNot?: Prisma.UserTypeWhereInput | null
 }
 
 export type UserTypeCreateNestedOneWithoutUsersInput = {
@@ -416,10 +396,12 @@ export type UserTypeCreateNestedOneWithoutUsersInput = {
   connect?: Prisma.UserTypeWhereUniqueInput
 }
 
-export type UserTypeUpdateOneRequiredWithoutUsersNestedInput = {
+export type UserTypeUpdateOneWithoutUsersNestedInput = {
   create?: Prisma.XOR<Prisma.UserTypeCreateWithoutUsersInput, Prisma.UserTypeUncheckedCreateWithoutUsersInput>
   connectOrCreate?: Prisma.UserTypeCreateOrConnectWithoutUsersInput
   upsert?: Prisma.UserTypeUpsertWithoutUsersInput
+  disconnect?: Prisma.UserTypeWhereInput | boolean
+  delete?: Prisma.UserTypeWhereInput | boolean
   connect?: Prisma.UserTypeWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserTypeUpdateToOneWithWhereWithoutUsersInput, Prisma.UserTypeUpdateWithoutUsersInput>, Prisma.UserTypeUncheckedUpdateWithoutUsersInput>
 }

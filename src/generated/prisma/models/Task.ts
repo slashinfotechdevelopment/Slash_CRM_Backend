@@ -37,6 +37,16 @@ export type TaskSumAggregateOutputType = {
 }
 
 export type TaskMinAggregateOutputType = {
+  trainingKind: $Enums.TrainingKind | null
+  offeringId: string | null
+  batchId: string | null
+  sessionId: string | null
+  topicId: string | null
+  placementId: string | null
+  activityId: string | null
+  workType: $Enums.ExecutionWorkType | null
+  projectId: string | null
+  milestoneId: string | null
   id: string | null
   taskCode: string | null
   title: string | null
@@ -61,6 +71,16 @@ export type TaskMinAggregateOutputType = {
 }
 
 export type TaskMaxAggregateOutputType = {
+  trainingKind: $Enums.TrainingKind | null
+  offeringId: string | null
+  batchId: string | null
+  sessionId: string | null
+  topicId: string | null
+  placementId: string | null
+  activityId: string | null
+  workType: $Enums.ExecutionWorkType | null
+  projectId: string | null
+  milestoneId: string | null
   id: string | null
   taskCode: string | null
   title: string | null
@@ -85,6 +105,16 @@ export type TaskMaxAggregateOutputType = {
 }
 
 export type TaskCountAggregateOutputType = {
+  trainingKind: number
+  offeringId: number
+  batchId: number
+  sessionId: number
+  topicId: number
+  placementId: number
+  activityId: number
+  workType: number
+  projectId: number
+  milestoneId: number
   id: number
   taskCode: number
   title: number
@@ -121,6 +151,16 @@ export type TaskSumAggregateInputType = {
 }
 
 export type TaskMinAggregateInputType = {
+  trainingKind?: true
+  offeringId?: true
+  batchId?: true
+  sessionId?: true
+  topicId?: true
+  placementId?: true
+  activityId?: true
+  workType?: true
+  projectId?: true
+  milestoneId?: true
   id?: true
   taskCode?: true
   title?: true
@@ -145,6 +185,16 @@ export type TaskMinAggregateInputType = {
 }
 
 export type TaskMaxAggregateInputType = {
+  trainingKind?: true
+  offeringId?: true
+  batchId?: true
+  sessionId?: true
+  topicId?: true
+  placementId?: true
+  activityId?: true
+  workType?: true
+  projectId?: true
+  milestoneId?: true
   id?: true
   taskCode?: true
   title?: true
@@ -169,6 +219,16 @@ export type TaskMaxAggregateInputType = {
 }
 
 export type TaskCountAggregateInputType = {
+  trainingKind?: true
+  offeringId?: true
+  batchId?: true
+  sessionId?: true
+  topicId?: true
+  placementId?: true
+  activityId?: true
+  workType?: true
+  projectId?: true
+  milestoneId?: true
   id?: true
   taskCode?: true
   title?: true
@@ -280,6 +340,16 @@ export type TaskGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 }
 
 export type TaskGroupByOutputType = {
+  trainingKind: $Enums.TrainingKind | null
+  offeringId: string | null
+  batchId: string | null
+  sessionId: string | null
+  topicId: string | null
+  placementId: string | null
+  activityId: string | null
+  workType: $Enums.ExecutionWorkType
+  projectId: string | null
+  milestoneId: string | null
   id: string
   taskCode: string
   title: string
@@ -327,6 +397,16 @@ export type TaskWhereInput = {
   AND?: Prisma.TaskWhereInput | Prisma.TaskWhereInput[]
   OR?: Prisma.TaskWhereInput[]
   NOT?: Prisma.TaskWhereInput | Prisma.TaskWhereInput[]
+  trainingKind?: Prisma.EnumTrainingKindNullableFilter<"Task"> | $Enums.TrainingKind | null
+  offeringId?: Prisma.StringNullableFilter<"Task"> | string | null
+  batchId?: Prisma.StringNullableFilter<"Task"> | string | null
+  sessionId?: Prisma.StringNullableFilter<"Task"> | string | null
+  topicId?: Prisma.StringNullableFilter<"Task"> | string | null
+  placementId?: Prisma.StringNullableFilter<"Task"> | string | null
+  activityId?: Prisma.StringNullableFilter<"Task"> | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFilter<"Task"> | $Enums.ExecutionWorkType
+  projectId?: Prisma.StringNullableFilter<"Task"> | string | null
+  milestoneId?: Prisma.StringNullableFilter<"Task"> | string | null
   id?: Prisma.StringFilter<"Task"> | string
   taskCode?: Prisma.StringFilter<"Task"> | string
   title?: Prisma.StringFilter<"Task"> | string
@@ -348,6 +428,16 @@ export type TaskWhereInput = {
   deletedAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Task"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Task"> | Date | string
+  supportLink?: Prisma.XOR<Prisma.SupportTaskLinkNullableScalarRelationFilter, Prisma.SupportTaskLinkWhereInput> | null
+  trainingBatch?: Prisma.XOR<Prisma.TrainingBatchNullableScalarRelationFilter, Prisma.TrainingBatchWhereInput> | null
+  trainingSession?: Prisma.XOR<Prisma.TrainingSessionNullableScalarRelationFilter, Prisma.TrainingSessionWhereInput> | null
+  trainingTopic?: Prisma.XOR<Prisma.TrainingTopicNullableScalarRelationFilter, Prisma.TrainingTopicWhereInput> | null
+  trainingPlacement?: Prisma.XOR<Prisma.TrainingPlacementNullableScalarRelationFilter, Prisma.TrainingPlacementWhereInput> | null
+  trainingActivity?: Prisma.XOR<Prisma.TrainingActivityNullableScalarRelationFilter, Prisma.TrainingActivityWhereInput> | null
+  supervisedTrainingActivities?: Prisma.TrainingActivityListRelationFilter
+  project?: Prisma.XOR<Prisma.ProjectNullableScalarRelationFilter, Prisma.ProjectWhereInput> | null
+  milestone?: Prisma.XOR<Prisma.ProjectMilestoneNullableScalarRelationFilter, Prisma.ProjectMilestoneWhereInput> | null
+  executionWorkLogs?: Prisma.WorkLogListRelationFilter
   createdByUser?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   assignee?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   assignedByUser?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -364,6 +454,16 @@ export type TaskWhereInput = {
 }
 
 export type TaskOrderByWithRelationInput = {
+  trainingKind?: Prisma.SortOrderInput | Prisma.SortOrder
+  offeringId?: Prisma.SortOrderInput | Prisma.SortOrder
+  batchId?: Prisma.SortOrderInput | Prisma.SortOrder
+  sessionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  topicId?: Prisma.SortOrderInput | Prisma.SortOrder
+  placementId?: Prisma.SortOrderInput | Prisma.SortOrder
+  activityId?: Prisma.SortOrderInput | Prisma.SortOrder
+  workType?: Prisma.SortOrder
+  projectId?: Prisma.SortOrderInput | Prisma.SortOrder
+  milestoneId?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   taskCode?: Prisma.SortOrder
   title?: Prisma.SortOrder
@@ -385,6 +485,16 @@ export type TaskOrderByWithRelationInput = {
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  supportLink?: Prisma.SupportTaskLinkOrderByWithRelationInput
+  trainingBatch?: Prisma.TrainingBatchOrderByWithRelationInput
+  trainingSession?: Prisma.TrainingSessionOrderByWithRelationInput
+  trainingTopic?: Prisma.TrainingTopicOrderByWithRelationInput
+  trainingPlacement?: Prisma.TrainingPlacementOrderByWithRelationInput
+  trainingActivity?: Prisma.TrainingActivityOrderByWithRelationInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityOrderByRelationAggregateInput
+  project?: Prisma.ProjectOrderByWithRelationInput
+  milestone?: Prisma.ProjectMilestoneOrderByWithRelationInput
+  executionWorkLogs?: Prisma.WorkLogOrderByRelationAggregateInput
   createdByUser?: Prisma.UserOrderByWithRelationInput
   assignee?: Prisma.UserOrderByWithRelationInput
   assignedByUser?: Prisma.UserOrderByWithRelationInput
@@ -407,6 +517,16 @@ export type TaskWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.TaskWhereInput | Prisma.TaskWhereInput[]
   OR?: Prisma.TaskWhereInput[]
   NOT?: Prisma.TaskWhereInput | Prisma.TaskWhereInput[]
+  trainingKind?: Prisma.EnumTrainingKindNullableFilter<"Task"> | $Enums.TrainingKind | null
+  offeringId?: Prisma.StringNullableFilter<"Task"> | string | null
+  batchId?: Prisma.StringNullableFilter<"Task"> | string | null
+  sessionId?: Prisma.StringNullableFilter<"Task"> | string | null
+  topicId?: Prisma.StringNullableFilter<"Task"> | string | null
+  placementId?: Prisma.StringNullableFilter<"Task"> | string | null
+  activityId?: Prisma.StringNullableFilter<"Task"> | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFilter<"Task"> | $Enums.ExecutionWorkType
+  projectId?: Prisma.StringNullableFilter<"Task"> | string | null
+  milestoneId?: Prisma.StringNullableFilter<"Task"> | string | null
   title?: Prisma.StringFilter<"Task"> | string
   description?: Prisma.StringFilter<"Task"> | string
   priority?: Prisma.EnumTaskPriorityFilter<"Task"> | $Enums.TaskPriority
@@ -426,6 +546,16 @@ export type TaskWhereUniqueInput = Prisma.AtLeast<{
   deletedAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Task"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Task"> | Date | string
+  supportLink?: Prisma.XOR<Prisma.SupportTaskLinkNullableScalarRelationFilter, Prisma.SupportTaskLinkWhereInput> | null
+  trainingBatch?: Prisma.XOR<Prisma.TrainingBatchNullableScalarRelationFilter, Prisma.TrainingBatchWhereInput> | null
+  trainingSession?: Prisma.XOR<Prisma.TrainingSessionNullableScalarRelationFilter, Prisma.TrainingSessionWhereInput> | null
+  trainingTopic?: Prisma.XOR<Prisma.TrainingTopicNullableScalarRelationFilter, Prisma.TrainingTopicWhereInput> | null
+  trainingPlacement?: Prisma.XOR<Prisma.TrainingPlacementNullableScalarRelationFilter, Prisma.TrainingPlacementWhereInput> | null
+  trainingActivity?: Prisma.XOR<Prisma.TrainingActivityNullableScalarRelationFilter, Prisma.TrainingActivityWhereInput> | null
+  supervisedTrainingActivities?: Prisma.TrainingActivityListRelationFilter
+  project?: Prisma.XOR<Prisma.ProjectNullableScalarRelationFilter, Prisma.ProjectWhereInput> | null
+  milestone?: Prisma.XOR<Prisma.ProjectMilestoneNullableScalarRelationFilter, Prisma.ProjectMilestoneWhereInput> | null
+  executionWorkLogs?: Prisma.WorkLogListRelationFilter
   createdByUser?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   assignee?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   assignedByUser?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -442,6 +572,16 @@ export type TaskWhereUniqueInput = Prisma.AtLeast<{
 }, "id" | "taskCode">
 
 export type TaskOrderByWithAggregationInput = {
+  trainingKind?: Prisma.SortOrderInput | Prisma.SortOrder
+  offeringId?: Prisma.SortOrderInput | Prisma.SortOrder
+  batchId?: Prisma.SortOrderInput | Prisma.SortOrder
+  sessionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  topicId?: Prisma.SortOrderInput | Prisma.SortOrder
+  placementId?: Prisma.SortOrderInput | Prisma.SortOrder
+  activityId?: Prisma.SortOrderInput | Prisma.SortOrder
+  workType?: Prisma.SortOrder
+  projectId?: Prisma.SortOrderInput | Prisma.SortOrder
+  milestoneId?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   taskCode?: Prisma.SortOrder
   title?: Prisma.SortOrder
@@ -474,6 +614,16 @@ export type TaskScalarWhereWithAggregatesInput = {
   AND?: Prisma.TaskScalarWhereWithAggregatesInput | Prisma.TaskScalarWhereWithAggregatesInput[]
   OR?: Prisma.TaskScalarWhereWithAggregatesInput[]
   NOT?: Prisma.TaskScalarWhereWithAggregatesInput | Prisma.TaskScalarWhereWithAggregatesInput[]
+  trainingKind?: Prisma.EnumTrainingKindNullableWithAggregatesFilter<"Task"> | $Enums.TrainingKind | null
+  offeringId?: Prisma.StringNullableWithAggregatesFilter<"Task"> | string | null
+  batchId?: Prisma.StringNullableWithAggregatesFilter<"Task"> | string | null
+  sessionId?: Prisma.StringNullableWithAggregatesFilter<"Task"> | string | null
+  topicId?: Prisma.StringNullableWithAggregatesFilter<"Task"> | string | null
+  placementId?: Prisma.StringNullableWithAggregatesFilter<"Task"> | string | null
+  activityId?: Prisma.StringNullableWithAggregatesFilter<"Task"> | string | null
+  workType?: Prisma.EnumExecutionWorkTypeWithAggregatesFilter<"Task"> | $Enums.ExecutionWorkType
+  projectId?: Prisma.StringNullableWithAggregatesFilter<"Task"> | string | null
+  milestoneId?: Prisma.StringNullableWithAggregatesFilter<"Task"> | string | null
   id?: Prisma.StringWithAggregatesFilter<"Task"> | string
   taskCode?: Prisma.StringWithAggregatesFilter<"Task"> | string
   title?: Prisma.StringWithAggregatesFilter<"Task"> | string
@@ -498,6 +648,7 @@ export type TaskScalarWhereWithAggregatesInput = {
 }
 
 export type TaskCreateInput = {
+  workType?: $Enums.ExecutionWorkType
   id?: string
   taskCode: string
   title: string
@@ -515,6 +666,16 @@ export type TaskCreateInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
   createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
   assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
@@ -531,6 +692,16 @@ export type TaskCreateInput = {
 }
 
 export type TaskUncheckedCreateInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
   id?: string
   taskCode: string
   title: string
@@ -552,6 +723,9 @@ export type TaskUncheckedCreateInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
   activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
@@ -564,6 +738,7 @@ export type TaskUncheckedCreateInput = {
 }
 
 export type TaskUpdateInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -581,6 +756,16 @@ export type TaskUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
   createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
   assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
@@ -597,6 +782,16 @@ export type TaskUpdateInput = {
 }
 
 export type TaskUncheckedUpdateInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -618,6 +813,9 @@ export type TaskUncheckedUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
   activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
@@ -630,6 +828,16 @@ export type TaskUncheckedUpdateInput = {
 }
 
 export type TaskCreateManyInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
   id?: string
   taskCode: string
   title: string
@@ -654,6 +862,7 @@ export type TaskCreateManyInput = {
 }
 
 export type TaskUpdateManyMutationInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -674,6 +883,16 @@ export type TaskUpdateManyMutationInput = {
 }
 
 export type TaskUncheckedUpdateManyInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -714,6 +933,16 @@ export type TaskOrderByRelevanceInput = {
 }
 
 export type TaskCountOrderByAggregateInput = {
+  trainingKind?: Prisma.SortOrder
+  offeringId?: Prisma.SortOrder
+  batchId?: Prisma.SortOrder
+  sessionId?: Prisma.SortOrder
+  topicId?: Prisma.SortOrder
+  placementId?: Prisma.SortOrder
+  activityId?: Prisma.SortOrder
+  workType?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
+  milestoneId?: Prisma.SortOrder
   id?: Prisma.SortOrder
   taskCode?: Prisma.SortOrder
   title?: Prisma.SortOrder
@@ -743,6 +972,16 @@ export type TaskAvgOrderByAggregateInput = {
 }
 
 export type TaskMaxOrderByAggregateInput = {
+  trainingKind?: Prisma.SortOrder
+  offeringId?: Prisma.SortOrder
+  batchId?: Prisma.SortOrder
+  sessionId?: Prisma.SortOrder
+  topicId?: Prisma.SortOrder
+  placementId?: Prisma.SortOrder
+  activityId?: Prisma.SortOrder
+  workType?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
+  milestoneId?: Prisma.SortOrder
   id?: Prisma.SortOrder
   taskCode?: Prisma.SortOrder
   title?: Prisma.SortOrder
@@ -767,6 +1006,16 @@ export type TaskMaxOrderByAggregateInput = {
 }
 
 export type TaskMinOrderByAggregateInput = {
+  trainingKind?: Prisma.SortOrder
+  offeringId?: Prisma.SortOrder
+  batchId?: Prisma.SortOrder
+  sessionId?: Prisma.SortOrder
+  topicId?: Prisma.SortOrder
+  placementId?: Prisma.SortOrder
+  activityId?: Prisma.SortOrder
+  workType?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
+  milestoneId?: Prisma.SortOrder
   id?: Prisma.SortOrder
   taskCode?: Prisma.SortOrder
   title?: Prisma.SortOrder
@@ -798,6 +1047,11 @@ export type TaskSumOrderByAggregateInput = {
 export type TaskScalarRelationFilter = {
   is?: Prisma.TaskWhereInput
   isNot?: Prisma.TaskWhereInput
+}
+
+export type TaskNullableScalarRelationFilter = {
+  is?: Prisma.TaskWhereInput | null
+  isNot?: Prisma.TaskWhereInput | null
 }
 
 export type TaskCreateNestedManyWithoutCreatedByUserInput = {
@@ -968,6 +1222,10 @@ export type TaskUncheckedUpdateManyWithoutDepartmentNestedInput = {
   deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
 }
 
+export type EnumExecutionWorkTypeFieldUpdateOperationsInput = {
+  set?: $Enums.ExecutionWorkType
+}
+
 export type EnumTaskPriorityFieldUpdateOperationsInput = {
   set?: $Enums.TaskPriority
 }
@@ -976,12 +1234,8 @@ export type EnumTaskStatusFieldUpdateOperationsInput = {
   set?: $Enums.TaskStatus
 }
 
-export type NullableDecimalFieldUpdateOperationsInput = {
-  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+export type NullableEnumTrainingKindFieldUpdateOperationsInput = {
+  set?: $Enums.TrainingKind | null
 }
 
 export type TaskCreateNestedOneWithoutAssignmentHistoryInput = {
@@ -1110,7 +1364,348 @@ export type TaskUpdateOneRequiredWithoutCommentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TaskUpdateToOneWithWhereWithoutCommentsInput, Prisma.TaskUpdateWithoutCommentsInput>, Prisma.TaskUncheckedUpdateWithoutCommentsInput>
 }
 
+export type TaskCreateNestedManyWithoutProjectInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutProjectInput, Prisma.TaskUncheckedCreateWithoutProjectInput> | Prisma.TaskCreateWithoutProjectInput[] | Prisma.TaskUncheckedCreateWithoutProjectInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutProjectInput | Prisma.TaskCreateOrConnectWithoutProjectInput[]
+  createMany?: Prisma.TaskCreateManyProjectInputEnvelope
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+}
+
+export type TaskUncheckedCreateNestedManyWithoutProjectInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutProjectInput, Prisma.TaskUncheckedCreateWithoutProjectInput> | Prisma.TaskCreateWithoutProjectInput[] | Prisma.TaskUncheckedCreateWithoutProjectInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutProjectInput | Prisma.TaskCreateOrConnectWithoutProjectInput[]
+  createMany?: Prisma.TaskCreateManyProjectInputEnvelope
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+}
+
+export type TaskUpdateManyWithoutProjectNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutProjectInput, Prisma.TaskUncheckedCreateWithoutProjectInput> | Prisma.TaskCreateWithoutProjectInput[] | Prisma.TaskUncheckedCreateWithoutProjectInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutProjectInput | Prisma.TaskCreateOrConnectWithoutProjectInput[]
+  upsert?: Prisma.TaskUpsertWithWhereUniqueWithoutProjectInput | Prisma.TaskUpsertWithWhereUniqueWithoutProjectInput[]
+  createMany?: Prisma.TaskCreateManyProjectInputEnvelope
+  set?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  disconnect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  delete?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  update?: Prisma.TaskUpdateWithWhereUniqueWithoutProjectInput | Prisma.TaskUpdateWithWhereUniqueWithoutProjectInput[]
+  updateMany?: Prisma.TaskUpdateManyWithWhereWithoutProjectInput | Prisma.TaskUpdateManyWithWhereWithoutProjectInput[]
+  deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
+}
+
+export type TaskUncheckedUpdateManyWithoutProjectNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutProjectInput, Prisma.TaskUncheckedCreateWithoutProjectInput> | Prisma.TaskCreateWithoutProjectInput[] | Prisma.TaskUncheckedCreateWithoutProjectInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutProjectInput | Prisma.TaskCreateOrConnectWithoutProjectInput[]
+  upsert?: Prisma.TaskUpsertWithWhereUniqueWithoutProjectInput | Prisma.TaskUpsertWithWhereUniqueWithoutProjectInput[]
+  createMany?: Prisma.TaskCreateManyProjectInputEnvelope
+  set?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  disconnect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  delete?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  update?: Prisma.TaskUpdateWithWhereUniqueWithoutProjectInput | Prisma.TaskUpdateWithWhereUniqueWithoutProjectInput[]
+  updateMany?: Prisma.TaskUpdateManyWithWhereWithoutProjectInput | Prisma.TaskUpdateManyWithWhereWithoutProjectInput[]
+  deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
+}
+
+export type TaskCreateNestedManyWithoutMilestoneInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutMilestoneInput, Prisma.TaskUncheckedCreateWithoutMilestoneInput> | Prisma.TaskCreateWithoutMilestoneInput[] | Prisma.TaskUncheckedCreateWithoutMilestoneInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutMilestoneInput | Prisma.TaskCreateOrConnectWithoutMilestoneInput[]
+  createMany?: Prisma.TaskCreateManyMilestoneInputEnvelope
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+}
+
+export type TaskUncheckedCreateNestedManyWithoutMilestoneInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutMilestoneInput, Prisma.TaskUncheckedCreateWithoutMilestoneInput> | Prisma.TaskCreateWithoutMilestoneInput[] | Prisma.TaskUncheckedCreateWithoutMilestoneInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutMilestoneInput | Prisma.TaskCreateOrConnectWithoutMilestoneInput[]
+  createMany?: Prisma.TaskCreateManyMilestoneInputEnvelope
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+}
+
+export type TaskUpdateManyWithoutMilestoneNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutMilestoneInput, Prisma.TaskUncheckedCreateWithoutMilestoneInput> | Prisma.TaskCreateWithoutMilestoneInput[] | Prisma.TaskUncheckedCreateWithoutMilestoneInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutMilestoneInput | Prisma.TaskCreateOrConnectWithoutMilestoneInput[]
+  upsert?: Prisma.TaskUpsertWithWhereUniqueWithoutMilestoneInput | Prisma.TaskUpsertWithWhereUniqueWithoutMilestoneInput[]
+  createMany?: Prisma.TaskCreateManyMilestoneInputEnvelope
+  set?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  disconnect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  delete?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  update?: Prisma.TaskUpdateWithWhereUniqueWithoutMilestoneInput | Prisma.TaskUpdateWithWhereUniqueWithoutMilestoneInput[]
+  updateMany?: Prisma.TaskUpdateManyWithWhereWithoutMilestoneInput | Prisma.TaskUpdateManyWithWhereWithoutMilestoneInput[]
+  deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
+}
+
+export type TaskUncheckedUpdateManyWithoutMilestoneNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutMilestoneInput, Prisma.TaskUncheckedCreateWithoutMilestoneInput> | Prisma.TaskCreateWithoutMilestoneInput[] | Prisma.TaskUncheckedCreateWithoutMilestoneInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutMilestoneInput | Prisma.TaskCreateOrConnectWithoutMilestoneInput[]
+  upsert?: Prisma.TaskUpsertWithWhereUniqueWithoutMilestoneInput | Prisma.TaskUpsertWithWhereUniqueWithoutMilestoneInput[]
+  createMany?: Prisma.TaskCreateManyMilestoneInputEnvelope
+  set?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  disconnect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  delete?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  update?: Prisma.TaskUpdateWithWhereUniqueWithoutMilestoneInput | Prisma.TaskUpdateWithWhereUniqueWithoutMilestoneInput[]
+  updateMany?: Prisma.TaskUpdateManyWithWhereWithoutMilestoneInput | Prisma.TaskUpdateManyWithWhereWithoutMilestoneInput[]
+  deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
+}
+
+export type TaskCreateNestedOneWithoutExecutionWorkLogsInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutExecutionWorkLogsInput, Prisma.TaskUncheckedCreateWithoutExecutionWorkLogsInput>
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutExecutionWorkLogsInput
+  connect?: Prisma.TaskWhereUniqueInput
+}
+
+export type TaskUpdateOneWithoutExecutionWorkLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutExecutionWorkLogsInput, Prisma.TaskUncheckedCreateWithoutExecutionWorkLogsInput>
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutExecutionWorkLogsInput
+  upsert?: Prisma.TaskUpsertWithoutExecutionWorkLogsInput
+  disconnect?: Prisma.TaskWhereInput | boolean
+  delete?: Prisma.TaskWhereInput | boolean
+  connect?: Prisma.TaskWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TaskUpdateToOneWithWhereWithoutExecutionWorkLogsInput, Prisma.TaskUpdateWithoutExecutionWorkLogsInput>, Prisma.TaskUncheckedUpdateWithoutExecutionWorkLogsInput>
+}
+
+export type TaskCreateNestedManyWithoutTrainingBatchInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutTrainingBatchInput, Prisma.TaskUncheckedCreateWithoutTrainingBatchInput> | Prisma.TaskCreateWithoutTrainingBatchInput[] | Prisma.TaskUncheckedCreateWithoutTrainingBatchInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTrainingBatchInput | Prisma.TaskCreateOrConnectWithoutTrainingBatchInput[]
+  createMany?: Prisma.TaskCreateManyTrainingBatchInputEnvelope
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+}
+
+export type TaskUncheckedCreateNestedManyWithoutTrainingBatchInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutTrainingBatchInput, Prisma.TaskUncheckedCreateWithoutTrainingBatchInput> | Prisma.TaskCreateWithoutTrainingBatchInput[] | Prisma.TaskUncheckedCreateWithoutTrainingBatchInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTrainingBatchInput | Prisma.TaskCreateOrConnectWithoutTrainingBatchInput[]
+  createMany?: Prisma.TaskCreateManyTrainingBatchInputEnvelope
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+}
+
+export type TaskUpdateManyWithoutTrainingBatchNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutTrainingBatchInput, Prisma.TaskUncheckedCreateWithoutTrainingBatchInput> | Prisma.TaskCreateWithoutTrainingBatchInput[] | Prisma.TaskUncheckedCreateWithoutTrainingBatchInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTrainingBatchInput | Prisma.TaskCreateOrConnectWithoutTrainingBatchInput[]
+  upsert?: Prisma.TaskUpsertWithWhereUniqueWithoutTrainingBatchInput | Prisma.TaskUpsertWithWhereUniqueWithoutTrainingBatchInput[]
+  createMany?: Prisma.TaskCreateManyTrainingBatchInputEnvelope
+  set?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  disconnect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  delete?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  update?: Prisma.TaskUpdateWithWhereUniqueWithoutTrainingBatchInput | Prisma.TaskUpdateWithWhereUniqueWithoutTrainingBatchInput[]
+  updateMany?: Prisma.TaskUpdateManyWithWhereWithoutTrainingBatchInput | Prisma.TaskUpdateManyWithWhereWithoutTrainingBatchInput[]
+  deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
+}
+
+export type TaskUncheckedUpdateManyWithoutTrainingBatchNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutTrainingBatchInput, Prisma.TaskUncheckedCreateWithoutTrainingBatchInput> | Prisma.TaskCreateWithoutTrainingBatchInput[] | Prisma.TaskUncheckedCreateWithoutTrainingBatchInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTrainingBatchInput | Prisma.TaskCreateOrConnectWithoutTrainingBatchInput[]
+  upsert?: Prisma.TaskUpsertWithWhereUniqueWithoutTrainingBatchInput | Prisma.TaskUpsertWithWhereUniqueWithoutTrainingBatchInput[]
+  createMany?: Prisma.TaskCreateManyTrainingBatchInputEnvelope
+  set?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  disconnect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  delete?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  update?: Prisma.TaskUpdateWithWhereUniqueWithoutTrainingBatchInput | Prisma.TaskUpdateWithWhereUniqueWithoutTrainingBatchInput[]
+  updateMany?: Prisma.TaskUpdateManyWithWhereWithoutTrainingBatchInput | Prisma.TaskUpdateManyWithWhereWithoutTrainingBatchInput[]
+  deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
+}
+
+export type TaskCreateNestedManyWithoutTrainingPlacementInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutTrainingPlacementInput, Prisma.TaskUncheckedCreateWithoutTrainingPlacementInput> | Prisma.TaskCreateWithoutTrainingPlacementInput[] | Prisma.TaskUncheckedCreateWithoutTrainingPlacementInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTrainingPlacementInput | Prisma.TaskCreateOrConnectWithoutTrainingPlacementInput[]
+  createMany?: Prisma.TaskCreateManyTrainingPlacementInputEnvelope
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+}
+
+export type TaskUncheckedCreateNestedManyWithoutTrainingPlacementInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutTrainingPlacementInput, Prisma.TaskUncheckedCreateWithoutTrainingPlacementInput> | Prisma.TaskCreateWithoutTrainingPlacementInput[] | Prisma.TaskUncheckedCreateWithoutTrainingPlacementInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTrainingPlacementInput | Prisma.TaskCreateOrConnectWithoutTrainingPlacementInput[]
+  createMany?: Prisma.TaskCreateManyTrainingPlacementInputEnvelope
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+}
+
+export type TaskUpdateManyWithoutTrainingPlacementNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutTrainingPlacementInput, Prisma.TaskUncheckedCreateWithoutTrainingPlacementInput> | Prisma.TaskCreateWithoutTrainingPlacementInput[] | Prisma.TaskUncheckedCreateWithoutTrainingPlacementInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTrainingPlacementInput | Prisma.TaskCreateOrConnectWithoutTrainingPlacementInput[]
+  upsert?: Prisma.TaskUpsertWithWhereUniqueWithoutTrainingPlacementInput | Prisma.TaskUpsertWithWhereUniqueWithoutTrainingPlacementInput[]
+  createMany?: Prisma.TaskCreateManyTrainingPlacementInputEnvelope
+  set?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  disconnect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  delete?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  update?: Prisma.TaskUpdateWithWhereUniqueWithoutTrainingPlacementInput | Prisma.TaskUpdateWithWhereUniqueWithoutTrainingPlacementInput[]
+  updateMany?: Prisma.TaskUpdateManyWithWhereWithoutTrainingPlacementInput | Prisma.TaskUpdateManyWithWhereWithoutTrainingPlacementInput[]
+  deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
+}
+
+export type TaskUncheckedUpdateManyWithoutTrainingPlacementNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutTrainingPlacementInput, Prisma.TaskUncheckedCreateWithoutTrainingPlacementInput> | Prisma.TaskCreateWithoutTrainingPlacementInput[] | Prisma.TaskUncheckedCreateWithoutTrainingPlacementInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTrainingPlacementInput | Prisma.TaskCreateOrConnectWithoutTrainingPlacementInput[]
+  upsert?: Prisma.TaskUpsertWithWhereUniqueWithoutTrainingPlacementInput | Prisma.TaskUpsertWithWhereUniqueWithoutTrainingPlacementInput[]
+  createMany?: Prisma.TaskCreateManyTrainingPlacementInputEnvelope
+  set?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  disconnect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  delete?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  update?: Prisma.TaskUpdateWithWhereUniqueWithoutTrainingPlacementInput | Prisma.TaskUpdateWithWhereUniqueWithoutTrainingPlacementInput[]
+  updateMany?: Prisma.TaskUpdateManyWithWhereWithoutTrainingPlacementInput | Prisma.TaskUpdateManyWithWhereWithoutTrainingPlacementInput[]
+  deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
+}
+
+export type TaskCreateNestedManyWithoutTrainingSessionInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutTrainingSessionInput, Prisma.TaskUncheckedCreateWithoutTrainingSessionInput> | Prisma.TaskCreateWithoutTrainingSessionInput[] | Prisma.TaskUncheckedCreateWithoutTrainingSessionInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTrainingSessionInput | Prisma.TaskCreateOrConnectWithoutTrainingSessionInput[]
+  createMany?: Prisma.TaskCreateManyTrainingSessionInputEnvelope
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+}
+
+export type TaskUncheckedCreateNestedManyWithoutTrainingSessionInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutTrainingSessionInput, Prisma.TaskUncheckedCreateWithoutTrainingSessionInput> | Prisma.TaskCreateWithoutTrainingSessionInput[] | Prisma.TaskUncheckedCreateWithoutTrainingSessionInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTrainingSessionInput | Prisma.TaskCreateOrConnectWithoutTrainingSessionInput[]
+  createMany?: Prisma.TaskCreateManyTrainingSessionInputEnvelope
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+}
+
+export type TaskUpdateManyWithoutTrainingSessionNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutTrainingSessionInput, Prisma.TaskUncheckedCreateWithoutTrainingSessionInput> | Prisma.TaskCreateWithoutTrainingSessionInput[] | Prisma.TaskUncheckedCreateWithoutTrainingSessionInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTrainingSessionInput | Prisma.TaskCreateOrConnectWithoutTrainingSessionInput[]
+  upsert?: Prisma.TaskUpsertWithWhereUniqueWithoutTrainingSessionInput | Prisma.TaskUpsertWithWhereUniqueWithoutTrainingSessionInput[]
+  createMany?: Prisma.TaskCreateManyTrainingSessionInputEnvelope
+  set?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  disconnect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  delete?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  update?: Prisma.TaskUpdateWithWhereUniqueWithoutTrainingSessionInput | Prisma.TaskUpdateWithWhereUniqueWithoutTrainingSessionInput[]
+  updateMany?: Prisma.TaskUpdateManyWithWhereWithoutTrainingSessionInput | Prisma.TaskUpdateManyWithWhereWithoutTrainingSessionInput[]
+  deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
+}
+
+export type TaskUncheckedUpdateManyWithoutTrainingSessionNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutTrainingSessionInput, Prisma.TaskUncheckedCreateWithoutTrainingSessionInput> | Prisma.TaskCreateWithoutTrainingSessionInput[] | Prisma.TaskUncheckedCreateWithoutTrainingSessionInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTrainingSessionInput | Prisma.TaskCreateOrConnectWithoutTrainingSessionInput[]
+  upsert?: Prisma.TaskUpsertWithWhereUniqueWithoutTrainingSessionInput | Prisma.TaskUpsertWithWhereUniqueWithoutTrainingSessionInput[]
+  createMany?: Prisma.TaskCreateManyTrainingSessionInputEnvelope
+  set?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  disconnect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  delete?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  update?: Prisma.TaskUpdateWithWhereUniqueWithoutTrainingSessionInput | Prisma.TaskUpdateWithWhereUniqueWithoutTrainingSessionInput[]
+  updateMany?: Prisma.TaskUpdateManyWithWhereWithoutTrainingSessionInput | Prisma.TaskUpdateManyWithWhereWithoutTrainingSessionInput[]
+  deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
+}
+
+export type TaskCreateNestedManyWithoutTrainingTopicInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutTrainingTopicInput, Prisma.TaskUncheckedCreateWithoutTrainingTopicInput> | Prisma.TaskCreateWithoutTrainingTopicInput[] | Prisma.TaskUncheckedCreateWithoutTrainingTopicInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTrainingTopicInput | Prisma.TaskCreateOrConnectWithoutTrainingTopicInput[]
+  createMany?: Prisma.TaskCreateManyTrainingTopicInputEnvelope
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+}
+
+export type TaskUncheckedCreateNestedManyWithoutTrainingTopicInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutTrainingTopicInput, Prisma.TaskUncheckedCreateWithoutTrainingTopicInput> | Prisma.TaskCreateWithoutTrainingTopicInput[] | Prisma.TaskUncheckedCreateWithoutTrainingTopicInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTrainingTopicInput | Prisma.TaskCreateOrConnectWithoutTrainingTopicInput[]
+  createMany?: Prisma.TaskCreateManyTrainingTopicInputEnvelope
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+}
+
+export type TaskUpdateManyWithoutTrainingTopicNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutTrainingTopicInput, Prisma.TaskUncheckedCreateWithoutTrainingTopicInput> | Prisma.TaskCreateWithoutTrainingTopicInput[] | Prisma.TaskUncheckedCreateWithoutTrainingTopicInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTrainingTopicInput | Prisma.TaskCreateOrConnectWithoutTrainingTopicInput[]
+  upsert?: Prisma.TaskUpsertWithWhereUniqueWithoutTrainingTopicInput | Prisma.TaskUpsertWithWhereUniqueWithoutTrainingTopicInput[]
+  createMany?: Prisma.TaskCreateManyTrainingTopicInputEnvelope
+  set?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  disconnect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  delete?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  update?: Prisma.TaskUpdateWithWhereUniqueWithoutTrainingTopicInput | Prisma.TaskUpdateWithWhereUniqueWithoutTrainingTopicInput[]
+  updateMany?: Prisma.TaskUpdateManyWithWhereWithoutTrainingTopicInput | Prisma.TaskUpdateManyWithWhereWithoutTrainingTopicInput[]
+  deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
+}
+
+export type TaskUncheckedUpdateManyWithoutTrainingTopicNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutTrainingTopicInput, Prisma.TaskUncheckedCreateWithoutTrainingTopicInput> | Prisma.TaskCreateWithoutTrainingTopicInput[] | Prisma.TaskUncheckedCreateWithoutTrainingTopicInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTrainingTopicInput | Prisma.TaskCreateOrConnectWithoutTrainingTopicInput[]
+  upsert?: Prisma.TaskUpsertWithWhereUniqueWithoutTrainingTopicInput | Prisma.TaskUpsertWithWhereUniqueWithoutTrainingTopicInput[]
+  createMany?: Prisma.TaskCreateManyTrainingTopicInputEnvelope
+  set?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  disconnect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  delete?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  update?: Prisma.TaskUpdateWithWhereUniqueWithoutTrainingTopicInput | Prisma.TaskUpdateWithWhereUniqueWithoutTrainingTopicInput[]
+  updateMany?: Prisma.TaskUpdateManyWithWhereWithoutTrainingTopicInput | Prisma.TaskUpdateManyWithWhereWithoutTrainingTopicInput[]
+  deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
+}
+
+export type TaskCreateNestedOneWithoutSupervisedTrainingActivitiesInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutSupervisedTrainingActivitiesInput, Prisma.TaskUncheckedCreateWithoutSupervisedTrainingActivitiesInput>
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutSupervisedTrainingActivitiesInput
+  connect?: Prisma.TaskWhereUniqueInput
+}
+
+export type TaskCreateNestedManyWithoutTrainingActivityInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutTrainingActivityInput, Prisma.TaskUncheckedCreateWithoutTrainingActivityInput> | Prisma.TaskCreateWithoutTrainingActivityInput[] | Prisma.TaskUncheckedCreateWithoutTrainingActivityInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTrainingActivityInput | Prisma.TaskCreateOrConnectWithoutTrainingActivityInput[]
+  createMany?: Prisma.TaskCreateManyTrainingActivityInputEnvelope
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+}
+
+export type TaskUncheckedCreateNestedManyWithoutTrainingActivityInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutTrainingActivityInput, Prisma.TaskUncheckedCreateWithoutTrainingActivityInput> | Prisma.TaskCreateWithoutTrainingActivityInput[] | Prisma.TaskUncheckedCreateWithoutTrainingActivityInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTrainingActivityInput | Prisma.TaskCreateOrConnectWithoutTrainingActivityInput[]
+  createMany?: Prisma.TaskCreateManyTrainingActivityInputEnvelope
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+}
+
+export type TaskUpdateOneWithoutSupervisedTrainingActivitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutSupervisedTrainingActivitiesInput, Prisma.TaskUncheckedCreateWithoutSupervisedTrainingActivitiesInput>
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutSupervisedTrainingActivitiesInput
+  upsert?: Prisma.TaskUpsertWithoutSupervisedTrainingActivitiesInput
+  disconnect?: Prisma.TaskWhereInput | boolean
+  delete?: Prisma.TaskWhereInput | boolean
+  connect?: Prisma.TaskWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TaskUpdateToOneWithWhereWithoutSupervisedTrainingActivitiesInput, Prisma.TaskUpdateWithoutSupervisedTrainingActivitiesInput>, Prisma.TaskUncheckedUpdateWithoutSupervisedTrainingActivitiesInput>
+}
+
+export type TaskUpdateManyWithoutTrainingActivityNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutTrainingActivityInput, Prisma.TaskUncheckedCreateWithoutTrainingActivityInput> | Prisma.TaskCreateWithoutTrainingActivityInput[] | Prisma.TaskUncheckedCreateWithoutTrainingActivityInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTrainingActivityInput | Prisma.TaskCreateOrConnectWithoutTrainingActivityInput[]
+  upsert?: Prisma.TaskUpsertWithWhereUniqueWithoutTrainingActivityInput | Prisma.TaskUpsertWithWhereUniqueWithoutTrainingActivityInput[]
+  createMany?: Prisma.TaskCreateManyTrainingActivityInputEnvelope
+  set?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  disconnect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  delete?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  update?: Prisma.TaskUpdateWithWhereUniqueWithoutTrainingActivityInput | Prisma.TaskUpdateWithWhereUniqueWithoutTrainingActivityInput[]
+  updateMany?: Prisma.TaskUpdateManyWithWhereWithoutTrainingActivityInput | Prisma.TaskUpdateManyWithWhereWithoutTrainingActivityInput[]
+  deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
+}
+
+export type TaskUncheckedUpdateManyWithoutTrainingActivityNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutTrainingActivityInput, Prisma.TaskUncheckedCreateWithoutTrainingActivityInput> | Prisma.TaskCreateWithoutTrainingActivityInput[] | Prisma.TaskUncheckedCreateWithoutTrainingActivityInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTrainingActivityInput | Prisma.TaskCreateOrConnectWithoutTrainingActivityInput[]
+  upsert?: Prisma.TaskUpsertWithWhereUniqueWithoutTrainingActivityInput | Prisma.TaskUpsertWithWhereUniqueWithoutTrainingActivityInput[]
+  createMany?: Prisma.TaskCreateManyTrainingActivityInputEnvelope
+  set?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  disconnect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  delete?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  update?: Prisma.TaskUpdateWithWhereUniqueWithoutTrainingActivityInput | Prisma.TaskUpdateWithWhereUniqueWithoutTrainingActivityInput[]
+  updateMany?: Prisma.TaskUpdateManyWithWhereWithoutTrainingActivityInput | Prisma.TaskUpdateManyWithWhereWithoutTrainingActivityInput[]
+  deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
+}
+
+export type TaskCreateNestedOneWithoutSupportLinkInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutSupportLinkInput, Prisma.TaskUncheckedCreateWithoutSupportLinkInput>
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutSupportLinkInput
+  connect?: Prisma.TaskWhereUniqueInput
+}
+
+export type TaskUpdateOneRequiredWithoutSupportLinkNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutSupportLinkInput, Prisma.TaskUncheckedCreateWithoutSupportLinkInput>
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutSupportLinkInput
+  upsert?: Prisma.TaskUpsertWithoutSupportLinkInput
+  connect?: Prisma.TaskWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TaskUpdateToOneWithWhereWithoutSupportLinkInput, Prisma.TaskUpdateWithoutSupportLinkInput>, Prisma.TaskUncheckedUpdateWithoutSupportLinkInput>
+}
+
 export type TaskCreateWithoutCreatedByUserInput = {
+  workType?: $Enums.ExecutionWorkType
   id?: string
   taskCode: string
   title: string
@@ -1128,6 +1723,16 @@ export type TaskCreateWithoutCreatedByUserInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
   assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
   department: Prisma.DepartmentCreateNestedOneWithoutTasksInput
@@ -1143,6 +1748,16 @@ export type TaskCreateWithoutCreatedByUserInput = {
 }
 
 export type TaskUncheckedCreateWithoutCreatedByUserInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
   id?: string
   taskCode: string
   title: string
@@ -1163,6 +1778,9 @@ export type TaskUncheckedCreateWithoutCreatedByUserInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
   activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
@@ -1185,6 +1803,7 @@ export type TaskCreateManyCreatedByUserInputEnvelope = {
 }
 
 export type TaskCreateWithoutAssigneeInput = {
+  workType?: $Enums.ExecutionWorkType
   id?: string
   taskCode: string
   title: string
@@ -1202,6 +1821,16 @@ export type TaskCreateWithoutAssigneeInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
   createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
   department: Prisma.DepartmentCreateNestedOneWithoutTasksInput
@@ -1217,6 +1846,16 @@ export type TaskCreateWithoutAssigneeInput = {
 }
 
 export type TaskUncheckedCreateWithoutAssigneeInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
   id?: string
   taskCode: string
   title: string
@@ -1237,6 +1876,9 @@ export type TaskUncheckedCreateWithoutAssigneeInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
   activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
@@ -1259,6 +1901,7 @@ export type TaskCreateManyAssigneeInputEnvelope = {
 }
 
 export type TaskCreateWithoutAssignedByUserInput = {
+  workType?: $Enums.ExecutionWorkType
   id?: string
   taskCode: string
   title: string
@@ -1276,6 +1919,16 @@ export type TaskCreateWithoutAssignedByUserInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
   createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
   department: Prisma.DepartmentCreateNestedOneWithoutTasksInput
@@ -1291,6 +1944,16 @@ export type TaskCreateWithoutAssignedByUserInput = {
 }
 
 export type TaskUncheckedCreateWithoutAssignedByUserInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
   id?: string
   taskCode: string
   title: string
@@ -1311,6 +1974,9 @@ export type TaskUncheckedCreateWithoutAssignedByUserInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
   activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
@@ -1352,6 +2018,16 @@ export type TaskScalarWhereInput = {
   AND?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
   OR?: Prisma.TaskScalarWhereInput[]
   NOT?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
+  trainingKind?: Prisma.EnumTrainingKindNullableFilter<"Task"> | $Enums.TrainingKind | null
+  offeringId?: Prisma.StringNullableFilter<"Task"> | string | null
+  batchId?: Prisma.StringNullableFilter<"Task"> | string | null
+  sessionId?: Prisma.StringNullableFilter<"Task"> | string | null
+  topicId?: Prisma.StringNullableFilter<"Task"> | string | null
+  placementId?: Prisma.StringNullableFilter<"Task"> | string | null
+  activityId?: Prisma.StringNullableFilter<"Task"> | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFilter<"Task"> | $Enums.ExecutionWorkType
+  projectId?: Prisma.StringNullableFilter<"Task"> | string | null
+  milestoneId?: Prisma.StringNullableFilter<"Task"> | string | null
   id?: Prisma.StringFilter<"Task"> | string
   taskCode?: Prisma.StringFilter<"Task"> | string
   title?: Prisma.StringFilter<"Task"> | string
@@ -1408,6 +2084,7 @@ export type TaskUpdateManyWithWhereWithoutAssignedByUserInput = {
 }
 
 export type TaskCreateWithoutDepartmentInput = {
+  workType?: $Enums.ExecutionWorkType
   id?: string
   taskCode: string
   title: string
@@ -1425,6 +2102,16 @@ export type TaskCreateWithoutDepartmentInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
   createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
   assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
@@ -1440,6 +2127,16 @@ export type TaskCreateWithoutDepartmentInput = {
 }
 
 export type TaskUncheckedCreateWithoutDepartmentInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
   id?: string
   taskCode: string
   title: string
@@ -1460,6 +2157,9 @@ export type TaskUncheckedCreateWithoutDepartmentInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
   activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
@@ -1498,6 +2198,7 @@ export type TaskUpdateManyWithWhereWithoutDepartmentInput = {
 }
 
 export type TaskCreateWithoutAssignmentHistoryInput = {
+  workType?: $Enums.ExecutionWorkType
   id?: string
   taskCode: string
   title: string
@@ -1515,6 +2216,16 @@ export type TaskCreateWithoutAssignmentHistoryInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
   createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
   assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
@@ -1530,6 +2241,16 @@ export type TaskCreateWithoutAssignmentHistoryInput = {
 }
 
 export type TaskUncheckedCreateWithoutAssignmentHistoryInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
   id?: string
   taskCode: string
   title: string
@@ -1551,6 +2272,9 @@ export type TaskUncheckedCreateWithoutAssignmentHistoryInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
   activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
   timeEntries?: Prisma.TaskTimeEntryUncheckedCreateNestedManyWithoutTaskInput
@@ -1578,6 +2302,7 @@ export type TaskUpdateToOneWithWhereWithoutAssignmentHistoryInput = {
 }
 
 export type TaskUpdateWithoutAssignmentHistoryInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1595,6 +2320,16 @@ export type TaskUpdateWithoutAssignmentHistoryInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
   createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
   assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
@@ -1610,6 +2345,16 @@ export type TaskUpdateWithoutAssignmentHistoryInput = {
 }
 
 export type TaskUncheckedUpdateWithoutAssignmentHistoryInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1631,6 +2376,9 @@ export type TaskUncheckedUpdateWithoutAssignmentHistoryInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
   activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
   timeEntries?: Prisma.TaskTimeEntryUncheckedUpdateManyWithoutTaskNestedInput
@@ -1642,6 +2390,7 @@ export type TaskUncheckedUpdateWithoutAssignmentHistoryInput = {
 }
 
 export type TaskCreateWithoutStatusHistoryInput = {
+  workType?: $Enums.ExecutionWorkType
   id?: string
   taskCode: string
   title: string
@@ -1659,6 +2408,16 @@ export type TaskCreateWithoutStatusHistoryInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
   createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
   assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
@@ -1674,6 +2433,16 @@ export type TaskCreateWithoutStatusHistoryInput = {
 }
 
 export type TaskUncheckedCreateWithoutStatusHistoryInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
   id?: string
   taskCode: string
   title: string
@@ -1695,6 +2464,9 @@ export type TaskUncheckedCreateWithoutStatusHistoryInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
   activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
   timeEntries?: Prisma.TaskTimeEntryUncheckedCreateNestedManyWithoutTaskInput
@@ -1722,6 +2494,7 @@ export type TaskUpdateToOneWithWhereWithoutStatusHistoryInput = {
 }
 
 export type TaskUpdateWithoutStatusHistoryInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1739,6 +2512,16 @@ export type TaskUpdateWithoutStatusHistoryInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
   createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
   assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
@@ -1754,6 +2537,16 @@ export type TaskUpdateWithoutStatusHistoryInput = {
 }
 
 export type TaskUncheckedUpdateWithoutStatusHistoryInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1775,6 +2568,9 @@ export type TaskUncheckedUpdateWithoutStatusHistoryInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
   activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
   timeEntries?: Prisma.TaskTimeEntryUncheckedUpdateManyWithoutTaskNestedInput
@@ -1786,6 +2582,7 @@ export type TaskUncheckedUpdateWithoutStatusHistoryInput = {
 }
 
 export type TaskCreateWithoutActivityLogsInput = {
+  workType?: $Enums.ExecutionWorkType
   id?: string
   taskCode: string
   title: string
@@ -1803,6 +2600,16 @@ export type TaskCreateWithoutActivityLogsInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
   createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
   assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
@@ -1818,6 +2625,16 @@ export type TaskCreateWithoutActivityLogsInput = {
 }
 
 export type TaskUncheckedCreateWithoutActivityLogsInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
   id?: string
   taskCode: string
   title: string
@@ -1839,6 +2656,9 @@ export type TaskUncheckedCreateWithoutActivityLogsInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
   timeEntries?: Prisma.TaskTimeEntryUncheckedCreateNestedManyWithoutTaskInput
@@ -1866,6 +2686,7 @@ export type TaskUpdateToOneWithWhereWithoutActivityLogsInput = {
 }
 
 export type TaskUpdateWithoutActivityLogsInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1883,6 +2704,16 @@ export type TaskUpdateWithoutActivityLogsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
   createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
   assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
@@ -1898,6 +2729,16 @@ export type TaskUpdateWithoutActivityLogsInput = {
 }
 
 export type TaskUncheckedUpdateWithoutActivityLogsInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1919,6 +2760,9 @@ export type TaskUncheckedUpdateWithoutActivityLogsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
   timeEntries?: Prisma.TaskTimeEntryUncheckedUpdateManyWithoutTaskNestedInput
@@ -1930,6 +2774,7 @@ export type TaskUncheckedUpdateWithoutActivityLogsInput = {
 }
 
 export type TaskCreateWithoutTagMappingsInput = {
+  workType?: $Enums.ExecutionWorkType
   id?: string
   taskCode: string
   title: string
@@ -1947,6 +2792,16 @@ export type TaskCreateWithoutTagMappingsInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
   createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
   assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
@@ -1962,6 +2817,16 @@ export type TaskCreateWithoutTagMappingsInput = {
 }
 
 export type TaskUncheckedCreateWithoutTagMappingsInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
   id?: string
   taskCode: string
   title: string
@@ -1983,6 +2848,9 @@ export type TaskUncheckedCreateWithoutTagMappingsInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
   activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
@@ -2010,6 +2878,7 @@ export type TaskUpdateToOneWithWhereWithoutTagMappingsInput = {
 }
 
 export type TaskUpdateWithoutTagMappingsInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2027,6 +2896,16 @@ export type TaskUpdateWithoutTagMappingsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
   createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
   assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
@@ -2042,6 +2921,16 @@ export type TaskUpdateWithoutTagMappingsInput = {
 }
 
 export type TaskUncheckedUpdateWithoutTagMappingsInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2063,6 +2952,9 @@ export type TaskUncheckedUpdateWithoutTagMappingsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
   activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
@@ -2074,6 +2966,7 @@ export type TaskUncheckedUpdateWithoutTagMappingsInput = {
 }
 
 export type TaskCreateWithoutTimeEntriesInput = {
+  workType?: $Enums.ExecutionWorkType
   id?: string
   taskCode: string
   title: string
@@ -2091,6 +2984,16 @@ export type TaskCreateWithoutTimeEntriesInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
   createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
   assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
@@ -2106,6 +3009,16 @@ export type TaskCreateWithoutTimeEntriesInput = {
 }
 
 export type TaskUncheckedCreateWithoutTimeEntriesInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
   id?: string
   taskCode: string
   title: string
@@ -2127,6 +3040,9 @@ export type TaskUncheckedCreateWithoutTimeEntriesInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
   activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
@@ -2154,6 +3070,7 @@ export type TaskUpdateToOneWithWhereWithoutTimeEntriesInput = {
 }
 
 export type TaskUpdateWithoutTimeEntriesInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2171,6 +3088,16 @@ export type TaskUpdateWithoutTimeEntriesInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
   createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
   assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
@@ -2186,6 +3113,16 @@ export type TaskUpdateWithoutTimeEntriesInput = {
 }
 
 export type TaskUncheckedUpdateWithoutTimeEntriesInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2207,6 +3144,9 @@ export type TaskUncheckedUpdateWithoutTimeEntriesInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
   activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
@@ -2218,6 +3158,7 @@ export type TaskUncheckedUpdateWithoutTimeEntriesInput = {
 }
 
 export type TaskCreateWithoutTimePausesInput = {
+  workType?: $Enums.ExecutionWorkType
   id?: string
   taskCode: string
   title: string
@@ -2235,6 +3176,16 @@ export type TaskCreateWithoutTimePausesInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
   createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
   assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
@@ -2250,6 +3201,16 @@ export type TaskCreateWithoutTimePausesInput = {
 }
 
 export type TaskUncheckedCreateWithoutTimePausesInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
   id?: string
   taskCode: string
   title: string
@@ -2271,6 +3232,9 @@ export type TaskUncheckedCreateWithoutTimePausesInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
   activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
@@ -2298,6 +3262,7 @@ export type TaskUpdateToOneWithWhereWithoutTimePausesInput = {
 }
 
 export type TaskUpdateWithoutTimePausesInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2315,6 +3280,16 @@ export type TaskUpdateWithoutTimePausesInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
   createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
   assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
@@ -2330,6 +3305,16 @@ export type TaskUpdateWithoutTimePausesInput = {
 }
 
 export type TaskUncheckedUpdateWithoutTimePausesInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2351,6 +3336,9 @@ export type TaskUncheckedUpdateWithoutTimePausesInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
   activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
@@ -2362,6 +3350,7 @@ export type TaskUncheckedUpdateWithoutTimePausesInput = {
 }
 
 export type TaskCreateWithoutTimeCorrectionRequestsInput = {
+  workType?: $Enums.ExecutionWorkType
   id?: string
   taskCode: string
   title: string
@@ -2379,6 +3368,16 @@ export type TaskCreateWithoutTimeCorrectionRequestsInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
   createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
   assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
@@ -2394,6 +3393,16 @@ export type TaskCreateWithoutTimeCorrectionRequestsInput = {
 }
 
 export type TaskUncheckedCreateWithoutTimeCorrectionRequestsInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
   id?: string
   taskCode: string
   title: string
@@ -2415,6 +3424,9 @@ export type TaskUncheckedCreateWithoutTimeCorrectionRequestsInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
   activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
@@ -2442,6 +3454,7 @@ export type TaskUpdateToOneWithWhereWithoutTimeCorrectionRequestsInput = {
 }
 
 export type TaskUpdateWithoutTimeCorrectionRequestsInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2459,6 +3472,16 @@ export type TaskUpdateWithoutTimeCorrectionRequestsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
   createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
   assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
@@ -2474,6 +3497,16 @@ export type TaskUpdateWithoutTimeCorrectionRequestsInput = {
 }
 
 export type TaskUncheckedUpdateWithoutTimeCorrectionRequestsInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2495,6 +3528,9 @@ export type TaskUncheckedUpdateWithoutTimeCorrectionRequestsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
   activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
@@ -2506,6 +3542,7 @@ export type TaskUncheckedUpdateWithoutTimeCorrectionRequestsInput = {
 }
 
 export type TaskCreateWithoutReviewsInput = {
+  workType?: $Enums.ExecutionWorkType
   id?: string
   taskCode: string
   title: string
@@ -2523,6 +3560,16 @@ export type TaskCreateWithoutReviewsInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
   createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
   assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
@@ -2538,6 +3585,16 @@ export type TaskCreateWithoutReviewsInput = {
 }
 
 export type TaskUncheckedCreateWithoutReviewsInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
   id?: string
   taskCode: string
   title: string
@@ -2559,6 +3616,9 @@ export type TaskUncheckedCreateWithoutReviewsInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
   activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
@@ -2586,6 +3646,7 @@ export type TaskUpdateToOneWithWhereWithoutReviewsInput = {
 }
 
 export type TaskUpdateWithoutReviewsInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2603,6 +3664,16 @@ export type TaskUpdateWithoutReviewsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
   createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
   assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
@@ -2618,6 +3689,16 @@ export type TaskUpdateWithoutReviewsInput = {
 }
 
 export type TaskUncheckedUpdateWithoutReviewsInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2639,6 +3720,9 @@ export type TaskUncheckedUpdateWithoutReviewsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
   activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
@@ -2650,6 +3734,7 @@ export type TaskUncheckedUpdateWithoutReviewsInput = {
 }
 
 export type TaskCreateWithoutCommentsInput = {
+  workType?: $Enums.ExecutionWorkType
   id?: string
   taskCode: string
   title: string
@@ -2667,6 +3752,16 @@ export type TaskCreateWithoutCommentsInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
   createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
   assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
@@ -2682,6 +3777,16 @@ export type TaskCreateWithoutCommentsInput = {
 }
 
 export type TaskUncheckedCreateWithoutCommentsInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
   id?: string
   taskCode: string
   title: string
@@ -2703,6 +3808,9 @@ export type TaskUncheckedCreateWithoutCommentsInput = {
   deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
   activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
@@ -2730,6 +3838,7 @@ export type TaskUpdateToOneWithWhereWithoutCommentsInput = {
 }
 
 export type TaskUpdateWithoutCommentsInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2747,6 +3856,16 @@ export type TaskUpdateWithoutCommentsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
   createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
   assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
@@ -2762,6 +3881,16 @@ export type TaskUpdateWithoutCommentsInput = {
 }
 
 export type TaskUncheckedUpdateWithoutCommentsInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2783,6 +3912,9 @@ export type TaskUncheckedUpdateWithoutCommentsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
   activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
@@ -2793,7 +3925,1384 @@ export type TaskUncheckedUpdateWithoutCommentsInput = {
   tagMappings?: Prisma.TaskTagMappingUncheckedUpdateManyWithoutTaskNestedInput
 }
 
+export type TaskCreateWithoutProjectInput = {
+  workType?: $Enums.ExecutionWorkType
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  assignedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
+  createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
+  assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
+  assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
+  department: Prisma.DepartmentCreateNestedOneWithoutTasksInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutTaskInput
+  statusHistory?: Prisma.TaskStatusHistoryCreateNestedManyWithoutTaskInput
+  activityLogs?: Prisma.TaskActivityLogCreateNestedManyWithoutTaskInput
+  timeEntries?: Prisma.TaskTimeEntryCreateNestedManyWithoutTaskInput
+  timePauses?: Prisma.TaskTimePauseCreateNestedManyWithoutTaskInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestCreateNestedManyWithoutTaskInput
+  reviews?: Prisma.TaskReviewCreateNestedManyWithoutTaskInput
+  comments?: Prisma.TaskCommentCreateNestedManyWithoutTaskInput
+  tagMappings?: Prisma.TaskTagMappingCreateNestedManyWithoutTaskInput
+}
+
+export type TaskUncheckedCreateWithoutProjectInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  milestoneId?: string | null
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById: string
+  assigneeId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  departmentId: string
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
+  statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
+  activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
+  timeEntries?: Prisma.TaskTimeEntryUncheckedCreateNestedManyWithoutTaskInput
+  timePauses?: Prisma.TaskTimePauseUncheckedCreateNestedManyWithoutTaskInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUncheckedCreateNestedManyWithoutTaskInput
+  reviews?: Prisma.TaskReviewUncheckedCreateNestedManyWithoutTaskInput
+  comments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutTaskInput
+  tagMappings?: Prisma.TaskTagMappingUncheckedCreateNestedManyWithoutTaskInput
+}
+
+export type TaskCreateOrConnectWithoutProjectInput = {
+  where: Prisma.TaskWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaskCreateWithoutProjectInput, Prisma.TaskUncheckedCreateWithoutProjectInput>
+}
+
+export type TaskCreateManyProjectInputEnvelope = {
+  data: Prisma.TaskCreateManyProjectInput | Prisma.TaskCreateManyProjectInput[]
+  skipDuplicates?: boolean
+}
+
+export type TaskUpsertWithWhereUniqueWithoutProjectInput = {
+  where: Prisma.TaskWhereUniqueInput
+  update: Prisma.XOR<Prisma.TaskUpdateWithoutProjectInput, Prisma.TaskUncheckedUpdateWithoutProjectInput>
+  create: Prisma.XOR<Prisma.TaskCreateWithoutProjectInput, Prisma.TaskUncheckedCreateWithoutProjectInput>
+}
+
+export type TaskUpdateWithWhereUniqueWithoutProjectInput = {
+  where: Prisma.TaskWhereUniqueInput
+  data: Prisma.XOR<Prisma.TaskUpdateWithoutProjectInput, Prisma.TaskUncheckedUpdateWithoutProjectInput>
+}
+
+export type TaskUpdateManyWithWhereWithoutProjectInput = {
+  where: Prisma.TaskScalarWhereInput
+  data: Prisma.XOR<Prisma.TaskUpdateManyMutationInput, Prisma.TaskUncheckedUpdateManyWithoutProjectInput>
+}
+
+export type TaskCreateWithoutMilestoneInput = {
+  workType?: $Enums.ExecutionWorkType
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  assignedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
+  createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
+  assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
+  assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
+  department: Prisma.DepartmentCreateNestedOneWithoutTasksInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutTaskInput
+  statusHistory?: Prisma.TaskStatusHistoryCreateNestedManyWithoutTaskInput
+  activityLogs?: Prisma.TaskActivityLogCreateNestedManyWithoutTaskInput
+  timeEntries?: Prisma.TaskTimeEntryCreateNestedManyWithoutTaskInput
+  timePauses?: Prisma.TaskTimePauseCreateNestedManyWithoutTaskInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestCreateNestedManyWithoutTaskInput
+  reviews?: Prisma.TaskReviewCreateNestedManyWithoutTaskInput
+  comments?: Prisma.TaskCommentCreateNestedManyWithoutTaskInput
+  tagMappings?: Prisma.TaskTagMappingCreateNestedManyWithoutTaskInput
+}
+
+export type TaskUncheckedCreateWithoutMilestoneInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById: string
+  assigneeId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  departmentId: string
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
+  statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
+  activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
+  timeEntries?: Prisma.TaskTimeEntryUncheckedCreateNestedManyWithoutTaskInput
+  timePauses?: Prisma.TaskTimePauseUncheckedCreateNestedManyWithoutTaskInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUncheckedCreateNestedManyWithoutTaskInput
+  reviews?: Prisma.TaskReviewUncheckedCreateNestedManyWithoutTaskInput
+  comments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutTaskInput
+  tagMappings?: Prisma.TaskTagMappingUncheckedCreateNestedManyWithoutTaskInput
+}
+
+export type TaskCreateOrConnectWithoutMilestoneInput = {
+  where: Prisma.TaskWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaskCreateWithoutMilestoneInput, Prisma.TaskUncheckedCreateWithoutMilestoneInput>
+}
+
+export type TaskCreateManyMilestoneInputEnvelope = {
+  data: Prisma.TaskCreateManyMilestoneInput | Prisma.TaskCreateManyMilestoneInput[]
+  skipDuplicates?: boolean
+}
+
+export type TaskUpsertWithWhereUniqueWithoutMilestoneInput = {
+  where: Prisma.TaskWhereUniqueInput
+  update: Prisma.XOR<Prisma.TaskUpdateWithoutMilestoneInput, Prisma.TaskUncheckedUpdateWithoutMilestoneInput>
+  create: Prisma.XOR<Prisma.TaskCreateWithoutMilestoneInput, Prisma.TaskUncheckedCreateWithoutMilestoneInput>
+}
+
+export type TaskUpdateWithWhereUniqueWithoutMilestoneInput = {
+  where: Prisma.TaskWhereUniqueInput
+  data: Prisma.XOR<Prisma.TaskUpdateWithoutMilestoneInput, Prisma.TaskUncheckedUpdateWithoutMilestoneInput>
+}
+
+export type TaskUpdateManyWithWhereWithoutMilestoneInput = {
+  where: Prisma.TaskScalarWhereInput
+  data: Prisma.XOR<Prisma.TaskUpdateManyMutationInput, Prisma.TaskUncheckedUpdateManyWithoutMilestoneInput>
+}
+
+export type TaskCreateWithoutExecutionWorkLogsInput = {
+  workType?: $Enums.ExecutionWorkType
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  assignedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
+  assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
+  assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
+  department: Prisma.DepartmentCreateNestedOneWithoutTasksInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutTaskInput
+  statusHistory?: Prisma.TaskStatusHistoryCreateNestedManyWithoutTaskInput
+  activityLogs?: Prisma.TaskActivityLogCreateNestedManyWithoutTaskInput
+  timeEntries?: Prisma.TaskTimeEntryCreateNestedManyWithoutTaskInput
+  timePauses?: Prisma.TaskTimePauseCreateNestedManyWithoutTaskInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestCreateNestedManyWithoutTaskInput
+  reviews?: Prisma.TaskReviewCreateNestedManyWithoutTaskInput
+  comments?: Prisma.TaskCommentCreateNestedManyWithoutTaskInput
+  tagMappings?: Prisma.TaskTagMappingCreateNestedManyWithoutTaskInput
+}
+
+export type TaskUncheckedCreateWithoutExecutionWorkLogsInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById: string
+  assigneeId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  departmentId: string
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
+  statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
+  activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
+  timeEntries?: Prisma.TaskTimeEntryUncheckedCreateNestedManyWithoutTaskInput
+  timePauses?: Prisma.TaskTimePauseUncheckedCreateNestedManyWithoutTaskInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUncheckedCreateNestedManyWithoutTaskInput
+  reviews?: Prisma.TaskReviewUncheckedCreateNestedManyWithoutTaskInput
+  comments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutTaskInput
+  tagMappings?: Prisma.TaskTagMappingUncheckedCreateNestedManyWithoutTaskInput
+}
+
+export type TaskCreateOrConnectWithoutExecutionWorkLogsInput = {
+  where: Prisma.TaskWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaskCreateWithoutExecutionWorkLogsInput, Prisma.TaskUncheckedCreateWithoutExecutionWorkLogsInput>
+}
+
+export type TaskUpsertWithoutExecutionWorkLogsInput = {
+  update: Prisma.XOR<Prisma.TaskUpdateWithoutExecutionWorkLogsInput, Prisma.TaskUncheckedUpdateWithoutExecutionWorkLogsInput>
+  create: Prisma.XOR<Prisma.TaskCreateWithoutExecutionWorkLogsInput, Prisma.TaskUncheckedCreateWithoutExecutionWorkLogsInput>
+  where?: Prisma.TaskWhereInput
+}
+
+export type TaskUpdateToOneWithWhereWithoutExecutionWorkLogsInput = {
+  where?: Prisma.TaskWhereInput
+  data: Prisma.XOR<Prisma.TaskUpdateWithoutExecutionWorkLogsInput, Prisma.TaskUncheckedUpdateWithoutExecutionWorkLogsInput>
+}
+
+export type TaskUpdateWithoutExecutionWorkLogsInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+  assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
+  assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutTasksNestedInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUpdateManyWithoutTaskNestedInput
+  statusHistory?: Prisma.TaskStatusHistoryUpdateManyWithoutTaskNestedInput
+  activityLogs?: Prisma.TaskActivityLogUpdateManyWithoutTaskNestedInput
+  timeEntries?: Prisma.TaskTimeEntryUpdateManyWithoutTaskNestedInput
+  timePauses?: Prisma.TaskTimePauseUpdateManyWithoutTaskNestedInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUpdateManyWithoutTaskNestedInput
+  reviews?: Prisma.TaskReviewUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.TaskCommentUpdateManyWithoutTaskNestedInput
+  tagMappings?: Prisma.TaskTagMappingUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateWithoutExecutionWorkLogsInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
+  statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
+  activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
+  timeEntries?: Prisma.TaskTimeEntryUncheckedUpdateManyWithoutTaskNestedInput
+  timePauses?: Prisma.TaskTimePauseUncheckedUpdateManyWithoutTaskNestedInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUncheckedUpdateManyWithoutTaskNestedInput
+  reviews?: Prisma.TaskReviewUncheckedUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.TaskCommentUncheckedUpdateManyWithoutTaskNestedInput
+  tagMappings?: Prisma.TaskTagMappingUncheckedUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskCreateWithoutTrainingBatchInput = {
+  workType?: $Enums.ExecutionWorkType
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  assignedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
+  createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
+  assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
+  assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
+  department: Prisma.DepartmentCreateNestedOneWithoutTasksInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutTaskInput
+  statusHistory?: Prisma.TaskStatusHistoryCreateNestedManyWithoutTaskInput
+  activityLogs?: Prisma.TaskActivityLogCreateNestedManyWithoutTaskInput
+  timeEntries?: Prisma.TaskTimeEntryCreateNestedManyWithoutTaskInput
+  timePauses?: Prisma.TaskTimePauseCreateNestedManyWithoutTaskInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestCreateNestedManyWithoutTaskInput
+  reviews?: Prisma.TaskReviewCreateNestedManyWithoutTaskInput
+  comments?: Prisma.TaskCommentCreateNestedManyWithoutTaskInput
+  tagMappings?: Prisma.TaskTagMappingCreateNestedManyWithoutTaskInput
+}
+
+export type TaskUncheckedCreateWithoutTrainingBatchInput = {
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById: string
+  assigneeId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  departmentId: string
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
+  statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
+  activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
+  timeEntries?: Prisma.TaskTimeEntryUncheckedCreateNestedManyWithoutTaskInput
+  timePauses?: Prisma.TaskTimePauseUncheckedCreateNestedManyWithoutTaskInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUncheckedCreateNestedManyWithoutTaskInput
+  reviews?: Prisma.TaskReviewUncheckedCreateNestedManyWithoutTaskInput
+  comments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutTaskInput
+  tagMappings?: Prisma.TaskTagMappingUncheckedCreateNestedManyWithoutTaskInput
+}
+
+export type TaskCreateOrConnectWithoutTrainingBatchInput = {
+  where: Prisma.TaskWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaskCreateWithoutTrainingBatchInput, Prisma.TaskUncheckedCreateWithoutTrainingBatchInput>
+}
+
+export type TaskCreateManyTrainingBatchInputEnvelope = {
+  data: Prisma.TaskCreateManyTrainingBatchInput | Prisma.TaskCreateManyTrainingBatchInput[]
+  skipDuplicates?: boolean
+}
+
+export type TaskUpsertWithWhereUniqueWithoutTrainingBatchInput = {
+  where: Prisma.TaskWhereUniqueInput
+  update: Prisma.XOR<Prisma.TaskUpdateWithoutTrainingBatchInput, Prisma.TaskUncheckedUpdateWithoutTrainingBatchInput>
+  create: Prisma.XOR<Prisma.TaskCreateWithoutTrainingBatchInput, Prisma.TaskUncheckedCreateWithoutTrainingBatchInput>
+}
+
+export type TaskUpdateWithWhereUniqueWithoutTrainingBatchInput = {
+  where: Prisma.TaskWhereUniqueInput
+  data: Prisma.XOR<Prisma.TaskUpdateWithoutTrainingBatchInput, Prisma.TaskUncheckedUpdateWithoutTrainingBatchInput>
+}
+
+export type TaskUpdateManyWithWhereWithoutTrainingBatchInput = {
+  where: Prisma.TaskScalarWhereInput
+  data: Prisma.XOR<Prisma.TaskUpdateManyMutationInput, Prisma.TaskUncheckedUpdateManyWithoutTrainingBatchInput>
+}
+
+export type TaskCreateWithoutTrainingPlacementInput = {
+  workType?: $Enums.ExecutionWorkType
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  assignedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
+  createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
+  assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
+  assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
+  department: Prisma.DepartmentCreateNestedOneWithoutTasksInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutTaskInput
+  statusHistory?: Prisma.TaskStatusHistoryCreateNestedManyWithoutTaskInput
+  activityLogs?: Prisma.TaskActivityLogCreateNestedManyWithoutTaskInput
+  timeEntries?: Prisma.TaskTimeEntryCreateNestedManyWithoutTaskInput
+  timePauses?: Prisma.TaskTimePauseCreateNestedManyWithoutTaskInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestCreateNestedManyWithoutTaskInput
+  reviews?: Prisma.TaskReviewCreateNestedManyWithoutTaskInput
+  comments?: Prisma.TaskCommentCreateNestedManyWithoutTaskInput
+  tagMappings?: Prisma.TaskTagMappingCreateNestedManyWithoutTaskInput
+}
+
+export type TaskUncheckedCreateWithoutTrainingPlacementInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById: string
+  assigneeId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  departmentId: string
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
+  statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
+  activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
+  timeEntries?: Prisma.TaskTimeEntryUncheckedCreateNestedManyWithoutTaskInput
+  timePauses?: Prisma.TaskTimePauseUncheckedCreateNestedManyWithoutTaskInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUncheckedCreateNestedManyWithoutTaskInput
+  reviews?: Prisma.TaskReviewUncheckedCreateNestedManyWithoutTaskInput
+  comments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutTaskInput
+  tagMappings?: Prisma.TaskTagMappingUncheckedCreateNestedManyWithoutTaskInput
+}
+
+export type TaskCreateOrConnectWithoutTrainingPlacementInput = {
+  where: Prisma.TaskWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaskCreateWithoutTrainingPlacementInput, Prisma.TaskUncheckedCreateWithoutTrainingPlacementInput>
+}
+
+export type TaskCreateManyTrainingPlacementInputEnvelope = {
+  data: Prisma.TaskCreateManyTrainingPlacementInput | Prisma.TaskCreateManyTrainingPlacementInput[]
+  skipDuplicates?: boolean
+}
+
+export type TaskUpsertWithWhereUniqueWithoutTrainingPlacementInput = {
+  where: Prisma.TaskWhereUniqueInput
+  update: Prisma.XOR<Prisma.TaskUpdateWithoutTrainingPlacementInput, Prisma.TaskUncheckedUpdateWithoutTrainingPlacementInput>
+  create: Prisma.XOR<Prisma.TaskCreateWithoutTrainingPlacementInput, Prisma.TaskUncheckedCreateWithoutTrainingPlacementInput>
+}
+
+export type TaskUpdateWithWhereUniqueWithoutTrainingPlacementInput = {
+  where: Prisma.TaskWhereUniqueInput
+  data: Prisma.XOR<Prisma.TaskUpdateWithoutTrainingPlacementInput, Prisma.TaskUncheckedUpdateWithoutTrainingPlacementInput>
+}
+
+export type TaskUpdateManyWithWhereWithoutTrainingPlacementInput = {
+  where: Prisma.TaskScalarWhereInput
+  data: Prisma.XOR<Prisma.TaskUpdateManyMutationInput, Prisma.TaskUncheckedUpdateManyWithoutTrainingPlacementInput>
+}
+
+export type TaskCreateWithoutTrainingSessionInput = {
+  workType?: $Enums.ExecutionWorkType
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  assignedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
+  createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
+  assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
+  assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
+  department: Prisma.DepartmentCreateNestedOneWithoutTasksInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutTaskInput
+  statusHistory?: Prisma.TaskStatusHistoryCreateNestedManyWithoutTaskInput
+  activityLogs?: Prisma.TaskActivityLogCreateNestedManyWithoutTaskInput
+  timeEntries?: Prisma.TaskTimeEntryCreateNestedManyWithoutTaskInput
+  timePauses?: Prisma.TaskTimePauseCreateNestedManyWithoutTaskInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestCreateNestedManyWithoutTaskInput
+  reviews?: Prisma.TaskReviewCreateNestedManyWithoutTaskInput
+  comments?: Prisma.TaskCommentCreateNestedManyWithoutTaskInput
+  tagMappings?: Prisma.TaskTagMappingCreateNestedManyWithoutTaskInput
+}
+
+export type TaskUncheckedCreateWithoutTrainingSessionInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById: string
+  assigneeId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  departmentId: string
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
+  statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
+  activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
+  timeEntries?: Prisma.TaskTimeEntryUncheckedCreateNestedManyWithoutTaskInput
+  timePauses?: Prisma.TaskTimePauseUncheckedCreateNestedManyWithoutTaskInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUncheckedCreateNestedManyWithoutTaskInput
+  reviews?: Prisma.TaskReviewUncheckedCreateNestedManyWithoutTaskInput
+  comments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutTaskInput
+  tagMappings?: Prisma.TaskTagMappingUncheckedCreateNestedManyWithoutTaskInput
+}
+
+export type TaskCreateOrConnectWithoutTrainingSessionInput = {
+  where: Prisma.TaskWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaskCreateWithoutTrainingSessionInput, Prisma.TaskUncheckedCreateWithoutTrainingSessionInput>
+}
+
+export type TaskCreateManyTrainingSessionInputEnvelope = {
+  data: Prisma.TaskCreateManyTrainingSessionInput | Prisma.TaskCreateManyTrainingSessionInput[]
+  skipDuplicates?: boolean
+}
+
+export type TaskUpsertWithWhereUniqueWithoutTrainingSessionInput = {
+  where: Prisma.TaskWhereUniqueInput
+  update: Prisma.XOR<Prisma.TaskUpdateWithoutTrainingSessionInput, Prisma.TaskUncheckedUpdateWithoutTrainingSessionInput>
+  create: Prisma.XOR<Prisma.TaskCreateWithoutTrainingSessionInput, Prisma.TaskUncheckedCreateWithoutTrainingSessionInput>
+}
+
+export type TaskUpdateWithWhereUniqueWithoutTrainingSessionInput = {
+  where: Prisma.TaskWhereUniqueInput
+  data: Prisma.XOR<Prisma.TaskUpdateWithoutTrainingSessionInput, Prisma.TaskUncheckedUpdateWithoutTrainingSessionInput>
+}
+
+export type TaskUpdateManyWithWhereWithoutTrainingSessionInput = {
+  where: Prisma.TaskScalarWhereInput
+  data: Prisma.XOR<Prisma.TaskUpdateManyMutationInput, Prisma.TaskUncheckedUpdateManyWithoutTrainingSessionInput>
+}
+
+export type TaskCreateWithoutTrainingTopicInput = {
+  workType?: $Enums.ExecutionWorkType
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  assignedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
+  createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
+  assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
+  assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
+  department: Prisma.DepartmentCreateNestedOneWithoutTasksInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutTaskInput
+  statusHistory?: Prisma.TaskStatusHistoryCreateNestedManyWithoutTaskInput
+  activityLogs?: Prisma.TaskActivityLogCreateNestedManyWithoutTaskInput
+  timeEntries?: Prisma.TaskTimeEntryCreateNestedManyWithoutTaskInput
+  timePauses?: Prisma.TaskTimePauseCreateNestedManyWithoutTaskInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestCreateNestedManyWithoutTaskInput
+  reviews?: Prisma.TaskReviewCreateNestedManyWithoutTaskInput
+  comments?: Prisma.TaskCommentCreateNestedManyWithoutTaskInput
+  tagMappings?: Prisma.TaskTagMappingCreateNestedManyWithoutTaskInput
+}
+
+export type TaskUncheckedCreateWithoutTrainingTopicInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  sessionId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById: string
+  assigneeId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  departmentId: string
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
+  statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
+  activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
+  timeEntries?: Prisma.TaskTimeEntryUncheckedCreateNestedManyWithoutTaskInput
+  timePauses?: Prisma.TaskTimePauseUncheckedCreateNestedManyWithoutTaskInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUncheckedCreateNestedManyWithoutTaskInput
+  reviews?: Prisma.TaskReviewUncheckedCreateNestedManyWithoutTaskInput
+  comments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutTaskInput
+  tagMappings?: Prisma.TaskTagMappingUncheckedCreateNestedManyWithoutTaskInput
+}
+
+export type TaskCreateOrConnectWithoutTrainingTopicInput = {
+  where: Prisma.TaskWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaskCreateWithoutTrainingTopicInput, Prisma.TaskUncheckedCreateWithoutTrainingTopicInput>
+}
+
+export type TaskCreateManyTrainingTopicInputEnvelope = {
+  data: Prisma.TaskCreateManyTrainingTopicInput | Prisma.TaskCreateManyTrainingTopicInput[]
+  skipDuplicates?: boolean
+}
+
+export type TaskUpsertWithWhereUniqueWithoutTrainingTopicInput = {
+  where: Prisma.TaskWhereUniqueInput
+  update: Prisma.XOR<Prisma.TaskUpdateWithoutTrainingTopicInput, Prisma.TaskUncheckedUpdateWithoutTrainingTopicInput>
+  create: Prisma.XOR<Prisma.TaskCreateWithoutTrainingTopicInput, Prisma.TaskUncheckedCreateWithoutTrainingTopicInput>
+}
+
+export type TaskUpdateWithWhereUniqueWithoutTrainingTopicInput = {
+  where: Prisma.TaskWhereUniqueInput
+  data: Prisma.XOR<Prisma.TaskUpdateWithoutTrainingTopicInput, Prisma.TaskUncheckedUpdateWithoutTrainingTopicInput>
+}
+
+export type TaskUpdateManyWithWhereWithoutTrainingTopicInput = {
+  where: Prisma.TaskScalarWhereInput
+  data: Prisma.XOR<Prisma.TaskUpdateManyMutationInput, Prisma.TaskUncheckedUpdateManyWithoutTrainingTopicInput>
+}
+
+export type TaskCreateWithoutSupervisedTrainingActivitiesInput = {
+  workType?: $Enums.ExecutionWorkType
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  assignedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
+  createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
+  assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
+  assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
+  department: Prisma.DepartmentCreateNestedOneWithoutTasksInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutTaskInput
+  statusHistory?: Prisma.TaskStatusHistoryCreateNestedManyWithoutTaskInput
+  activityLogs?: Prisma.TaskActivityLogCreateNestedManyWithoutTaskInput
+  timeEntries?: Prisma.TaskTimeEntryCreateNestedManyWithoutTaskInput
+  timePauses?: Prisma.TaskTimePauseCreateNestedManyWithoutTaskInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestCreateNestedManyWithoutTaskInput
+  reviews?: Prisma.TaskReviewCreateNestedManyWithoutTaskInput
+  comments?: Prisma.TaskCommentCreateNestedManyWithoutTaskInput
+  tagMappings?: Prisma.TaskTagMappingCreateNestedManyWithoutTaskInput
+}
+
+export type TaskUncheckedCreateWithoutSupervisedTrainingActivitiesInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById: string
+  assigneeId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  departmentId: string
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
+  statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
+  activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
+  timeEntries?: Prisma.TaskTimeEntryUncheckedCreateNestedManyWithoutTaskInput
+  timePauses?: Prisma.TaskTimePauseUncheckedCreateNestedManyWithoutTaskInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUncheckedCreateNestedManyWithoutTaskInput
+  reviews?: Prisma.TaskReviewUncheckedCreateNestedManyWithoutTaskInput
+  comments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutTaskInput
+  tagMappings?: Prisma.TaskTagMappingUncheckedCreateNestedManyWithoutTaskInput
+}
+
+export type TaskCreateOrConnectWithoutSupervisedTrainingActivitiesInput = {
+  where: Prisma.TaskWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaskCreateWithoutSupervisedTrainingActivitiesInput, Prisma.TaskUncheckedCreateWithoutSupervisedTrainingActivitiesInput>
+}
+
+export type TaskCreateWithoutTrainingActivityInput = {
+  workType?: $Enums.ExecutionWorkType
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  assignedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkCreateNestedOneWithoutTaskInput
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
+  createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
+  assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
+  assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
+  department: Prisma.DepartmentCreateNestedOneWithoutTasksInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutTaskInput
+  statusHistory?: Prisma.TaskStatusHistoryCreateNestedManyWithoutTaskInput
+  activityLogs?: Prisma.TaskActivityLogCreateNestedManyWithoutTaskInput
+  timeEntries?: Prisma.TaskTimeEntryCreateNestedManyWithoutTaskInput
+  timePauses?: Prisma.TaskTimePauseCreateNestedManyWithoutTaskInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestCreateNestedManyWithoutTaskInput
+  reviews?: Prisma.TaskReviewCreateNestedManyWithoutTaskInput
+  comments?: Prisma.TaskCommentCreateNestedManyWithoutTaskInput
+  tagMappings?: Prisma.TaskTagMappingCreateNestedManyWithoutTaskInput
+}
+
+export type TaskUncheckedCreateWithoutTrainingActivityInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById: string
+  assigneeId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  departmentId: string
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedCreateNestedOneWithoutTaskInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
+  statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
+  activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
+  timeEntries?: Prisma.TaskTimeEntryUncheckedCreateNestedManyWithoutTaskInput
+  timePauses?: Prisma.TaskTimePauseUncheckedCreateNestedManyWithoutTaskInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUncheckedCreateNestedManyWithoutTaskInput
+  reviews?: Prisma.TaskReviewUncheckedCreateNestedManyWithoutTaskInput
+  comments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutTaskInput
+  tagMappings?: Prisma.TaskTagMappingUncheckedCreateNestedManyWithoutTaskInput
+}
+
+export type TaskCreateOrConnectWithoutTrainingActivityInput = {
+  where: Prisma.TaskWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaskCreateWithoutTrainingActivityInput, Prisma.TaskUncheckedCreateWithoutTrainingActivityInput>
+}
+
+export type TaskCreateManyTrainingActivityInputEnvelope = {
+  data: Prisma.TaskCreateManyTrainingActivityInput | Prisma.TaskCreateManyTrainingActivityInput[]
+  skipDuplicates?: boolean
+}
+
+export type TaskUpsertWithoutSupervisedTrainingActivitiesInput = {
+  update: Prisma.XOR<Prisma.TaskUpdateWithoutSupervisedTrainingActivitiesInput, Prisma.TaskUncheckedUpdateWithoutSupervisedTrainingActivitiesInput>
+  create: Prisma.XOR<Prisma.TaskCreateWithoutSupervisedTrainingActivitiesInput, Prisma.TaskUncheckedCreateWithoutSupervisedTrainingActivitiesInput>
+  where?: Prisma.TaskWhereInput
+}
+
+export type TaskUpdateToOneWithWhereWithoutSupervisedTrainingActivitiesInput = {
+  where?: Prisma.TaskWhereInput
+  data: Prisma.XOR<Prisma.TaskUpdateWithoutSupervisedTrainingActivitiesInput, Prisma.TaskUncheckedUpdateWithoutSupervisedTrainingActivitiesInput>
+}
+
+export type TaskUpdateWithoutSupervisedTrainingActivitiesInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
+  createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+  assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
+  assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutTasksNestedInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUpdateManyWithoutTaskNestedInput
+  statusHistory?: Prisma.TaskStatusHistoryUpdateManyWithoutTaskNestedInput
+  activityLogs?: Prisma.TaskActivityLogUpdateManyWithoutTaskNestedInput
+  timeEntries?: Prisma.TaskTimeEntryUpdateManyWithoutTaskNestedInput
+  timePauses?: Prisma.TaskTimePauseUpdateManyWithoutTaskNestedInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUpdateManyWithoutTaskNestedInput
+  reviews?: Prisma.TaskReviewUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.TaskCommentUpdateManyWithoutTaskNestedInput
+  tagMappings?: Prisma.TaskTagMappingUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateWithoutSupervisedTrainingActivitiesInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
+  statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
+  activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
+  timeEntries?: Prisma.TaskTimeEntryUncheckedUpdateManyWithoutTaskNestedInput
+  timePauses?: Prisma.TaskTimePauseUncheckedUpdateManyWithoutTaskNestedInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUncheckedUpdateManyWithoutTaskNestedInput
+  reviews?: Prisma.TaskReviewUncheckedUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.TaskCommentUncheckedUpdateManyWithoutTaskNestedInput
+  tagMappings?: Prisma.TaskTagMappingUncheckedUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskUpsertWithWhereUniqueWithoutTrainingActivityInput = {
+  where: Prisma.TaskWhereUniqueInput
+  update: Prisma.XOR<Prisma.TaskUpdateWithoutTrainingActivityInput, Prisma.TaskUncheckedUpdateWithoutTrainingActivityInput>
+  create: Prisma.XOR<Prisma.TaskCreateWithoutTrainingActivityInput, Prisma.TaskUncheckedCreateWithoutTrainingActivityInput>
+}
+
+export type TaskUpdateWithWhereUniqueWithoutTrainingActivityInput = {
+  where: Prisma.TaskWhereUniqueInput
+  data: Prisma.XOR<Prisma.TaskUpdateWithoutTrainingActivityInput, Prisma.TaskUncheckedUpdateWithoutTrainingActivityInput>
+}
+
+export type TaskUpdateManyWithWhereWithoutTrainingActivityInput = {
+  where: Prisma.TaskScalarWhereInput
+  data: Prisma.XOR<Prisma.TaskUpdateManyMutationInput, Prisma.TaskUncheckedUpdateManyWithoutTrainingActivityInput>
+}
+
+export type TaskCreateWithoutSupportLinkInput = {
+  workType?: $Enums.ExecutionWorkType
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  assignedAt?: Date | string | null
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  trainingBatch?: Prisma.TrainingBatchCreateNestedOneWithoutTasksInput
+  trainingSession?: Prisma.TrainingSessionCreateNestedOneWithoutTasksInput
+  trainingTopic?: Prisma.TrainingTopicCreateNestedOneWithoutTasksInput
+  trainingPlacement?: Prisma.TrainingPlacementCreateNestedOneWithoutTasksInput
+  trainingActivity?: Prisma.TrainingActivityCreateNestedOneWithoutTasksInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityCreateNestedManyWithoutSupervisionTaskInput
+  project?: Prisma.ProjectCreateNestedOneWithoutTasksInput
+  milestone?: Prisma.ProjectMilestoneCreateNestedOneWithoutTasksInput
+  executionWorkLogs?: Prisma.WorkLogCreateNestedManyWithoutTaskInput
+  createdByUser: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
+  assignee?: Prisma.UserCreateNestedOneWithoutAssignedTasksInput
+  assignedByUser?: Prisma.UserCreateNestedOneWithoutAssignedByTasksInput
+  department: Prisma.DepartmentCreateNestedOneWithoutTasksInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryCreateNestedManyWithoutTaskInput
+  statusHistory?: Prisma.TaskStatusHistoryCreateNestedManyWithoutTaskInput
+  activityLogs?: Prisma.TaskActivityLogCreateNestedManyWithoutTaskInput
+  timeEntries?: Prisma.TaskTimeEntryCreateNestedManyWithoutTaskInput
+  timePauses?: Prisma.TaskTimePauseCreateNestedManyWithoutTaskInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestCreateNestedManyWithoutTaskInput
+  reviews?: Prisma.TaskReviewCreateNestedManyWithoutTaskInput
+  comments?: Prisma.TaskCommentCreateNestedManyWithoutTaskInput
+  tagMappings?: Prisma.TaskTagMappingCreateNestedManyWithoutTaskInput
+}
+
+export type TaskUncheckedCreateWithoutSupportLinkInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById: string
+  assigneeId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  departmentId: string
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedCreateNestedManyWithoutSupervisionTaskInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedCreateNestedManyWithoutTaskInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedCreateNestedManyWithoutTaskInput
+  statusHistory?: Prisma.TaskStatusHistoryUncheckedCreateNestedManyWithoutTaskInput
+  activityLogs?: Prisma.TaskActivityLogUncheckedCreateNestedManyWithoutTaskInput
+  timeEntries?: Prisma.TaskTimeEntryUncheckedCreateNestedManyWithoutTaskInput
+  timePauses?: Prisma.TaskTimePauseUncheckedCreateNestedManyWithoutTaskInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUncheckedCreateNestedManyWithoutTaskInput
+  reviews?: Prisma.TaskReviewUncheckedCreateNestedManyWithoutTaskInput
+  comments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutTaskInput
+  tagMappings?: Prisma.TaskTagMappingUncheckedCreateNestedManyWithoutTaskInput
+}
+
+export type TaskCreateOrConnectWithoutSupportLinkInput = {
+  where: Prisma.TaskWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaskCreateWithoutSupportLinkInput, Prisma.TaskUncheckedCreateWithoutSupportLinkInput>
+}
+
+export type TaskUpsertWithoutSupportLinkInput = {
+  update: Prisma.XOR<Prisma.TaskUpdateWithoutSupportLinkInput, Prisma.TaskUncheckedUpdateWithoutSupportLinkInput>
+  create: Prisma.XOR<Prisma.TaskCreateWithoutSupportLinkInput, Prisma.TaskUncheckedCreateWithoutSupportLinkInput>
+  where?: Prisma.TaskWhereInput
+}
+
+export type TaskUpdateToOneWithWhereWithoutSupportLinkInput = {
+  where?: Prisma.TaskWhereInput
+  data: Prisma.XOR<Prisma.TaskUpdateWithoutSupportLinkInput, Prisma.TaskUncheckedUpdateWithoutSupportLinkInput>
+}
+
+export type TaskUpdateWithoutSupportLinkInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
+  createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+  assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
+  assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutTasksNestedInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUpdateManyWithoutTaskNestedInput
+  statusHistory?: Prisma.TaskStatusHistoryUpdateManyWithoutTaskNestedInput
+  activityLogs?: Prisma.TaskActivityLogUpdateManyWithoutTaskNestedInput
+  timeEntries?: Prisma.TaskTimeEntryUpdateManyWithoutTaskNestedInput
+  timePauses?: Prisma.TaskTimePauseUpdateManyWithoutTaskNestedInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUpdateManyWithoutTaskNestedInput
+  reviews?: Prisma.TaskReviewUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.TaskCommentUpdateManyWithoutTaskNestedInput
+  tagMappings?: Prisma.TaskTagMappingUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateWithoutSupportLinkInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
+  statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
+  activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
+  timeEntries?: Prisma.TaskTimeEntryUncheckedUpdateManyWithoutTaskNestedInput
+  timePauses?: Prisma.TaskTimePauseUncheckedUpdateManyWithoutTaskNestedInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUncheckedUpdateManyWithoutTaskNestedInput
+  reviews?: Prisma.TaskReviewUncheckedUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.TaskCommentUncheckedUpdateManyWithoutTaskNestedInput
+  tagMappings?: Prisma.TaskTagMappingUncheckedUpdateManyWithoutTaskNestedInput
+}
+
 export type TaskCreateManyCreatedByUserInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
   id?: string
   taskCode: string
   title: string
@@ -2817,6 +5326,16 @@ export type TaskCreateManyCreatedByUserInput = {
 }
 
 export type TaskCreateManyAssigneeInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
   id?: string
   taskCode: string
   title: string
@@ -2840,6 +5359,16 @@ export type TaskCreateManyAssigneeInput = {
 }
 
 export type TaskCreateManyAssignedByUserInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
   id?: string
   taskCode: string
   title: string
@@ -2863,6 +5392,7 @@ export type TaskCreateManyAssignedByUserInput = {
 }
 
 export type TaskUpdateWithoutCreatedByUserInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2880,6 +5410,16 @@ export type TaskUpdateWithoutCreatedByUserInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
   assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
   department?: Prisma.DepartmentUpdateOneRequiredWithoutTasksNestedInput
@@ -2895,6 +5435,16 @@ export type TaskUpdateWithoutCreatedByUserInput = {
 }
 
 export type TaskUncheckedUpdateWithoutCreatedByUserInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2915,6 +5465,9 @@ export type TaskUncheckedUpdateWithoutCreatedByUserInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
   activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
@@ -2927,6 +5480,16 @@ export type TaskUncheckedUpdateWithoutCreatedByUserInput = {
 }
 
 export type TaskUncheckedUpdateManyWithoutCreatedByUserInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2950,6 +5513,7 @@ export type TaskUncheckedUpdateManyWithoutCreatedByUserInput = {
 }
 
 export type TaskUpdateWithoutAssigneeInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2967,6 +5531,16 @@ export type TaskUpdateWithoutAssigneeInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
   createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
   department?: Prisma.DepartmentUpdateOneRequiredWithoutTasksNestedInput
@@ -2982,6 +5556,16 @@ export type TaskUpdateWithoutAssigneeInput = {
 }
 
 export type TaskUncheckedUpdateWithoutAssigneeInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3002,6 +5586,9 @@ export type TaskUncheckedUpdateWithoutAssigneeInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
   activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
@@ -3014,6 +5601,16 @@ export type TaskUncheckedUpdateWithoutAssigneeInput = {
 }
 
 export type TaskUncheckedUpdateManyWithoutAssigneeInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3037,6 +5634,7 @@ export type TaskUncheckedUpdateManyWithoutAssigneeInput = {
 }
 
 export type TaskUpdateWithoutAssignedByUserInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3054,6 +5652,16 @@ export type TaskUpdateWithoutAssignedByUserInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
   createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
   department?: Prisma.DepartmentUpdateOneRequiredWithoutTasksNestedInput
@@ -3069,6 +5677,16 @@ export type TaskUpdateWithoutAssignedByUserInput = {
 }
 
 export type TaskUncheckedUpdateWithoutAssignedByUserInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3089,6 +5707,9 @@ export type TaskUncheckedUpdateWithoutAssignedByUserInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
   activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
@@ -3101,6 +5722,16 @@ export type TaskUncheckedUpdateWithoutAssignedByUserInput = {
 }
 
 export type TaskUncheckedUpdateManyWithoutAssignedByUserInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3124,6 +5755,16 @@ export type TaskUncheckedUpdateManyWithoutAssignedByUserInput = {
 }
 
 export type TaskCreateManyDepartmentInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
   id?: string
   taskCode: string
   title: string
@@ -3147,6 +5788,7 @@ export type TaskCreateManyDepartmentInput = {
 }
 
 export type TaskUpdateWithoutDepartmentInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3164,6 +5806,16 @@ export type TaskUpdateWithoutDepartmentInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
   createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
   assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
@@ -3179,6 +5831,16 @@ export type TaskUpdateWithoutDepartmentInput = {
 }
 
 export type TaskUncheckedUpdateWithoutDepartmentInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3199,6 +5861,9 @@ export type TaskUncheckedUpdateWithoutDepartmentInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
   assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
   statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
   activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
@@ -3211,6 +5876,16 @@ export type TaskUncheckedUpdateWithoutDepartmentInput = {
 }
 
 export type TaskUncheckedUpdateManyWithoutDepartmentInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   taskCode?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -3233,12 +5908,1071 @@ export type TaskUncheckedUpdateManyWithoutDepartmentInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type TaskCreateManyProjectInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  milestoneId?: string | null
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById: string
+  assigneeId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  departmentId: string
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TaskUpdateWithoutProjectInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
+  createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+  assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
+  assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutTasksNestedInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUpdateManyWithoutTaskNestedInput
+  statusHistory?: Prisma.TaskStatusHistoryUpdateManyWithoutTaskNestedInput
+  activityLogs?: Prisma.TaskActivityLogUpdateManyWithoutTaskNestedInput
+  timeEntries?: Prisma.TaskTimeEntryUpdateManyWithoutTaskNestedInput
+  timePauses?: Prisma.TaskTimePauseUpdateManyWithoutTaskNestedInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUpdateManyWithoutTaskNestedInput
+  reviews?: Prisma.TaskReviewUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.TaskCommentUpdateManyWithoutTaskNestedInput
+  tagMappings?: Prisma.TaskTagMappingUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateWithoutProjectInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
+  statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
+  activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
+  timeEntries?: Prisma.TaskTimeEntryUncheckedUpdateManyWithoutTaskNestedInput
+  timePauses?: Prisma.TaskTimePauseUncheckedUpdateManyWithoutTaskNestedInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUncheckedUpdateManyWithoutTaskNestedInput
+  reviews?: Prisma.TaskReviewUncheckedUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.TaskCommentUncheckedUpdateManyWithoutTaskNestedInput
+  tagMappings?: Prisma.TaskTagMappingUncheckedUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateManyWithoutProjectInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TaskCreateManyMilestoneInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  batchId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById: string
+  assigneeId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  departmentId: string
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TaskUpdateWithoutMilestoneInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
+  createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+  assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
+  assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutTasksNestedInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUpdateManyWithoutTaskNestedInput
+  statusHistory?: Prisma.TaskStatusHistoryUpdateManyWithoutTaskNestedInput
+  activityLogs?: Prisma.TaskActivityLogUpdateManyWithoutTaskNestedInput
+  timeEntries?: Prisma.TaskTimeEntryUpdateManyWithoutTaskNestedInput
+  timePauses?: Prisma.TaskTimePauseUpdateManyWithoutTaskNestedInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUpdateManyWithoutTaskNestedInput
+  reviews?: Prisma.TaskReviewUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.TaskCommentUpdateManyWithoutTaskNestedInput
+  tagMappings?: Prisma.TaskTagMappingUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateWithoutMilestoneInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
+  statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
+  activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
+  timeEntries?: Prisma.TaskTimeEntryUncheckedUpdateManyWithoutTaskNestedInput
+  timePauses?: Prisma.TaskTimePauseUncheckedUpdateManyWithoutTaskNestedInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUncheckedUpdateManyWithoutTaskNestedInput
+  reviews?: Prisma.TaskReviewUncheckedUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.TaskCommentUncheckedUpdateManyWithoutTaskNestedInput
+  tagMappings?: Prisma.TaskTagMappingUncheckedUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateManyWithoutMilestoneInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TaskCreateManyTrainingBatchInput = {
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById: string
+  assigneeId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  departmentId: string
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TaskUpdateWithoutTrainingBatchInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
+  createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+  assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
+  assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutTasksNestedInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUpdateManyWithoutTaskNestedInput
+  statusHistory?: Prisma.TaskStatusHistoryUpdateManyWithoutTaskNestedInput
+  activityLogs?: Prisma.TaskActivityLogUpdateManyWithoutTaskNestedInput
+  timeEntries?: Prisma.TaskTimeEntryUpdateManyWithoutTaskNestedInput
+  timePauses?: Prisma.TaskTimePauseUpdateManyWithoutTaskNestedInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUpdateManyWithoutTaskNestedInput
+  reviews?: Prisma.TaskReviewUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.TaskCommentUpdateManyWithoutTaskNestedInput
+  tagMappings?: Prisma.TaskTagMappingUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateWithoutTrainingBatchInput = {
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
+  statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
+  activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
+  timeEntries?: Prisma.TaskTimeEntryUncheckedUpdateManyWithoutTaskNestedInput
+  timePauses?: Prisma.TaskTimePauseUncheckedUpdateManyWithoutTaskNestedInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUncheckedUpdateManyWithoutTaskNestedInput
+  reviews?: Prisma.TaskReviewUncheckedUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.TaskCommentUncheckedUpdateManyWithoutTaskNestedInput
+  tagMappings?: Prisma.TaskTagMappingUncheckedUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateManyWithoutTrainingBatchInput = {
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TaskCreateManyTrainingPlacementInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById: string
+  assigneeId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  departmentId: string
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TaskUpdateWithoutTrainingPlacementInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
+  createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+  assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
+  assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutTasksNestedInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUpdateManyWithoutTaskNestedInput
+  statusHistory?: Prisma.TaskStatusHistoryUpdateManyWithoutTaskNestedInput
+  activityLogs?: Prisma.TaskActivityLogUpdateManyWithoutTaskNestedInput
+  timeEntries?: Prisma.TaskTimeEntryUpdateManyWithoutTaskNestedInput
+  timePauses?: Prisma.TaskTimePauseUpdateManyWithoutTaskNestedInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUpdateManyWithoutTaskNestedInput
+  reviews?: Prisma.TaskReviewUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.TaskCommentUpdateManyWithoutTaskNestedInput
+  tagMappings?: Prisma.TaskTagMappingUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateWithoutTrainingPlacementInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
+  statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
+  activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
+  timeEntries?: Prisma.TaskTimeEntryUncheckedUpdateManyWithoutTaskNestedInput
+  timePauses?: Prisma.TaskTimePauseUncheckedUpdateManyWithoutTaskNestedInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUncheckedUpdateManyWithoutTaskNestedInput
+  reviews?: Prisma.TaskReviewUncheckedUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.TaskCommentUncheckedUpdateManyWithoutTaskNestedInput
+  tagMappings?: Prisma.TaskTagMappingUncheckedUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateManyWithoutTrainingPlacementInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TaskCreateManyTrainingSessionInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById: string
+  assigneeId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  departmentId: string
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TaskUpdateWithoutTrainingSessionInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
+  createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+  assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
+  assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutTasksNestedInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUpdateManyWithoutTaskNestedInput
+  statusHistory?: Prisma.TaskStatusHistoryUpdateManyWithoutTaskNestedInput
+  activityLogs?: Prisma.TaskActivityLogUpdateManyWithoutTaskNestedInput
+  timeEntries?: Prisma.TaskTimeEntryUpdateManyWithoutTaskNestedInput
+  timePauses?: Prisma.TaskTimePauseUpdateManyWithoutTaskNestedInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUpdateManyWithoutTaskNestedInput
+  reviews?: Prisma.TaskReviewUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.TaskCommentUpdateManyWithoutTaskNestedInput
+  tagMappings?: Prisma.TaskTagMappingUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateWithoutTrainingSessionInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
+  statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
+  activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
+  timeEntries?: Prisma.TaskTimeEntryUncheckedUpdateManyWithoutTaskNestedInput
+  timePauses?: Prisma.TaskTimePauseUncheckedUpdateManyWithoutTaskNestedInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUncheckedUpdateManyWithoutTaskNestedInput
+  reviews?: Prisma.TaskReviewUncheckedUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.TaskCommentUncheckedUpdateManyWithoutTaskNestedInput
+  tagMappings?: Prisma.TaskTagMappingUncheckedUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateManyWithoutTrainingSessionInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TaskCreateManyTrainingTopicInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  sessionId?: string | null
+  placementId?: string | null
+  activityId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById: string
+  assigneeId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  departmentId: string
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TaskUpdateWithoutTrainingTopicInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  trainingActivity?: Prisma.TrainingActivityUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
+  createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+  assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
+  assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutTasksNestedInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUpdateManyWithoutTaskNestedInput
+  statusHistory?: Prisma.TaskStatusHistoryUpdateManyWithoutTaskNestedInput
+  activityLogs?: Prisma.TaskActivityLogUpdateManyWithoutTaskNestedInput
+  timeEntries?: Prisma.TaskTimeEntryUpdateManyWithoutTaskNestedInput
+  timePauses?: Prisma.TaskTimePauseUpdateManyWithoutTaskNestedInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUpdateManyWithoutTaskNestedInput
+  reviews?: Prisma.TaskReviewUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.TaskCommentUpdateManyWithoutTaskNestedInput
+  tagMappings?: Prisma.TaskTagMappingUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateWithoutTrainingTopicInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
+  statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
+  activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
+  timeEntries?: Prisma.TaskTimeEntryUncheckedUpdateManyWithoutTaskNestedInput
+  timePauses?: Prisma.TaskTimePauseUncheckedUpdateManyWithoutTaskNestedInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUncheckedUpdateManyWithoutTaskNestedInput
+  reviews?: Prisma.TaskReviewUncheckedUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.TaskCommentUncheckedUpdateManyWithoutTaskNestedInput
+  tagMappings?: Prisma.TaskTagMappingUncheckedUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateManyWithoutTrainingTopicInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TaskCreateManyTrainingActivityInput = {
+  trainingKind?: $Enums.TrainingKind | null
+  offeringId?: string | null
+  sessionId?: string | null
+  topicId?: string | null
+  placementId?: string | null
+  workType?: $Enums.ExecutionWorkType
+  projectId?: string | null
+  milestoneId?: string | null
+  id?: string
+  taskCode: string
+  title: string
+  description: string
+  priority?: $Enums.TaskPriority
+  status?: $Enums.TaskStatus
+  category?: string
+  progress?: number
+  startDate: Date | string
+  startTime?: string | null
+  dueDate?: Date | string | null
+  endTime?: string | null
+  estimatedHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById: string
+  assigneeId?: string | null
+  assignedById?: string | null
+  assignedAt?: Date | string | null
+  departmentId: string
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TaskUpdateWithoutTrainingActivityInput = {
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUpdateOneWithoutTaskNestedInput
+  trainingBatch?: Prisma.TrainingBatchUpdateOneWithoutTasksNestedInput
+  trainingSession?: Prisma.TrainingSessionUpdateOneWithoutTasksNestedInput
+  trainingTopic?: Prisma.TrainingTopicUpdateOneWithoutTasksNestedInput
+  trainingPlacement?: Prisma.TrainingPlacementUpdateOneWithoutTasksNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUpdateManyWithoutSupervisionTaskNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutTasksNestedInput
+  milestone?: Prisma.ProjectMilestoneUpdateOneWithoutTasksNestedInput
+  executionWorkLogs?: Prisma.WorkLogUpdateManyWithoutTaskNestedInput
+  createdByUser?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+  assignee?: Prisma.UserUpdateOneWithoutAssignedTasksNestedInput
+  assignedByUser?: Prisma.UserUpdateOneWithoutAssignedByTasksNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutTasksNestedInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUpdateManyWithoutTaskNestedInput
+  statusHistory?: Prisma.TaskStatusHistoryUpdateManyWithoutTaskNestedInput
+  activityLogs?: Prisma.TaskActivityLogUpdateManyWithoutTaskNestedInput
+  timeEntries?: Prisma.TaskTimeEntryUpdateManyWithoutTaskNestedInput
+  timePauses?: Prisma.TaskTimePauseUpdateManyWithoutTaskNestedInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUpdateManyWithoutTaskNestedInput
+  reviews?: Prisma.TaskReviewUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.TaskCommentUpdateManyWithoutTaskNestedInput
+  tagMappings?: Prisma.TaskTagMappingUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateWithoutTrainingActivityInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supportLink?: Prisma.SupportTaskLinkUncheckedUpdateOneWithoutTaskNestedInput
+  supervisedTrainingActivities?: Prisma.TrainingActivityUncheckedUpdateManyWithoutSupervisionTaskNestedInput
+  executionWorkLogs?: Prisma.WorkLogUncheckedUpdateManyWithoutTaskNestedInput
+  assignmentHistory?: Prisma.TaskAssignmentHistoryUncheckedUpdateManyWithoutTaskNestedInput
+  statusHistory?: Prisma.TaskStatusHistoryUncheckedUpdateManyWithoutTaskNestedInput
+  activityLogs?: Prisma.TaskActivityLogUncheckedUpdateManyWithoutTaskNestedInput
+  timeEntries?: Prisma.TaskTimeEntryUncheckedUpdateManyWithoutTaskNestedInput
+  timePauses?: Prisma.TaskTimePauseUncheckedUpdateManyWithoutTaskNestedInput
+  timeCorrectionRequests?: Prisma.TaskTimeCorrectionRequestUncheckedUpdateManyWithoutTaskNestedInput
+  reviews?: Prisma.TaskReviewUncheckedUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.TaskCommentUncheckedUpdateManyWithoutTaskNestedInput
+  tagMappings?: Prisma.TaskTagMappingUncheckedUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateManyWithoutTrainingActivityInput = {
+  trainingKind?: Prisma.NullableEnumTrainingKindFieldUpdateOperationsInput | $Enums.TrainingKind | null
+  offeringId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  placementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workType?: Prisma.EnumExecutionWorkTypeFieldUpdateOperationsInput | $Enums.ExecutionWorkType
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  milestoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  taskCode?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
+  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  startTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimatedHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  assigneeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 
 /**
  * Count Type TaskCountOutputType
  */
 
 export type TaskCountOutputType = {
+  supervisedTrainingActivities: number
+  executionWorkLogs: number
   assignmentHistory: number
   statusHistory: number
   activityLogs: number
@@ -3251,6 +6985,8 @@ export type TaskCountOutputType = {
 }
 
 export type TaskCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  supervisedTrainingActivities?: boolean | TaskCountOutputTypeCountSupervisedTrainingActivitiesArgs
+  executionWorkLogs?: boolean | TaskCountOutputTypeCountExecutionWorkLogsArgs
   assignmentHistory?: boolean | TaskCountOutputTypeCountAssignmentHistoryArgs
   statusHistory?: boolean | TaskCountOutputTypeCountStatusHistoryArgs
   activityLogs?: boolean | TaskCountOutputTypeCountActivityLogsArgs
@@ -3270,6 +7006,20 @@ export type TaskCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the TaskCountOutputType
    */
   select?: Prisma.TaskCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * TaskCountOutputType without action
+ */
+export type TaskCountOutputTypeCountSupervisedTrainingActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TrainingActivityWhereInput
+}
+
+/**
+ * TaskCountOutputType without action
+ */
+export type TaskCountOutputTypeCountExecutionWorkLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkLogWhereInput
 }
 
 /**
@@ -3337,6 +7087,16 @@ export type TaskCountOutputTypeCountTagMappingsArgs<ExtArgs extends runtime.Type
 
 
 export type TaskSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  trainingKind?: boolean
+  offeringId?: boolean
+  batchId?: boolean
+  sessionId?: boolean
+  topicId?: boolean
+  placementId?: boolean
+  activityId?: boolean
+  workType?: boolean
+  projectId?: boolean
+  milestoneId?: boolean
   id?: boolean
   taskCode?: boolean
   title?: boolean
@@ -3358,6 +7118,16 @@ export type TaskSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  supportLink?: boolean | Prisma.Task$supportLinkArgs<ExtArgs>
+  trainingBatch?: boolean | Prisma.Task$trainingBatchArgs<ExtArgs>
+  trainingSession?: boolean | Prisma.Task$trainingSessionArgs<ExtArgs>
+  trainingTopic?: boolean | Prisma.Task$trainingTopicArgs<ExtArgs>
+  trainingPlacement?: boolean | Prisma.Task$trainingPlacementArgs<ExtArgs>
+  trainingActivity?: boolean | Prisma.Task$trainingActivityArgs<ExtArgs>
+  supervisedTrainingActivities?: boolean | Prisma.Task$supervisedTrainingActivitiesArgs<ExtArgs>
+  project?: boolean | Prisma.Task$projectArgs<ExtArgs>
+  milestone?: boolean | Prisma.Task$milestoneArgs<ExtArgs>
+  executionWorkLogs?: boolean | Prisma.Task$executionWorkLogsArgs<ExtArgs>
   createdByUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignee?: boolean | Prisma.Task$assigneeArgs<ExtArgs>
   assignedByUser?: boolean | Prisma.Task$assignedByUserArgs<ExtArgs>
@@ -3377,6 +7147,16 @@ export type TaskSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 
 
 export type TaskSelectScalar = {
+  trainingKind?: boolean
+  offeringId?: boolean
+  batchId?: boolean
+  sessionId?: boolean
+  topicId?: boolean
+  placementId?: boolean
+  activityId?: boolean
+  workType?: boolean
+  projectId?: boolean
+  milestoneId?: boolean
   id?: boolean
   taskCode?: boolean
   title?: boolean
@@ -3400,8 +7180,18 @@ export type TaskSelectScalar = {
   updatedAt?: boolean
 }
 
-export type TaskOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "taskCode" | "title" | "description" | "priority" | "status" | "category" | "progress" | "startDate" | "startTime" | "dueDate" | "endTime" | "estimatedHours" | "createdById" | "assigneeId" | "assignedById" | "assignedAt" | "departmentId" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["task"]>
+export type TaskOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"trainingKind" | "offeringId" | "batchId" | "sessionId" | "topicId" | "placementId" | "activityId" | "workType" | "projectId" | "milestoneId" | "id" | "taskCode" | "title" | "description" | "priority" | "status" | "category" | "progress" | "startDate" | "startTime" | "dueDate" | "endTime" | "estimatedHours" | "createdById" | "assigneeId" | "assignedById" | "assignedAt" | "departmentId" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["task"]>
 export type TaskInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  supportLink?: boolean | Prisma.Task$supportLinkArgs<ExtArgs>
+  trainingBatch?: boolean | Prisma.Task$trainingBatchArgs<ExtArgs>
+  trainingSession?: boolean | Prisma.Task$trainingSessionArgs<ExtArgs>
+  trainingTopic?: boolean | Prisma.Task$trainingTopicArgs<ExtArgs>
+  trainingPlacement?: boolean | Prisma.Task$trainingPlacementArgs<ExtArgs>
+  trainingActivity?: boolean | Prisma.Task$trainingActivityArgs<ExtArgs>
+  supervisedTrainingActivities?: boolean | Prisma.Task$supervisedTrainingActivitiesArgs<ExtArgs>
+  project?: boolean | Prisma.Task$projectArgs<ExtArgs>
+  milestone?: boolean | Prisma.Task$milestoneArgs<ExtArgs>
+  executionWorkLogs?: boolean | Prisma.Task$executionWorkLogsArgs<ExtArgs>
   createdByUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignee?: boolean | Prisma.Task$assigneeArgs<ExtArgs>
   assignedByUser?: boolean | Prisma.Task$assignedByUserArgs<ExtArgs>
@@ -3421,6 +7211,16 @@ export type TaskInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type $TaskPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Task"
   objects: {
+    supportLink: Prisma.$SupportTaskLinkPayload<ExtArgs> | null
+    trainingBatch: Prisma.$TrainingBatchPayload<ExtArgs> | null
+    trainingSession: Prisma.$TrainingSessionPayload<ExtArgs> | null
+    trainingTopic: Prisma.$TrainingTopicPayload<ExtArgs> | null
+    trainingPlacement: Prisma.$TrainingPlacementPayload<ExtArgs> | null
+    trainingActivity: Prisma.$TrainingActivityPayload<ExtArgs> | null
+    supervisedTrainingActivities: Prisma.$TrainingActivityPayload<ExtArgs>[]
+    project: Prisma.$ProjectPayload<ExtArgs> | null
+    milestone: Prisma.$ProjectMilestonePayload<ExtArgs> | null
+    executionWorkLogs: Prisma.$WorkLogPayload<ExtArgs>[]
     createdByUser: Prisma.$UserPayload<ExtArgs>
     assignee: Prisma.$UserPayload<ExtArgs> | null
     assignedByUser: Prisma.$UserPayload<ExtArgs> | null
@@ -3436,6 +7236,16 @@ export type $TaskPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     tagMappings: Prisma.$TaskTagMappingPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    trainingKind: $Enums.TrainingKind | null
+    offeringId: string | null
+    batchId: string | null
+    sessionId: string | null
+    topicId: string | null
+    placementId: string | null
+    activityId: string | null
+    workType: $Enums.ExecutionWorkType
+    projectId: string | null
+    milestoneId: string | null
     id: string
     taskCode: string
     title: string
@@ -3540,8 +7350,8 @@ export interface TaskDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
    * // Get first 10 Tasks
    * const tasks = await prisma.task.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const taskWithIdOnly = await prisma.task.findMany({ select: { id: true } })
+   * // Only select the `offeringId`
+   * const taskWithOfferingIdOnly = await prisma.task.findMany({ select: { offeringId: true } })
    * 
    */
   findMany<T extends TaskFindManyArgs>(args?: Prisma.SelectSubset<T, TaskFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -3797,6 +7607,16 @@ readonly fields: TaskFieldRefs;
  */
 export interface Prisma__TaskClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  supportLink<T extends Prisma.Task$supportLinkArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$supportLinkArgs<ExtArgs>>): Prisma.Prisma__SupportTaskLinkClient<runtime.Types.Result.GetResult<Prisma.$SupportTaskLinkPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  trainingBatch<T extends Prisma.Task$trainingBatchArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$trainingBatchArgs<ExtArgs>>): Prisma.Prisma__TrainingBatchClient<runtime.Types.Result.GetResult<Prisma.$TrainingBatchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  trainingSession<T extends Prisma.Task$trainingSessionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$trainingSessionArgs<ExtArgs>>): Prisma.Prisma__TrainingSessionClient<runtime.Types.Result.GetResult<Prisma.$TrainingSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  trainingTopic<T extends Prisma.Task$trainingTopicArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$trainingTopicArgs<ExtArgs>>): Prisma.Prisma__TrainingTopicClient<runtime.Types.Result.GetResult<Prisma.$TrainingTopicPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  trainingPlacement<T extends Prisma.Task$trainingPlacementArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$trainingPlacementArgs<ExtArgs>>): Prisma.Prisma__TrainingPlacementClient<runtime.Types.Result.GetResult<Prisma.$TrainingPlacementPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  trainingActivity<T extends Prisma.Task$trainingActivityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$trainingActivityArgs<ExtArgs>>): Prisma.Prisma__TrainingActivityClient<runtime.Types.Result.GetResult<Prisma.$TrainingActivityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  supervisedTrainingActivities<T extends Prisma.Task$supervisedTrainingActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$supervisedTrainingActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrainingActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  project<T extends Prisma.Task$projectArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$projectArgs<ExtArgs>>): Prisma.Prisma__ProjectClient<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  milestone<T extends Prisma.Task$milestoneArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$milestoneArgs<ExtArgs>>): Prisma.Prisma__ProjectMilestoneClient<runtime.Types.Result.GetResult<Prisma.$ProjectMilestonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  executionWorkLogs<T extends Prisma.Task$executionWorkLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$executionWorkLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdByUser<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   assignee<T extends Prisma.Task$assigneeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$assigneeArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   assignedByUser<T extends Prisma.Task$assignedByUserArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$assignedByUserArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -3839,6 +7659,16 @@ export interface Prisma__TaskClient<T, Null = never, ExtArgs extends runtime.Typ
  * Fields of the Task model
  */
 export interface TaskFieldRefs {
+  readonly trainingKind: Prisma.FieldRef<"Task", 'TrainingKind'>
+  readonly offeringId: Prisma.FieldRef<"Task", 'String'>
+  readonly batchId: Prisma.FieldRef<"Task", 'String'>
+  readonly sessionId: Prisma.FieldRef<"Task", 'String'>
+  readonly topicId: Prisma.FieldRef<"Task", 'String'>
+  readonly placementId: Prisma.FieldRef<"Task", 'String'>
+  readonly activityId: Prisma.FieldRef<"Task", 'String'>
+  readonly workType: Prisma.FieldRef<"Task", 'ExecutionWorkType'>
+  readonly projectId: Prisma.FieldRef<"Task", 'String'>
+  readonly milestoneId: Prisma.FieldRef<"Task", 'String'>
   readonly id: Prisma.FieldRef<"Task", 'String'>
   readonly taskCode: Prisma.FieldRef<"Task", 'String'>
   readonly title: Prisma.FieldRef<"Task", 'String'>
@@ -4205,6 +8035,206 @@ export type TaskDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Tasks to delete.
    */
   limit?: number
+}
+
+/**
+ * Task.supportLink
+ */
+export type Task$supportLinkArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SupportTaskLink
+   */
+  select?: Prisma.SupportTaskLinkSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SupportTaskLink
+   */
+  omit?: Prisma.SupportTaskLinkOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupportTaskLinkInclude<ExtArgs> | null
+  where?: Prisma.SupportTaskLinkWhereInput
+}
+
+/**
+ * Task.trainingBatch
+ */
+export type Task$trainingBatchArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TrainingBatch
+   */
+  select?: Prisma.TrainingBatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TrainingBatch
+   */
+  omit?: Prisma.TrainingBatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrainingBatchInclude<ExtArgs> | null
+  where?: Prisma.TrainingBatchWhereInput
+}
+
+/**
+ * Task.trainingSession
+ */
+export type Task$trainingSessionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TrainingSession
+   */
+  select?: Prisma.TrainingSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TrainingSession
+   */
+  omit?: Prisma.TrainingSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrainingSessionInclude<ExtArgs> | null
+  where?: Prisma.TrainingSessionWhereInput
+}
+
+/**
+ * Task.trainingTopic
+ */
+export type Task$trainingTopicArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TrainingTopic
+   */
+  select?: Prisma.TrainingTopicSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TrainingTopic
+   */
+  omit?: Prisma.TrainingTopicOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrainingTopicInclude<ExtArgs> | null
+  where?: Prisma.TrainingTopicWhereInput
+}
+
+/**
+ * Task.trainingPlacement
+ */
+export type Task$trainingPlacementArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TrainingPlacement
+   */
+  select?: Prisma.TrainingPlacementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TrainingPlacement
+   */
+  omit?: Prisma.TrainingPlacementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrainingPlacementInclude<ExtArgs> | null
+  where?: Prisma.TrainingPlacementWhereInput
+}
+
+/**
+ * Task.trainingActivity
+ */
+export type Task$trainingActivityArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TrainingActivity
+   */
+  select?: Prisma.TrainingActivitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TrainingActivity
+   */
+  omit?: Prisma.TrainingActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrainingActivityInclude<ExtArgs> | null
+  where?: Prisma.TrainingActivityWhereInput
+}
+
+/**
+ * Task.supervisedTrainingActivities
+ */
+export type Task$supervisedTrainingActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TrainingActivity
+   */
+  select?: Prisma.TrainingActivitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TrainingActivity
+   */
+  omit?: Prisma.TrainingActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrainingActivityInclude<ExtArgs> | null
+  where?: Prisma.TrainingActivityWhereInput
+  orderBy?: Prisma.TrainingActivityOrderByWithRelationInput | Prisma.TrainingActivityOrderByWithRelationInput[]
+  cursor?: Prisma.TrainingActivityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TrainingActivityScalarFieldEnum | Prisma.TrainingActivityScalarFieldEnum[]
+}
+
+/**
+ * Task.project
+ */
+export type Task$projectArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Project
+   */
+  select?: Prisma.ProjectSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Project
+   */
+  omit?: Prisma.ProjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
+  where?: Prisma.ProjectWhereInput
+}
+
+/**
+ * Task.milestone
+ */
+export type Task$milestoneArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectMilestone
+   */
+  select?: Prisma.ProjectMilestoneSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectMilestone
+   */
+  omit?: Prisma.ProjectMilestoneOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectMilestoneInclude<ExtArgs> | null
+  where?: Prisma.ProjectMilestoneWhereInput
+}
+
+/**
+ * Task.executionWorkLogs
+ */
+export type Task$executionWorkLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkLog
+   */
+  select?: Prisma.WorkLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkLog
+   */
+  omit?: Prisma.WorkLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkLogInclude<ExtArgs> | null
+  where?: Prisma.WorkLogWhereInput
+  orderBy?: Prisma.WorkLogOrderByWithRelationInput | Prisma.WorkLogOrderByWithRelationInput[]
+  cursor?: Prisma.WorkLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkLogScalarFieldEnum | Prisma.WorkLogScalarFieldEnum[]
 }
 
 /**

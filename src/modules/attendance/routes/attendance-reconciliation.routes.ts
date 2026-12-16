@@ -1,0 +1,17 @@
+export const attendanceReconciliationRoutes = {
+  prefix: "attendance",
+  triggerReconciliationPath: "reconciliation/run",
+  triggerReconciliationPermission: "attendance.reconcile",
+  listRunsPath: "reconciliation/runs",
+  listRunsPermission: "attendance.reconcile",
+  getRunDetailsPath: "reconciliation/runs/:id",
+  getRunDetailsPermission: "attendance.reconcile",
+  getReconciliationStatusPath: "reconciliation/status",
+  getReconciliationStatusPermission: "attendance.view",
+  listAnomaliesPath: "anomalies",
+  listAnomaliesPermission: "attendance.view_anomalies",
+  getAnomalyDetailsPath: "anomalies/:recordId",
+  getAnomalyDetailsPermission: "attendance.view_anomalies",
+  resolveAnomalyPath: "anomalies/:recordId/resolve",
+  resolveAnomalyPermission: "attendance.resolve_incident",
+} as const;

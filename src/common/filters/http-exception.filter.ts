@@ -4,10 +4,39 @@ import {
   ArgumentsHost,
   HttpException,
   HttpStatus,
-  Logger,
+
 } from '@nestjs/common';
+import { correlationId as requestCorrelationId, recordDatabaseFailure } from '../config/request-logging.config';
 import { Response, Request } from 'express';
 import { ApiResponse } from '../interfaces/api-response.interface';
+import { Prisma } from '../../generated/prisma/client';
+
+const unavailableDatabaseCodes = new Set(['P1001', 'P1017', 'P2024', 'P2037']);
+const transactionStartTimeout = 'Transaction API error: Unable to start a transaction in the given time.';
+
+function isDatabaseUnavailable(error: unknown): boolean {
+  if (error instanceof Prisma.PrismaClientInitializationError) {
+    return unavailableDatabaseCodes.has(error.errorCode ?? '');
+  }
+  if (!(error instanceof Prisma.PrismaClientKnownRequestError)) return false;
+  return unavailableDatabaseCodes.has(error.code) ||
+    (error.code === 'P2028' && error.message === transactionStartTimeout);
+}
+
+const SENSITIVE_PATTERN = /(mysql|postgres|postgresql|mariadb|redis|amqp|smtp|smtps|https?):\/\/[^/\s:@]+:[^@\s]+@/gi;
+const BEARER_PATTERN = /\bBearer\s+[A-Za-z0-9._~+/-]+=*/gi;
+const LONG_TOKEN_PATTERN = /\b(?=[A-Za-z0-9_-]*[A-Za-z])(?=[A-Za-z0-9_-]*[0-9])[A-Za-z0-9_-]{32,}\b/g;
+const SECRET_KV_PATTERN = /\b(password|passcode|secret|token|authorization|cookie|api[-_]?key)\s*[:=]\s*\S+/gi;
+
+function redactSensitiveText(msg: string): string {
+  if (!msg || typeof msg !== 'string') return msg;
+  return msg
+    .replace(SENSITIVE_PATTERN, '$1://[redacted]:[redacted]@')
+    .replace(BEARER_PATTERN, 'Bearer [redacted]')
+    .replace(SECRET_KV_PATTERN, '$1=[redacted]')
+    .replace(/\bcm[a-z0-9]{20,30}\b/gi, 'specified record')
+    .replace(LONG_TOKEN_PATTERN, '[redacted]');
+}
 
 /**
  * Sanitizes technical database identifiers (CUIDs, UUIDs) and formats friendly messages for non-technical users.
@@ -34,14 +63,33 @@ function humanizeErrorMessage(msg: string): string {
   return cleaned;
 }
 
+function legacyTimerConflict(exception: unknown, request: Request): string | undefined {
+  if (request.method !== 'POST' || !/^\/api\/tasks\/[^/]+\/timer\/(?:play|resume)\/?$/i.test(request.path)) return;
+  const error = exception as {
+    code?: string;
+    meta?: { modelName?: string; driverAdapterError?: { cause?: {
+      code?: number; state?: string; originalMessage?: string;
+    } } };
+  } | undefined;
+  const cause = error?.meta?.driverAdapterError?.cause;
+  if (error?.code !== 'P2039' || error.meta?.modelName !== 'TaskTimeEntry' ||
+      cause?.code !== 1644 || cause.state !== '45000') return;
+  const message = cause.originalMessage;
+  if (message === 'A shared Work Log timer is already running' ||
+      message === 'Use the shared Work Log timer for Development Tasks' ||
+      message === 'Training work requires the shared timer') return message;
+}
+
 @Catch()
 export class HttpExceptionFilter implements ExceptionFilter {
-  private readonly logger = new Logger(HttpExceptionFilter.name);
 
   catch(exception: unknown, host: ArgumentsHost) {
     const ctx = host.switchToHttp();
     const response = ctx.getResponse<Response>();
     const request = ctx.getRequest<Request>();
+
+    const timerConflict = legacyTimerConflict(exception, request);
+    const databaseUnavailable = isDatabaseUnavailable(exception);
 
     let status = HttpStatus.INTERNAL_SERVER_ERROR;
     let message = 'An unexpected error occurred. Please try again later.';
@@ -72,6 +120,15 @@ export class HttpExceptionFilter implements ExceptionFilter {
           message = humanizeErrorMessage(String(rawMsg));
         }
       }
+    } else if (timerConflict) {
+      status = HttpStatus.CONFLICT;
+      message = timerConflict;
+    } else if (databaseUnavailable) {
+      const code = exception instanceof Prisma.PrismaClientInitializationError
+        ? exception.errorCode : (exception as Prisma.PrismaClientKnownRequestError).code;
+      recordDatabaseFailure(request, code);
+      status = HttpStatus.SERVICE_UNAVAILABLE;
+      message = 'Service unavailable.';
     } else if ((exception as any)?.name === 'MulterError') {
       const multerErr = exception as any;
       if (multerErr.code === 'LIMIT_FILE_SIZE') {
@@ -86,6 +143,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
       (exception as any)?.code?.startsWith?.('P')
     ) {
       const prismaErr = exception as any;
+      recordDatabaseFailure(request, prismaErr.code);
       if (prismaErr.code === 'P2002') {
         status = HttpStatus.CONFLICT;
         const target = Array.isArray(prismaErr.meta?.target)
@@ -100,6 +158,8 @@ export class HttpExceptionFilter implements ExceptionFilter {
         status = HttpStatus.NOT_FOUND;
         message =
           'The requested item could not be found or has already been removed.';
+      } else if (prismaErr.code === 'P2028') {
+        message = 'An internal system error occurred.';
       } else {
         status = HttpStatus.BAD_REQUEST;
         message =
@@ -110,18 +170,30 @@ export class HttpExceptionFilter implements ExceptionFilter {
       message = 'An internal system error occurred. Please contact technical support if this continues.';
     }
 
-    // Log detailed diagnostics for engineering
-    const errorDetails = errors.length > 0 ? JSON.stringify(errors) : message;
-    if (status >= 500) {
-      this.logger.error(
-        `[${request.method}] ${request.url} - Status ${status} - ${message}`,
-        exception instanceof Error ? exception.stack : String(exception),
-      );
-    } else {
-      this.logger.error(
-        `[${request.method}] ${request.url} - Status ${status} - ${errorDetails}`,
-      );
+    const path = request.url.split('?')[0];
+    const confidential = /^\/api\/(?:public\/documents|commercial-documents|document-templates|proposals|quotations|billing|payments|payments-ops|public\/payments|support|public\/support|notifications|notification-admin)(?:\/|$)/i.test(path);
+    const privateTraining = /^\/api\/training\/batches\/[^/]+\/enrollments\/[^/]+\/(?:commercial|stipends?|stipend-policy)(?:\/|$)/i.test(path);
+    const correlationId = requestCorrelationId(request);
+    if (confidential || privateTraining) {
+      response.set({ 'Cache-Control': 'no-store, private', 'X-Correlation-Id': correlationId });
+      if ((exception as any)?.code === 'P2002') {
+        message = 'A duplicate entry conflict occurred.';
+      } else if (status >= 500 && !databaseUnavailable) {
+        message = `An internal error occurred while processing the request. Reference: ${correlationId}`;
+      } else {
+        message = redactSensitiveText(message);
+      }
+      errors = errors.map((e: any) => (typeof e === 'string' ? redactSensitiveText(e) : e));
     }
+    if (/^\/api\/public\/(?:documents|payments|support)(?:\/|$)/i.test(path)) {
+      response.set({
+        'Cache-Control': 'no-store, private',
+        'Referrer-Policy': 'no-referrer',
+        'X-Robots-Tag': 'noindex, nofollow, noarchive',
+        'X-Content-Type-Options': 'nosniff',
+      });
+    }
+
 
     const payload: ApiResponse = {
       success: false,

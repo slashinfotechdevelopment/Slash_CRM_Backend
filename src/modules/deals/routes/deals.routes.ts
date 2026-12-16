@@ -1,0 +1,18 @@
+export const dealsRoutes = {
+  prefix: "deals",
+  archivedPath: "archived",
+  departmentsPath: "lookups/departments",
+  employeesPath: "lookups/employees",
+  previewPath: "preview",
+  detailPath: ":id",
+  updatePath: ":id",
+  assignPath: ":id/assignment",
+  pricePath: ":id/pricing",
+  confirmPath: ":id/confirm",
+  completePath: ":id/complete",
+  cancelPath: ":id/cancel",
+  archivePath: ":id",
+  restorePath: ":id/restore",
+  activityPath: ":id/activities",
+  auditPath: ":id/audit",
+} as const;

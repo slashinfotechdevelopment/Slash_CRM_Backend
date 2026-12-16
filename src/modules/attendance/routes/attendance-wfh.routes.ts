@@ -1,0 +1,15 @@
+export const attendanceWfhRoutes = {
+  prefix: "attendance/wfh",
+  createRequestPermission: "attendance.request_wfh",
+  getMyRequestsPath: "my-requests",
+  getMyRequestsPermission: "attendance.request_wfh",
+  getScopedRequestsPermission: "attendance.view_wfh",
+  approveRequestPath: ":id/approve",
+  approveRequestPath2: ":id/approve",
+  approveRequestPermission: "attendance.approve_wfh",
+  rejectRequestPath: ":id/reject",
+  rejectRequestPath2: ":id/reject",
+  rejectRequestPermission: "attendance.approve_wfh",
+  cancelRequestPath: ":id/cancel",
+  cancelRequestPermission: "attendance.request_wfh",
+} as const;

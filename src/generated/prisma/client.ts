@@ -29,8 +29,8 @@ export * from "./enums.js"
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more UserTypes
- * const userTypes = await prisma.userType.findMany()
+ * // Fetch zero or more OrganizationProfiles
+ * const organizationProfiles = await prisma.organizationProfile.findMany()
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -39,6 +39,76 @@ export const PrismaClient = $Class.getPrismaClientClass()
 export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts extends Prisma.PrismaClientOptions["omit"] = Prisma.PrismaClientOptions["omit"], ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = $Class.PrismaClient<LogOpts, OmitOpts, ExtArgs>
 export { Prisma }
 
+/**
+ * Model OrganizationProfile
+ * 
+ */
+export type OrganizationProfile = Prisma.OrganizationProfileModel
+/**
+ * Model OrganizationAddress
+ * 
+ */
+export type OrganizationAddress = Prisma.OrganizationAddressModel
+/**
+ * Model OrganizationContact
+ * 
+ */
+export type OrganizationContact = Prisma.OrganizationContactModel
+/**
+ * Model OrganizationGeneralSettings
+ * 
+ */
+export type OrganizationGeneralSettings = Prisma.OrganizationGeneralSettingsModel
+/**
+ * Model OrganizationFinanceSettings
+ * 
+ */
+export type OrganizationFinanceSettings = Prisma.OrganizationFinanceSettingsModel
+/**
+ * Model OrganizationBankAccount
+ * 
+ */
+export type OrganizationBankAccount = Prisma.OrganizationBankAccountModel
+/**
+ * Model PaymentMethod
+ * 
+ */
+export type PaymentMethod = Prisma.PaymentMethodModel
+/**
+ * Model PaymentTerms
+ * 
+ */
+export type PaymentTerms = Prisma.PaymentTermsModel
+/**
+ * Model OrganizationTaxCode
+ * 
+ */
+export type OrganizationTaxCode = Prisma.OrganizationTaxCodeModel
+/**
+ * Model OrganizationTaxVersion
+ * 
+ */
+export type OrganizationTaxVersion = Prisma.OrganizationTaxVersionModel
+/**
+ * Model OrganizationBrandAsset
+ * 
+ */
+export type OrganizationBrandAsset = Prisma.OrganizationBrandAssetModel
+/**
+ * Model OrganizationDocumentNumbering
+ * 
+ */
+export type OrganizationDocumentNumbering = Prisma.OrganizationDocumentNumberingModel
+/**
+ * Model OrganizationDocumentPreference
+ * 
+ */
+export type OrganizationDocumentPreference = Prisma.OrganizationDocumentPreferenceModel
+/**
+ * Model OrganizationDocumentNumber
+ * 
+ */
+export type OrganizationDocumentNumber = Prisma.OrganizationDocumentNumberModel
 /**
  * Model UserType
  * 
@@ -105,10 +175,10 @@ export type UserDepartment = Prisma.UserDepartmentModel
  */
 export type EmployeeProfile = Prisma.EmployeeProfileModel
 /**
- * Model ClientProfile
+ * Model LegacyClientProfileArchive
  * 
  */
-export type ClientProfile = Prisma.ClientProfileModel
+export type LegacyClientProfileArchive = Prisma.LegacyClientProfileArchiveModel
 /**
  * Model Media
  * 
@@ -314,3 +384,643 @@ export type Holiday = Prisma.HolidayModel
  * 
  */
 export type WeeklyOffPolicy = Prisma.WeeklyOffPolicyModel
+/**
+ * Model Client
+ * 
+ */
+export type Client = Prisma.ClientModel
+/**
+ * Model ClientContact
+ * 
+ */
+export type ClientContact = Prisma.ClientContactModel
+/**
+ * Model ClientAddress
+ * 
+ */
+export type ClientAddress = Prisma.ClientAddressModel
+/**
+ * Model ClientAssignment
+ * 
+ */
+export type ClientAssignment = Prisma.ClientAssignmentModel
+/**
+ * Model BusinessCodeSequence
+ * 
+ */
+export type BusinessCodeSequence = Prisma.BusinessCodeSequenceModel
+/**
+ * Model ServiceCategory
+ * 
+ */
+export type ServiceCategory = Prisma.ServiceCategoryModel
+/**
+ * Model TechnologyCategory
+ * 
+ */
+export type TechnologyCategory = Prisma.TechnologyCategoryModel
+/**
+ * Model ServiceOffering
+ * 
+ */
+export type ServiceOffering = Prisma.ServiceOfferingModel
+/**
+ * Model OfferingEmployee
+ * 
+ */
+export type OfferingEmployee = Prisma.OfferingEmployeeModel
+/**
+ * Model OfferingTechnology
+ * 
+ */
+export type OfferingTechnology = Prisma.OfferingTechnologyModel
+/**
+ * Model CourseDetail
+ * 
+ */
+export type CourseDetail = Prisma.CourseDetailModel
+/**
+ * Model OfferingPlan
+ * 
+ */
+export type OfferingPlan = Prisma.OfferingPlanModel
+/**
+ * Model CourseSyllabusModule
+ * 
+ */
+export type CourseSyllabusModule = Prisma.CourseSyllabusModuleModel
+/**
+ * Model CourseSyllabusTopic
+ * 
+ */
+export type CourseSyllabusTopic = Prisma.CourseSyllabusTopicModel
+/**
+ * Model Deal
+ * 
+ */
+export type Deal = Prisma.DealModel
+/**
+ * Model InternshipDetail
+ * 
+ */
+export type InternshipDetail = Prisma.InternshipDetailModel
+/**
+ * Model CatalogMediaAttachment
+ * 
+ */
+export type CatalogMediaAttachment = Prisma.CatalogMediaAttachmentModel
+/**
+ * Model Quotation
+ * 
+ */
+export type Quotation = Prisma.QuotationModel
+/**
+ * Model QuotationRevision
+ * 
+ */
+export type QuotationRevision = Prisma.QuotationRevisionModel
+/**
+ * Model QuotationItem
+ * 
+ */
+export type QuotationItem = Prisma.QuotationItemModel
+/**
+ * Model QuotationCost
+ * 
+ */
+export type QuotationCost = Prisma.QuotationCostModel
+/**
+ * Model QuotationApprovalRule
+ * 
+ */
+export type QuotationApprovalRule = Prisma.QuotationApprovalRuleModel
+/**
+ * Model QuotationApproval
+ * 
+ */
+export type QuotationApproval = Prisma.QuotationApprovalModel
+/**
+ * Model QuotationActivity
+ * 
+ */
+export type QuotationActivity = Prisma.QuotationActivityModel
+/**
+ * Model DocumentTemplate
+ * 
+ */
+export type DocumentTemplate = Prisma.DocumentTemplateModel
+/**
+ * Model DocumentTemplateVersion
+ * 
+ */
+export type DocumentTemplateVersion = Prisma.DocumentTemplateVersionModel
+/**
+ * Model DocumentTemplateDefault
+ * 
+ */
+export type DocumentTemplateDefault = Prisma.DocumentTemplateDefaultModel
+/**
+ * Model Proposal
+ * 
+ */
+export type Proposal = Prisma.ProposalModel
+/**
+ * Model ProposalRevision
+ * 
+ */
+export type ProposalRevision = Prisma.ProposalRevisionModel
+/**
+ * Model CommercialDocument
+ * 
+ */
+export type CommercialDocument = Prisma.CommercialDocumentModel
+/**
+ * Model CommercialLink
+ * 
+ */
+export type CommercialLink = Prisma.CommercialLinkModel
+/**
+ * Model CustomerResponse
+ * 
+ */
+export type CustomerResponse = Prisma.CustomerResponseModel
+/**
+ * Model QuotationSelectionRequest
+ * 
+ */
+export type QuotationSelectionRequest = Prisma.QuotationSelectionRequestModel
+/**
+ * Model QuotationAcceptance
+ * 
+ */
+export type QuotationAcceptance = Prisma.QuotationAcceptanceModel
+/**
+ * Model CommercialAttachment
+ * 
+ */
+export type CommercialAttachment = Prisma.CommercialAttachmentModel
+/**
+ * Model Project
+ * 
+ */
+export type Project = Prisma.ProjectModel
+/**
+ * Model ProjectAllocation
+ * 
+ */
+export type ProjectAllocation = Prisma.ProjectAllocationModel
+/**
+ * Model ProjectMember
+ * 
+ */
+export type ProjectMember = Prisma.ProjectMemberModel
+/**
+ * Model ProjectMilestone
+ * 
+ */
+export type ProjectMilestone = Prisma.ProjectMilestoneModel
+/**
+ * Model ProjectDependency
+ * 
+ */
+export type ProjectDependency = Prisma.ProjectDependencyModel
+/**
+ * Model MilestoneDependency
+ * 
+ */
+export type MilestoneDependency = Prisma.MilestoneDependencyModel
+/**
+ * Model ProjectDeliverable
+ * 
+ */
+export type ProjectDeliverable = Prisma.ProjectDeliverableModel
+/**
+ * Model ProjectDeliverableRevision
+ * 
+ */
+export type ProjectDeliverableRevision = Prisma.ProjectDeliverableRevisionModel
+/**
+ * Model ProjectDocument
+ * 
+ */
+export type ProjectDocument = Prisma.ProjectDocumentModel
+/**
+ * Model WorkLog
+ * 
+ */
+export type WorkLog = Prisma.WorkLogModel
+/**
+ * Model WorkInterval
+ * 
+ */
+export type WorkInterval = Prisma.WorkIntervalModel
+/**
+ * Model EmployeeCostRate
+ * 
+ */
+export type EmployeeCostRate = Prisma.EmployeeCostRateModel
+/**
+ * Model ProjectExpense
+ * 
+ */
+export type ProjectExpense = Prisma.ProjectExpenseModel
+/**
+ * Model ChangeOrder
+ * 
+ */
+export type ChangeOrder = Prisma.ChangeOrderModel
+/**
+ * Model ChangeOrderRevision
+ * 
+ */
+export type ChangeOrderRevision = Prisma.ChangeOrderRevisionModel
+/**
+ * Model ChangeOrderAcceptance
+ * 
+ */
+export type ChangeOrderAcceptance = Prisma.ChangeOrderAcceptanceModel
+/**
+ * Model CommercialCommunication
+ * 
+ */
+export type CommercialCommunication = Prisma.CommercialCommunicationModel
+/**
+ * Model TrainingBatch
+ * 
+ */
+export type TrainingBatch = Prisma.TrainingBatchModel
+/**
+ * Model TrainingTrainer
+ * 
+ */
+export type TrainingTrainer = Prisma.TrainingTrainerModel
+/**
+ * Model TrainingParticipant
+ * 
+ */
+export type TrainingParticipant = Prisma.TrainingParticipantModel
+/**
+ * Model TrainingEnrollment
+ * 
+ */
+export type TrainingEnrollment = Prisma.TrainingEnrollmentModel
+/**
+ * Model TrainingPlacement
+ * 
+ */
+export type TrainingPlacement = Prisma.TrainingPlacementModel
+/**
+ * Model TrainingEnrollmentChange
+ * 
+ */
+export type TrainingEnrollmentChange = Prisma.TrainingEnrollmentChangeModel
+/**
+ * Model TrainingRule
+ * 
+ */
+export type TrainingRule = Prisma.TrainingRuleModel
+/**
+ * Model TrainingSession
+ * 
+ */
+export type TrainingSession = Prisma.TrainingSessionModel
+/**
+ * Model TrainingSessionTrainer
+ * 
+ */
+export type TrainingSessionTrainer = Prisma.TrainingSessionTrainerModel
+/**
+ * Model TrainingAttendance
+ * 
+ */
+export type TrainingAttendance = Prisma.TrainingAttendanceModel
+/**
+ * Model TrainingTopic
+ * 
+ */
+export type TrainingTopic = Prisma.TrainingTopicModel
+/**
+ * Model TrainingActivity
+ * 
+ */
+export type TrainingActivity = Prisma.TrainingActivityModel
+/**
+ * Model TrainingSubmission
+ * 
+ */
+export type TrainingSubmission = Prisma.TrainingSubmissionModel
+/**
+ * Model TrainingAssessment
+ * 
+ */
+export type TrainingAssessment = Prisma.TrainingAssessmentModel
+/**
+ * Model TrainingEvaluation
+ * 
+ */
+export type TrainingEvaluation = Prisma.TrainingEvaluationModel
+/**
+ * Model TrainingStipendPolicy
+ * 
+ */
+export type TrainingStipendPolicy = Prisma.TrainingStipendPolicyModel
+/**
+ * Model TrainingStipend
+ * 
+ */
+export type TrainingStipend = Prisma.TrainingStipendModel
+/**
+ * Model TrainingStipendAdjustment
+ * 
+ */
+export type TrainingStipendAdjustment = Prisma.TrainingStipendAdjustmentModel
+/**
+ * Model TrainingDocument
+ * 
+ */
+export type TrainingDocument = Prisma.TrainingDocumentModel
+/**
+ * Model TrainingScheduleLock
+ * 
+ */
+export type TrainingScheduleLock = Prisma.TrainingScheduleLockModel
+/**
+ * Model BillingMutex
+ * 
+ */
+export type BillingMutex = Prisma.BillingMutexModel
+/**
+ * Model BillingAgreement
+ * 
+ */
+export type BillingAgreement = Prisma.BillingAgreementModel
+/**
+ * Model BillingAgreementLine
+ * 
+ */
+export type BillingAgreementLine = Prisma.BillingAgreementLineModel
+/**
+ * Model BillingInvoice
+ * 
+ */
+export type BillingInvoice = Prisma.BillingInvoiceModel
+/**
+ * Model BillingClaim
+ * 
+ */
+export type BillingClaim = Prisma.BillingClaimModel
+/**
+ * Model BillingReview
+ * 
+ */
+export type BillingReview = Prisma.BillingReviewModel
+/**
+ * Model BillingSchedule
+ * 
+ */
+export type BillingSchedule = Prisma.BillingScheduleModel
+/**
+ * Model BillingOccurrence
+ * 
+ */
+export type BillingOccurrence = Prisma.BillingOccurrenceModel
+/**
+ * Model BillingPdf
+ * 
+ */
+export type BillingPdf = Prisma.BillingPdfModel
+/**
+ * Model BillingShare
+ * 
+ */
+export type BillingShare = Prisma.BillingShareModel
+/**
+ * Model BillingWorkApproval
+ * 
+ */
+export type BillingWorkApproval = Prisma.BillingWorkApprovalModel
+/**
+ * Model BillingWorkUse
+ * 
+ */
+export type BillingWorkUse = Prisma.BillingWorkUseModel
+/**
+ * Model BillingPolicy
+ * 
+ */
+export type BillingPolicy = Prisma.BillingPolicyModel
+/**
+ * Model PaymentMutex
+ * 
+ */
+export type PaymentMutex = Prisma.PaymentMutexModel
+/**
+ * Model PaymentPolicy
+ * 
+ */
+export type PaymentPolicy = Prisma.PaymentPolicyModel
+/**
+ * Model FinancialPeriod
+ * 
+ */
+export type FinancialPeriod = Prisma.FinancialPeriodModel
+/**
+ * Model PaymentRecord
+ * 
+ */
+export type PaymentRecord = Prisma.PaymentRecordModel
+/**
+ * Model PaymentReview
+ * 
+ */
+export type PaymentReview = Prisma.PaymentReviewModel
+/**
+ * Model PaymentAllocation
+ * 
+ */
+export type PaymentAllocation = Prisma.PaymentAllocationModel
+/**
+ * Model PaymentReceipt
+ * 
+ */
+export type PaymentReceipt = Prisma.PaymentReceiptModel
+/**
+ * Model ReceiptPdf
+ * 
+ */
+export type ReceiptPdf = Prisma.ReceiptPdfModel
+/**
+ * Model ReceiptShare
+ * 
+ */
+export type ReceiptShare = Prisma.ReceiptShareModel
+/**
+ * Model PaymentRefund
+ * 
+ */
+export type PaymentRefund = Prisma.PaymentRefundModel
+/**
+ * Model PaymentReversal
+ * 
+ */
+export type PaymentReversal = Prisma.PaymentReversalModel
+/**
+ * Model PaymentDispute
+ * 
+ */
+export type PaymentDispute = Prisma.PaymentDisputeModel
+/**
+ * Model PaymentGatewayIntent
+ * 
+ */
+export type PaymentGatewayIntent = Prisma.PaymentGatewayIntentModel
+/**
+ * Model PaymentGatewayAttempt
+ * 
+ */
+export type PaymentGatewayAttempt = Prisma.PaymentGatewayAttemptModel
+/**
+ * Model PaymentGatewayEvent
+ * 
+ */
+export type PaymentGatewayEvent = Prisma.PaymentGatewayEventModel
+/**
+ * Model BankStatementImport
+ * 
+ */
+export type BankStatementImport = Prisma.BankStatementImportModel
+/**
+ * Model BankStatementLine
+ * 
+ */
+export type BankStatementLine = Prisma.BankStatementLineModel
+/**
+ * Model BankReconciliationMatch
+ * 
+ */
+export type BankReconciliationMatch = Prisma.BankReconciliationMatchModel
+/**
+ * Model StipendDisbursement
+ * 
+ */
+export type StipendDisbursement = Prisma.StipendDisbursementModel
+/**
+ * Model PaymentReminder
+ * 
+ */
+export type PaymentReminder = Prisma.PaymentReminderModel
+/**
+ * Model OperationalPaymentOverride
+ * 
+ */
+export type OperationalPaymentOverride = Prisma.OperationalPaymentOverrideModel
+/**
+ * Model SupportCategory
+ * 
+ */
+export type SupportCategory = Prisma.SupportCategoryModel
+/**
+ * Model SupportPriority
+ * 
+ */
+export type SupportPriority = Prisma.SupportPriorityModel
+/**
+ * Model SupportStatusDisplay
+ * 
+ */
+export type SupportStatusDisplay = Prisma.SupportStatusDisplayModel
+/**
+ * Model SupportPolicy
+ * 
+ */
+export type SupportPolicy = Prisma.SupportPolicyModel
+/**
+ * Model SupportTicket
+ * 
+ */
+export type SupportTicket = Prisma.SupportTicketModel
+/**
+ * Model SupportEvent
+ * 
+ */
+export type SupportEvent = Prisma.SupportEventModel
+/**
+ * Model SupportMessage
+ * 
+ */
+export type SupportMessage = Prisma.SupportMessageModel
+/**
+ * Model SupportAttachment
+ * 
+ */
+export type SupportAttachment = Prisma.SupportAttachmentModel
+/**
+ * Model SupportCustomerLink
+ * 
+ */
+export type SupportCustomerLink = Prisma.SupportCustomerLinkModel
+/**
+ * Model SupportTaskLink
+ * 
+ */
+export type SupportTaskLink = Prisma.SupportTaskLinkModel
+/**
+ * Model SupportReference
+ * 
+ */
+export type SupportReference = Prisma.SupportReferenceModel
+/**
+ * Model NotificationEvent
+ * 
+ */
+export type NotificationEvent = Prisma.NotificationEventModel
+/**
+ * Model NotificationPolicy
+ * 
+ */
+export type NotificationPolicy = Prisma.NotificationPolicyModel
+/**
+ * Model NotificationRule
+ * 
+ */
+export type NotificationRule = Prisma.NotificationRuleModel
+/**
+ * Model NotificationTemplate
+ * 
+ */
+export type NotificationTemplate = Prisma.NotificationTemplateModel
+/**
+ * Model NotificationConfigRevision
+ * 
+ */
+export type NotificationConfigRevision = Prisma.NotificationConfigRevisionModel
+/**
+ * Model NotificationReminder
+ * 
+ */
+export type NotificationReminder = Prisma.NotificationReminderModel
+/**
+ * Model NotificationPreference
+ * 
+ */
+export type NotificationPreference = Prisma.NotificationPreferenceModel
+/**
+ * Model NotificationDelivery
+ * 
+ */
+export type NotificationDelivery = Prisma.NotificationDeliveryModel
+/**
+ * Model NotificationAttempt
+ * 
+ */
+export type NotificationAttempt = Prisma.NotificationAttemptModel
+/**
+ * Model DashboardLayout
+ * 
+ */
+export type DashboardLayout = Prisma.DashboardLayoutModel
+/**
+ * Model DashboardPreference
+ * 
+ */
+export type DashboardPreference = Prisma.DashboardPreferenceModel

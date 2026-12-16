@@ -1,3 +1,4 @@
+import { TaskExecutionDto } from './task-execution.dto';
 import {
   IsArray,
   IsDateString,
@@ -15,7 +16,7 @@ import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { TaskPriority, TaskStatus } from '../../../generated/prisma/enums';
 
-export class UpdateTaskDto {
+export class UpdateTaskDto extends TaskExecutionDto {
   @ApiPropertyOptional({
     description: 'Updated task title.',
     example: 'Updated task title',

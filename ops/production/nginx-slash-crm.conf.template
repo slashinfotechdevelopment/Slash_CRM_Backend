@@ -1,0 +1,70 @@
+# Load from the nginx http context. Replace __NAME__ placeholders.
+log_format slash_crm escape=json
+    '{"timestamp":"$time_iso8601","id":"$request_id","method":"$request_method",'
+    '"status":$status,"seconds":$request_time,"upstream_status":"$upstream_status"}';
+
+map $upstream_http_cache_control $slash_crm_api_cache {
+    default $upstream_http_cache_control;
+    "" "private, no-store";
+}
+
+upstream slash_crm_api {
+    server __LOOPBACK_BACKEND_ADDRESS__;
+    keepalive 16;
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name __PRODUCTION_DOMAIN__;
+    access_log /var/log/nginx/slash-crm-access.log slash_crm;
+    error_log /dev/null;
+    location ^~ /.well-known/acme-challenge/ {
+        root __PUBLIC_ACME_WEBROOT__;
+        default_type text/plain;
+        try_files $uri =404;
+    }
+    location / { return 308 https://__PRODUCTION_DOMAIN__$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name __PRODUCTION_DOMAIN__;
+    server_tokens off;
+    ssl_certificate __TLS_FULLCHAIN_PATH__;
+    ssl_certificate_key __TLS_PRIVATE_KEY_PATH__;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    # Enable this after public HTTPS and renewal are verified. Keep the setting at this scope.
+    # add_header Strict-Transport-Security "max-age=86400" always;
+
+    root __FRONTEND_DIST_PATH__;
+    client_max_body_size 27m;
+    client_body_timeout 30s;
+    access_log /var/log/nginx/slash-crm-access.log slash_crm;
+    # Local request-processing errors can include public capability URLs.
+    error_log /dev/null;
+
+    location = /api { include __API_PROXY_INCLUDE_PATH__; }
+    location ^~ /api/ {
+        location ~* ^/api/(?:docs(?:/|$|-json/?$|-yaml/?$)|health/ready/?$|auth/bootstrap-super-admin/?$) { return 404; }
+        include __API_PROXY_INCLUDE_PATH__;
+    }
+
+    location ~ /\. { return 404; }
+    location ^~ /storage/ { return 404; }
+    location ^~ /uploads/ { return 404; }
+    location ^~ /backups/ { return 404; }
+    location ^~ /scratch/ { return 404; }
+    location ~* \.(?:map|sql|dump|log|pem|key|dpapi|zip|gz)$ { return 404; }
+
+    location /assets/ {
+        try_files $uri =404;
+        expires 1y;
+    }
+    location = /index.html {
+        expires -1;
+        try_files /index.html =404;
+    }
+    location / { try_files $uri /index.html; }
+}

@@ -1,14 +1,6 @@
 import { BadRequestException } from '@nestjs/common';
-import {
-  validateAndNormalizeBreakPolicy,
-  parseBreakPolicySnapshot,
-  formatDayMonthYear,
-  formatDayMonthYearText,
-  formatDateRange,
-  formatDateRangeDisplay,
-  formatTime12Hour,
-  formatTimeRange,
-} from './attendance.utils';
+import { validateAndNormalizeBreakPolicy, parseBreakPolicySnapshot } from './utils/attendance-break-policy.util';
+import { formatDayMonthYear, formatDayMonthYearText, formatDateRange, formatDateRangeDisplay, formatTime12Hour, formatTimeRange } from './utils/attendance-display.util';
 
 describe('validateAndNormalizeBreakPolicy', () => {
   it('should accept full BreakPolicyDto with structured breakTypes', () => {

@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import * as net from 'net';
 import * as path from 'path';
 import { MediaScanStatus } from '../../../generated/prisma/client';
-import { ClamAvScannerService } from './clamav-scanner.service';
+import { ClamAvScannerService } from './services/clamav-scanner.service';
 
 describe('ClamAvScannerService (Unit Tests)', () => {
   const tmpDir = path.join(process.cwd(), 'clamav_unit_test');
@@ -57,6 +57,12 @@ describe('ClamAvScannerService (Unit Tests)', () => {
       expect(res.details).toContain('ClamAV scanning disabled');
       expect(res.scannedSha256).toBeDefined();
       expect(res.scannedSha256.length).toBe(64);
+    });
+
+    it('fails closed when scanning is disabled in strict mode', async () => {
+      const scanner = new ClamAvScannerService();
+      jest.spyOn(scanner, 'isStrict').mockReturnValue(true);
+      await expect(scanner.scanFile(testFilePath, 100)).rejects.toThrow(ServiceUnavailableException);
     });
   });
 

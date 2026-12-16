@@ -1,4 +1,4 @@
-import { buildTaskVisibilityWhere, TaskActorContext } from './tasks-visibility.helper';
+import { buildTaskVisibilityWhere, TaskActorContext } from './utils/task-visibility.util';
 import { DataScope } from '../../generated/prisma/enums';
 
 describe('TasksVisibilityHelper - buildTaskVisibilityWhere', () => {
@@ -18,7 +18,7 @@ describe('TasksVisibilityHelper - buildTaskVisibilityWhere', () => {
       };
 
       const where = buildTaskVisibilityWhere(clientActor);
-      expect(where).toEqual({ id: 'FORBIDDEN_CLIENT_TASK_ACCESS_NOT_SUPPORTED' });
+      expect(where).toEqual({ id: 'FORBIDDEN_UNKNOWN_USER_TYPE' });
     });
 
     it('should deny unknown user types', () => {
@@ -98,17 +98,17 @@ describe('TasksVisibilityHelper - buildTaskVisibilityWhere', () => {
     });
   });
 
-  describe('ADMIN Visibility & Ceiling Enforcement', () => {
-    const adminActor: TaskActorContext = {
+  describe('Internal staff with scoped Task grants', () => {
+    const scopedActor: TaskActorContext = {
       userId: 'admin_1',
-      userType: 'ADMIN',
+      userType: 'EMPLOYEE',
       departmentIds: ['dept_eng'],
       subordinateUserIds: ['emp_sub_1', 'emp_sub_2'],
       effectiveDataScope: DataScope.DEPARTMENT,
     };
 
-    it('should enforce Admin ceiling: assignee must be EMPLOYEE or ADMIN, or unassigned', () => {
-      const where = buildTaskVisibilityWhere(adminActor) as any;
+    it('should constrain staff assignments to employees or unassigned tasks', () => {
+      const where = buildTaskVisibilityWhere(scopedActor) as any;
       expect(where.AND).toBeDefined();
 
       const ceiling = where.AND[1];
@@ -117,7 +117,7 @@ describe('TasksVisibilityHelper - buildTaskVisibilityWhere', () => {
           {
             assignee: {
               userType: {
-                code: { in: ['EMPLOYEE', 'ADMIN'] },
+                code: 'EMPLOYEE',
               },
             },
           },
@@ -129,7 +129,7 @@ describe('TasksVisibilityHelper - buildTaskVisibilityWhere', () => {
     });
 
     it('should filter strictly by department under DEPARTMENT scope without self bypass', () => {
-      const where = buildTaskVisibilityWhere(adminActor) as any;
+      const where = buildTaskVisibilityWhere(scopedActor) as any;
       const deptFilter = where.AND[2];
 
       expect(deptFilter).toEqual({
@@ -139,9 +139,9 @@ describe('TasksVisibilityHelper - buildTaskVisibilityWhere', () => {
       expect(deptFilter.OR).toBeUndefined();
     });
 
-    it('should support ALL scope under Admin ceiling', () => {
+    it('should support ALL scope under the employee ceiling', () => {
       const actorAll: TaskActorContext = {
-        ...adminActor,
+        ...scopedActor,
         effectiveDataScope: DataScope.ALL,
       };
 
@@ -151,9 +151,9 @@ describe('TasksVisibilityHelper - buildTaskVisibilityWhere', () => {
       expect(where.AND[2]).toEqual({}); // all scope
     });
 
-    it('should support ASSIGNED scope under Admin ceiling', () => {
+    it('should support ASSIGNED scope under the employee ceiling', () => {
       const actorAssigned: TaskActorContext = {
-        ...adminActor,
+        ...scopedActor,
         effectiveDataScope: DataScope.ASSIGNED,
       };
 
@@ -167,9 +167,9 @@ describe('TasksVisibilityHelper - buildTaskVisibilityWhere', () => {
       });
     });
 
-    it('should support OWN scope under Admin ceiling', () => {
+    it('should support OWN scope under the employee ceiling', () => {
       const actorOwn: TaskActorContext = {
-        ...adminActor,
+        ...scopedActor,
         effectiveDataScope: DataScope.OWN,
       };
 

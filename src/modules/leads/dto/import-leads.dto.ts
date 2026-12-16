@@ -10,6 +10,15 @@ import { Type } from 'class-transformer';
 
 export class ImportLeadRowDto {
   @IsOptional()
+  serviceCategoryId?: string | null;
+
+  @IsOptional()
+  serviceOfferingId?: string | null;
+
+  @IsOptional()
+  offeringPlanId?: string | null;
+
+  @IsOptional()
   @IsString()
   date?: string;
 

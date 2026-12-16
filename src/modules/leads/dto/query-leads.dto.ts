@@ -7,6 +7,8 @@ import {
   Max,
   IsDateString,
   IsBoolean,
+  IsIn,
+  Matches,
 } from 'class-validator';
 import { Type, Transform } from 'class-transformer';
 import {
@@ -17,6 +19,17 @@ import {
 } from '../../../generated/prisma/client';
 
 export class QueryLeadsDto {
+  @IsOptional()
+  @IsIn(['DEVELOPMENT', 'COURSE', 'INTERNSHIP', 'UNCLASSIFIED'])
+  businessType?: 'DEVELOPMENT' | 'COURSE' | 'INTERNSHIP' | 'UNCLASSIFIED';
+
+  @IsOptional()
+  @Matches(/^[a-z0-9_-]{1,30}$/i)
+  serviceCategoryId?: string;
+
+  @IsOptional()
+  @Matches(/^[a-z0-9_-]{1,30}$/i)
+  serviceOfferingId?: string;
   @IsOptional()
   @Type(() => Number)
   @IsInt()

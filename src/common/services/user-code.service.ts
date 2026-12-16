@@ -11,9 +11,7 @@ type TransactionClient = Omit<
 export class UserCodeService {
   private readonly defaultPrefixes: Record<string, string> = {
     SUPER_ADMIN: 'SA',
-    ADMIN: 'A',
     EMPLOYEE: 'EMP',
-    CLIENT: 'CLI',
   };
 
   constructor(private readonly prisma: PrismaService) {}
@@ -27,9 +25,10 @@ export class UserCodeService {
     tx?: TransactionClient,
   ): Promise<string> {
     const client = tx || this.prisma;
-    const prefix =
-      this.defaultPrefixes[userTypeCode] ||
-      userTypeCode.substring(0, 3).toUpperCase();
+    if (userTypeCode !== 'EMPLOYEE' && userTypeCode !== 'SUPER_ADMIN') {
+      throw new Error('User type does not have an active code generator.');
+    }
+    const prefix = this.defaultPrefixes[userTypeCode];
 
     const sequence = await client.userCodeSequence.upsert({
       where: { userTypeCode },

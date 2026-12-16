@@ -1,0 +1,17 @@
+export const commercialEngagementRoutes = {
+  listPath: "commercial-documents/:id/links",
+  createPath: "commercial-documents/:id/links",
+  revokePath: "commercial-documents/:id/links/:link/revoke",
+  communicationsPath: "commercial-documents/:id/communications",
+  sharePath: "commercial-documents/:id/communications",
+  previewPath: "commercial-documents/:document/customer-selection",
+  acceptPath: "commercial-documents/:document/manual-acceptance",
+  respondPath: "commercial-documents/:document/customer-response",
+  changePreviewPath: "commercial-documents/:document/change-order/selection",
+  changeAcceptPath: "commercial-documents/:document/change-order/accept",
+  changeResponsePath: "commercial-documents/:document/change-order/response",
+  reviewPath: "quotations/:quote/customer-responses",
+  decidePath: "quotations/:quote/customer-responses/:request/decision",
+  evidencePath: "quotations/:quote/acceptance",
+  dealPath: "deals/:deal/accepted-quotation",
+} as const;

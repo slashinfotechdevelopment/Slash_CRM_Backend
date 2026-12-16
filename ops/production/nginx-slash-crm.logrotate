@@ -1,0 +1,13 @@
+/var/log/nginx/slash-crm-access.log {
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 root __NGINX_LOG_GROUP__
+    sharedscripts
+    postrotate
+        /usr/bin/systemctl kill -s USR1 nginx.service
+    endscript
+}

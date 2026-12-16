@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { TaskTimerAutoPauseService } from './task-timer-auto-pause.service';
+import { TaskTimerAutoPauseService } from './services/task-timer-auto-pause.service';
 import { PrismaService } from '../../database/prisma.service';
 import { TaskPauseReason, TaskTimerStatus } from '../../generated/prisma/client';
 

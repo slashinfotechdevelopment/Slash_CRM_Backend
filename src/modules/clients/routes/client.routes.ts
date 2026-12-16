@@ -1,0 +1,15 @@
+export const clientRoutes = {
+  prefix: "clients",
+  archivedPath: "archived",
+  lookupPath: "lookup",
+  departmentsPath: "lookups/departments",
+  detailPath: ":id",
+  updatePath: ":id",
+  statusPath: ":id/status",
+  archivePath: ":id",
+  restorePath: ":id/restore",
+  movePath: ":id/department",
+  activitiesPath: ":id/activities",
+  addActivityPath: ":id/activities",
+  employeesPath: ":id/employees",
+} as const;

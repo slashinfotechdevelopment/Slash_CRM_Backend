@@ -1,5 +1,8 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { AdminDashboardService } from './admin-dashboard.service';
+import { AdminDashboardEmployeeActivityService } from './services/admin-dashboard-employee-activity.service';
+import { AdminDashboardEmployeeTasksService } from './services/admin-dashboard-employee-tasks.service';
+import { AdminDashboardLeadsSummaryService } from './services/admin-dashboard-leads-summary.service';
+import { AdminDashboardLeadsBySourceService } from './services/admin-dashboard-leads-by-source.service';
 import { PrismaService } from '../../database/prisma.service';
 import {
   calculateCompletionRate,
@@ -8,12 +11,12 @@ import {
   computeIsOnline,
   computeIsOverdue,
   formatDurationHuman,
-  ONLINE_THRESHOLD_MS,
-} from './admin-dashboard.utils';
+} from './utils/admin-dashboard.util';
 import { SessionStatus, TaskStatus } from '../../generated/prisma/client';
 
 describe('AdminDashboardService & Utils', () => {
-  let service: AdminDashboardService;
+  let adminDashboardEmployeeTasksService: AdminDashboardEmployeeTasksService;
+  let adminDashboardLeadsSummaryService: AdminDashboardLeadsSummaryService;
   let prisma: any;
 
   beforeEach(async () => {
@@ -43,12 +46,16 @@ describe('AdminDashboardService & Utils', () => {
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
-        AdminDashboardService,
+        AdminDashboardEmployeeActivityService,
+        AdminDashboardEmployeeTasksService,
+        AdminDashboardLeadsSummaryService,
+        AdminDashboardLeadsBySourceService,
         { provide: PrismaService, useValue: prisma },
       ],
     }).compile();
 
-    service = module.get<AdminDashboardService>(AdminDashboardService);
+    adminDashboardEmployeeTasksService = module.get(AdminDashboardEmployeeTasksService);
+    adminDashboardLeadsSummaryService = module.get(AdminDashboardLeadsSummaryService);
   });
 
   describe('Utility: calculateSessionDurationSeconds', () => {
@@ -214,7 +221,7 @@ describe('AdminDashboardService & Utils', () => {
         { status: 'WON', _count: { _all: 25 } },
       ]);
 
-      const result = await service.getLeadsSummary({});
+      const result = await adminDashboardLeadsSummaryService.getLeadsSummary({});
 
       expect(result.newLeads).toBe(100);
       expect(result.convertedLeads).toBe(30);
@@ -270,7 +277,7 @@ describe('AdminDashboardService & Utils', () => {
         },
       ]);
 
-      const result = await service.getTasksSummary({});
+      const result = await adminDashboardEmployeeTasksService.getTasksSummary({});
 
       expect(result.summary).toHaveLength(1);
       const emp = result.summary[0];

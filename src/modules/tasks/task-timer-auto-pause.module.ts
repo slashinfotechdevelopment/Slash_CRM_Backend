@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { DatabaseModule } from '../../database/database.module';
-import { TaskTimerAutoPauseService } from './task-timer-auto-pause.service';
+import { TaskTimerAutoPauseService } from './services/task-timer-auto-pause.service';
 
 @Module({
   imports: [DatabaseModule],

@@ -58,7 +58,7 @@ export class UpdateUserDto {
 
   @ApiPropertyOptional({
     description:
-      'Nested profile update object corresponding to the user type (EmployeeProfile for EMPLOYEE, ClientProfile for CLIENT)',
+      'Nested employee profile update',
   })
   @IsOptional()
   @IsObject({ message: 'profile must be an object if provided.' })

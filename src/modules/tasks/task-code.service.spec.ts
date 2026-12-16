@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { TaskCodeService } from './task-code.service';
+import { TaskCodeService } from './services/task-code.service';
 import { PrismaService } from '../../database/prisma.service';
 
 describe('TaskCodeService', () => {

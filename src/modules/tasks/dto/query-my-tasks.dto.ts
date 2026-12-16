@@ -1,6 +1,6 @@
+import { TaskExecutionDto } from './task-execution.dto';
 import {
   IsBoolean,
-  IsDateString,
   IsEnum,
   IsInt,
   IsOptional,
@@ -13,7 +13,7 @@ import { Transform, Type } from 'class-transformer';
 import { TaskPriority, TaskStatus } from '../../../generated/prisma/enums';
 import { SortOrder, TaskSortBy } from './query-tasks.dto';
 
-export class QueryMyTasksDto {
+export class QueryMyTasksDto extends TaskExecutionDto {
   @ApiPropertyOptional({
     description: 'Page number for pagination.',
     default: 1,

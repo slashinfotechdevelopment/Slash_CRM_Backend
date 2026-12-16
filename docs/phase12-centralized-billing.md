@@ -1,0 +1,44 @@
+# Phase 12 centralized billing
+
+Private candidate dated 1 December 2026. Independent QA and separate deployment authorization are required.
+
+## Agreement and obligation ledger
+
+- Quotation acceptance is the canonical agreement when a Deal has an accepted primary Quotation. The Deal and acceptance are uniquely claimed. A database guard prevents a later primary acceptance from creating a second billing source after a Deal is registered for billing.
+- Projects and enrollment placements resolve to their existing commercial allocation. Registration validates source and Client scopes. The source snapshot, acceptance and document hashes, frozen calculation, and exact selected line keys remain immutable. Direct service agreements require an existing Client and a distinct commercial terms reference.
+- Legacy confirmed Deals and direct operational terms can attach verified tax evidence at registration. The effective code, rate, state, SAC or HSN, and exact original totals must reconcile. Sources with incomplete tax provenance cannot enter statutory billing.
+- INR is the billing currency. FREE and STIPEND_BASED enrollments supply no customer billing agreement. The stipend report uses Training permissions and reports obligations by their frozen currency and status.
+- Each line records source value, draft reservation, issued value, and permanent reductions. Project and enrollment summaries use their exact allocation, so an operational allocation never increases commercial value. Draft and scheduled capacity is serialized and enforced against the agreement. The final method requires every remaining eligible line and is reserved once per agreement.
+- A proforma or advance request carries an official number in its own document sequence after authorization. Neither consumes statutory invoice capacity or enters the register totals. The advance cap is applied once across all eligible Project and enrollment allocations at the agreement level.
+
+## Scheduling and approved work
+
+Daily and weekly recurrences use calendar days. Monthly, quarterly and yearly recurrences use the original start day and clamp to the last day of a shorter month. The original day resumes in subsequent months. Start and end dates are inclusive when an occurrence falls on either date. A schedule can have up to 366 dates and an integer interval up to 365 units. Dates and due dates use the Asia/Kolkata business calendar. Due occurrences can be generated manually. The deployment owner enables automatic generation with SLASH_BILLING_AUTOGENERATE=1 after confirming the candidate is deployed and its scheduler actors have the relevant grants.
+
+The worker rechecks creator scope, handles pending dates after downtime, and creates drafts only. Amount, percentage, payment due interval, and successful or failed generation are retained. Paused schedules preserve their pending capacity. Cancellation releases future capacity. A milestone schedule requires the scoped Project Milestone and its matching contract lines. Generation checks the Project Milestone's completion state.
+
+Customer billability requires independent classification of an already approved Work Log. The selling rate and approved seconds are frozen from the agreement and tracked independently from employee costs. Hourly finance uses accepted hourly Project lines, exact agreed amounts, and the frozen GST components. A corrected Work Log can follow withdrawal of affected draft reservations or complete issuance of correction credits across all affected invoice lines. Both entry-point and database guards protect the original intervals and evidence.
+
+## Documents, authorization and sharing
+
+Tax Invoices, Bills of Supply, proformas, advance payment requests, and Credit and Debit Notes move from draft to pending approval, approved, and issued. A separate Finance grant and the applicable scope are required for each action. Approval rules can increase the independent decision count by document type, amount and discount. Approver eligibility, financial hash and policy version are rechecked before issue. Revisions replace the previous draft transactionally and preserve its withdrawn record and approval history.
+
+An issued document requires complete verified domestic supply and customer details, current approved financial coverage, and a configured official numbering policy. Issuance snapshots the published template, company settings, applicable supply evidence and any selected bank account envelope. Draft previews and retries consume no number. Issued PDF bytes are stored with SHA-256 verification and a renewable render lease. The Corporate, Classic and Modern templates use the existing renderer. Bank configuration is decrypted only when serving the authorized document workflow. Public access returns the verified customer PDF through a hashed, revocable, expiring token. Share history records preparation, SMTP submission acceptance or failure. SMTP acceptance describes the handoff to the configured server. WhatsApp preparation creates a user-controlled share draft.
+
+A statutory Credit Note is limited to the exact original invoice line and outstanding component balances. A correction credit reopens the credited commercial value. A permanent reduction releases the original billed amount and consumes equivalent reduction capacity. Commercial-only credits apply against net value, leave GST unchanged, and cannot mix with statutory credits on the same original line. Debit Notes reserve separately accepted Change Order terms extending the original agreement. Issued statutory invoices require the adjustment workflow. The cancellation action is available for issued proformas and advance requests.
+
+The Finance frontend includes agreement, schedule, invoice, request, adjustment and approval pages, report groups and export formats, approved Work Logs, and the existing source detail pages. Report totals distinguish gross, credits, debits and net invoiced. The register has scoped CSV, Excel and PDF exports. Excel stores exact decimal values as text to preserve precision. Stipend obligations appear separately under Training stipend access. The existing ClamAV controls remain in force for uploaded evidence.
+
+## GST support and limits
+
+Verified coverage is ordinary domestic Indian service supplies with documented place of supply, original effective tax provenance, and a registration outside mandatory IRN issuance. Taxable supplies support CGST plus SGST or IGST. Nil-rated and exempt domestic services use a Bill of Supply. Issuers record an ordinary service supply date and eligibility evidence. The candidate checks the 30-day ordinary Tax Invoice window, verifies the original supply date for statutory credits, and applies the section 34 time limit using the supplied annual-return filing information. A GST eligibility determination must be configured before statutory tax documents can be issued. The system carries IRN, acknowledgement and integration status fields for future use.
+
+Exports, SEZ, zero-rated and reverse-charge cases, UTGST, complex or continuous-supply timing, statutory cancellation, filing, and cases requiring an IRN remain outside this issuance path. Rounded original invoices with a nonzero rounding adjustment require a separately defined adjustment policy. The implementation takes the documented commercial and GST facts as inputs from authorized staff. An advance request records a contractual obligation. Tax on an actual advance, receipt vouchers, and later application belong to Phase 13. Scheduled hourly drafts require a future policy for selecting a period's approved quantities. Hourly selection in this candidate is an authorized manual action.
+
+- CGST Act sections 13, 31, 33 and 34. [India Code consolidated Act](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00042_201712_1517807328102&filename=a2017-12.pdf&type=actfile)
+- Intra-state and inter-state supply and ordinary domestic place of supply. [IGST Act sections 7, 8 and 12](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00043_201713_1517807328116&filename=a2017-13.pdf&type=actfile)
+- Tax invoices, ordinary service issuance timing, bills of supply, receipt vouchers and adjustment particulars. [CBIC CGST Rules](https://cbic-gst.gov.in/pdf/amended-01012022-CGST-Rules-2017-Part-A.pdf)
+- Mandatory e-invoicing and reporting restrictions. [Notification 10/2023-Central Tax](https://einvoice6.gst.gov.in/content/wp-content/uploads/2023/05/GST-notification-10-central-tax-english-2023.pdf) · [GST portal reporting advisory](https://services.gst.gov.in/services/advisoryandreleases/read/543)
+- Registered e-invoice cancellation rules. [GST Invoice Registration Portal FAQ](https://einvoice6.gst.gov.in/content/faq-powered-by-irisirp/)
+
+See [Phase 13 payment extension contract](./phase13-payment-extension-contract.md) for the settlement handoff.

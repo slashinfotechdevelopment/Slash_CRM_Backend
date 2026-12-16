@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
-import { DepartmentsController } from './departments.controller';
-import { DepartmentsService } from './departments.service';
+import { DepartmentsController } from './controllers/departments.controller';
+import { DepartmentQueryService } from './services/department-query.service';
+import { DepartmentLifecycleService } from './services/department-lifecycle.service';
 import { DatabaseModule } from '../../database/database.module';
 import { AuditModule } from '../../common/audit/audit.module';
 import { AuthModule } from '../auth/auth.module';
@@ -8,7 +9,7 @@ import { AuthModule } from '../auth/auth.module';
 @Module({
   imports: [DatabaseModule, AuditModule, AuthModule],
   controllers: [DepartmentsController],
-  providers: [DepartmentsService],
-  exports: [DepartmentsService],
+  providers: [DepartmentQueryService, DepartmentLifecycleService],
+  exports: [DepartmentQueryService, DepartmentLifecycleService],
 })
 export class DepartmentsModule {}

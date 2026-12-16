@@ -1,6 +1,8 @@
 import { IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 
-export class PublicInquiryDto {
+import { LeadClassificationDto } from './lead-classification.dto';
+
+export class PublicInquiryDto extends LeadClassificationDto {
   @IsString()
   @IsNotEmpty({ message: 'Name is required.' })
   @MaxLength(150)

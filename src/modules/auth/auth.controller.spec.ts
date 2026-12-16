@@ -1,6 +1,8 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { AuthController } from './auth.controller';
-import { AuthService } from './auth.service';
+import { AuthController } from './controllers/auth.controller';
+import { AuthSignInService } from './services/auth-sign-in.service';
+import { AuthSessionService } from './services/auth-session.service';
+import { AuthProfileService } from './services/auth-profile.service';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { OtpPurpose } from '../../generated/prisma/enums';
 
@@ -22,7 +24,9 @@ describe('AuthController', () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [AuthController],
       providers: [
-        { provide: AuthService, useValue: authService },
+        { provide: AuthSignInService, useValue: authService },
+        { provide: AuthSessionService, useValue: authService },
+        { provide: AuthProfileService, useValue: authService },
       ],
     })
       .overrideGuard(JwtAuthGuard)

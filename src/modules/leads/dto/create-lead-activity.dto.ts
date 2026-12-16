@@ -3,6 +3,7 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
+  Matches,
   MaxLength,
 } from 'class-validator';
 import { LeadActivityType } from '../../../generated/prisma/client';
@@ -13,6 +14,7 @@ export class CreateLeadActivityDto {
 
   @IsString()
   @IsNotEmpty({ message: 'title is required.' })
+  @Matches(/\S/, { message: 'title cannot be blank.' })
   @MaxLength(150)
   title: string;
 
