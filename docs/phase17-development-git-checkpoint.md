@@ -6,9 +6,9 @@ The **16 December 2026** checkpoint covers application source, checked-in Prisma
 
 ## Local database accounts
 
-Use a distinct loopback runtime principal for the CRM schema and the local Ayngaran schema. Grant each principal only the database permissions exercised by its application. Keep administrative operations on an authorized local administrator account and give migration and backup tasks their own narrowly scoped access. Verify isolated read and write behavior, deny checks against the other schema, migration access and recovery before changing either application's configuration. Use private credential entry and restrict environment file access.
+The operator retained `root@localhost` on port 3306 for the local CRM and Ayngaran development applications. Enter the rotated root password privately and update the two local connection configurations together. Verify fresh authentication, Prisma reads, migration status, and administrative access in MySQL Workbench. Keep the shared local credential under restricted file access.
 
-The planned runtime principals are `slash_crm_dev_runtime@localhost` and `ayngaran_dev_runtime@localhost`, each with data access limited to its own schema. Separate migration principals add only the required schema-level DDL privileges. Local Ayngaran has no Prisma migration ledger. Verify its imported schema on an isolated restore before any migration or baseline action. Record operator credential entry, both application cutovers, verified backup access, and administrative rotation in the restricted environment closure receipt. Keep CRM authentication and Settings vaults in their protected custody.
+Dedicated application runtime and migration accounts are deferred until production preparation. Give each production runtime principal access only to its own schema and reserve administrative privileges for separately authorized tasks. Local Ayngaran lacks a Prisma migration ledger. Verify its imported schema on an isolated restore before any migration or baseline action. Record local credential rotation and its application and Workbench checks in the restricted environment closure receipt. Keep CRM authentication and Settings vaults in their protected custody.
 
 ## Deferred work
 

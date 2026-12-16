@@ -20,8 +20,8 @@ Review retained fixture resources at the next scheduled maintenance discussion. 
 
 ## Local application database credentials
 
-- Use a distinct least-privilege runtime principal for each application and local schema. Use a separate, schema-scoped credential for migrations or backups when their duties require more privileges. Reserve MySQL root for server administration.
-- Enter new credentials in the approved private local prompt. Preserve environment file access controls. Verify both runtime cutovers, migration access and backup access before rotating the administrative credential.
+- Prepare distinct least-privilege runtime principals and schema-scoped migration or backup credentials during production preparation. Reserve production MySQL root for server administration. The operator retains loopback root access for the current local CRM and Ayngaran development applications.
+- Enter local credentials in the approved private prompt and protect both environment files. Verify application connectivity, migration compatibility and administrative recovery when rotating the local credential.
 - Keep actual credentials out of Git. Fixed OTP testing requires an explicitly enabled development or test environment. Accept production authentication configuration separately.
 
 ## Archived development workspaces
