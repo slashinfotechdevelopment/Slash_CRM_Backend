@@ -1,6 +1,6 @@
 
 function Get-SlashDevelopmentRuntime {
-    param([string]$Repository, [string]$Mode)
+    param([string]$Repository)
 
     Push-Location -LiteralPath $Repository
     try {
@@ -38,21 +38,61 @@ console.log(JSON.stringify({
         throw 'Use a separate port and a guarded disposable database with dedicated credentials for a candidate checkout.'
     }
 
-    $entry = Join-Path $Repository 'dist/main.js'
-    if ($Mode -eq 'Stable') {
-        $buildVerifier = Join-Path $PSScriptRoot 'slash-development-build.cjs'
-        & node.exe $buildVerifier verify
-        if ($LASTEXITCODE -ne 0) { throw 'Stable mode requires a current local build. Rebuild with npm.cmd run build.' }
-        if (!(Test-Path -LiteralPath $entry -PathType Leaf) -or
-            ((Get-Item -LiteralPath $entry).Attributes -band [IO.FileAttributes]::ReparsePoint) -or
-            ((Get-Item -LiteralPath (Split-Path -Parent $entry)).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-            throw 'Build the local checkout with npm.cmd run build before starting Stable mode.'
-        }
-        & node.exe --check $entry
-        if ($LASTEXITCODE -ne 0) { throw 'The local compiled entry point failed its syntax check. Rebuild this checkout.' }
-    }
+    [pscustomobject]@{ Port = $port; Entry = (Join-Path $Repository 'dist/main.js') }
+}
 
-    [pscustomobject]@{ Port = $port; Entry = $entry }
+function Resolve-SlashDevelopmentAuthenticationVault {
+    $directory = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'SlashCRM\Authentication'
+    $vaultNames = @('development-current.dpapi', 'development-approved-rotation.dpapi')
+    if ($env:SLASH_DEV_AUTH_VAULT) {
+        if ($env:SLASH_DEV_AUTH_VAULT -cnotin $vaultNames) {
+            throw 'Set SLASH_DEV_AUTH_VAULT to development-current.dpapi or development-approved-rotation.dpapi.'
+        }
+        $vaultNames = @($env:SLASH_DEV_AUTH_VAULT)
+    }
+    $vaults = @(
+        foreach ($name in $vaultNames) {
+            $file = Join-Path $directory $name
+            if (Test-Path -LiteralPath $file) {
+                $item = Get-Item -LiteralPath $file -Force
+                if ($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                    throw 'The development authentication vault must be a regular local file.'
+                }
+                $item.FullName
+            }
+        }
+    )
+    if ($vaults.Count -eq 0) {
+        throw 'No selected authentication vault exists in %LOCALAPPDATA%\SlashCRM\Authentication. Complete the one-time vault setup.'
+    }
+    if ($vaults.Count -gt 1) {
+        throw 'Both development authentication vaults exist. Set SLASH_DEV_AUTH_VAULT to the approved vault filename and reopen the terminal.'
+    }
+    $vaults[0]
+}
+
+function Assert-SlashDevelopmentStableBuild {
+    param([string]$Entry, [switch]$BuildIfNeeded)
+    $buildVerifier = Join-Path $PSScriptRoot 'slash-development-build.cjs'
+    $verifyArgs = @('verify')
+    if ($BuildIfNeeded) {
+        $verifyArgs += '--quiet'
+    }
+    & node.exe $buildVerifier @verifyArgs
+    if ($BuildIfNeeded -and $LASTEXITCODE -ne 0) {
+        Write-Output 'Compiling a current Stable build.'
+        & node.exe $buildVerifier build
+        if ($LASTEXITCODE -ne 0) { throw 'Stable compilation failed. Correct the build errors and rerun npm run start:stable.' }
+        & node.exe $buildVerifier verify
+    }
+    if ($LASTEXITCODE -ne 0) { throw 'Stable mode requires a current local build. Rebuild with npm run build.' }
+    if (!(Test-Path -LiteralPath $Entry -PathType Leaf) -or
+        ((Get-Item -LiteralPath $Entry).Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+        ((Get-Item -LiteralPath (Split-Path -Parent $Entry)).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw 'Build the local checkout with npm run build before starting Stable mode.'
+    }
+    & node.exe --check $Entry
+    if ($LASTEXITCODE -ne 0) { throw 'The local compiled entry point failed its syntax check. Rebuild this checkout.' }
 }
 
 function Lock-SlashDevelopmentPort {

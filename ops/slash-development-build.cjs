@@ -124,12 +124,13 @@ function verify() {
   }
 }
 
+const [action, ...args] = process.argv.slice(2);
+const quiet = action === 'verify' && args.length === 1 && args[0] === '--quiet';
 try {
-  const [action, ...args] = process.argv.slice(2);
   if (action === 'build') build(args);
-  else if (action === 'verify' && !args.length) verify();
+  else if (action === 'verify' && (!args.length || quiet)) verify();
   else throw new Error('Choose build or verify.');
 } catch (error) {
-  console.error(error.message);
+  if (!quiet) console.error(error.message);
   process.exitCode = 1;
 }

@@ -6,15 +6,19 @@ Enterprise CRM & Workforce Management Backend built with NestJS, Prisma ORM 7.10
 
 | Command | Purpose |
 |---|---|
-| `powershell ops/Start-SlashDevelopment.ps1` | Start development service with Windows DPAPI key custody |
-| `npm run dev` | Development server with watch mode |
-| `npm run build` | Compile TypeScript for production |
+| `npm run dev` | Start the local backend and recompile on source changes |
+| `npm run start:stable` | Start the local backend with a verified build, compiling only when needed |
+| `npm run build` | Compile the backend and write its build receipt |
 | `npm run start:prod` | Run compiled production application |
 | `npm run lint` | Check code quality via oxlint |
 | `npm test` | Run unit tests |
 | `npm run test:e2e` | Run isolated E2E tests against test target database |
 | `npx tsx scripts/verify-all-table-counts.ts` | Verify table counts (87 expected) |
 | `npx tsx scripts/seed-superadmin.ts` | Provision initial Super Admin in fresh environment |
+
+Run these commands from the backend directory in Windows CMD or a VS Code terminal. In PowerShell, use `npm.cmd` if script execution policy blocks `npm`. Both development commands load the existing Windows CurrentUser DPAPI vaults and bind the API to loopback. Start the frontend separately with `npm run dev` in the frontend directory.
+
+Complete database setup, Prisma generation and [Windows DPAPI setup](docs/recovery-runbook.md#3-cryptographic-key-custody-windows-dpapi) before the first start. The launcher uses the single existing `development-current.dpapi` or `development-approved-rotation.dpapi` in `%LOCALAPPDATA%\SlashCRM\Authentication`. If both exist, set the Windows user variable `SLASH_DEV_AUTH_VAULT` to the approved filename and reopen the terminal.
 
 ## Active Documentation
 - **Architecture & Auth:** [docs/architecture-and-auth.md](docs/architecture-and-auth.md)

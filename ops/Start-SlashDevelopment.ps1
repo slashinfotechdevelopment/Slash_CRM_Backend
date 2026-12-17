@@ -3,7 +3,8 @@ param(
     [switch]$InitializeSettingsKey,
     [switch]$CheckSettingsKey,
     [string]$AuthenticationVaultPath,
-    [ValidateSet('Watch', 'Stable')][string]$Mode = 'Watch'
+    [ValidateSet('Watch', 'Stable')][string]$Mode = 'Watch',
+    [switch]$BuildIfNeeded
 )
 
 $ErrorActionPreference = 'Stop'
@@ -57,14 +58,14 @@ if ($CheckSettingsKey) {
 }
 
 . (Join-Path $PSScriptRoot 'SlashDevelopmentRuntime.ps1')
-$runtime = Get-SlashDevelopmentRuntime -Repository $repo -Mode $Mode
+$runtime = Get-SlashDevelopmentRuntime -Repository $repo
 
 $externalSigning = [bool]$env:JWT_SECRET
 $externalOtp = [bool]$env:OTP_HMAC_SECRET
 if ($externalSigning -ne $externalOtp) { throw 'The existing authentication key environment is incomplete.' }
 if (!$externalSigning) {
     if (!$AuthenticationVaultPath) {
-        $AuthenticationVaultPath = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'SlashCRM\Authentication\development-current.dpapi'
+        $AuthenticationVaultPath = Resolve-SlashDevelopmentAuthenticationVault
     }
     & (Join-Path $PSScriptRoot 'SlashAuthenticationKeys.ps1') -VaultPath $AuthenticationVaultPath -Export
 }
@@ -81,13 +82,16 @@ $portLock = $null
 Push-Location -LiteralPath $repo
 try {
     $portLock = Lock-SlashDevelopmentPort -Port $runtime.Port
+    if ($Mode -eq 'Stable') {
+        Assert-SlashDevelopmentStableBuild -Entry $runtime.Entry -BuildIfNeeded:$BuildIfNeeded
+    }
     $env:HOST = '127.0.0.1'
     $env:PORT = [string]$runtime.Port
     Write-Output "Slash CRM development mode is $Mode on 127.0.0.1:$($runtime.Port)."
     if ($Mode -eq 'Stable') {
         & node.exe $runtime.Entry
     } else {
-        & npm.cmd run dev
+        & node.exe (Join-Path $repo 'node_modules/@nestjs/cli/bin/nest.js') start --watch
     }
     $serviceExit = $LASTEXITCODE
 } finally {

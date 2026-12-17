@@ -6,7 +6,8 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-    "dev": "nest start --watch",
+    "dev": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ops/Start-SlashDevelopment.ps1 -Mode Watch",
+    "start:stable": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ops/Start-SlashDevelopment.ps1 -Mode Stable -BuildIfNeeded",
     "start": "nest start",
     "build": "node ops/slash-development-build.cjs build",
     "start:prod": "node dist/main",

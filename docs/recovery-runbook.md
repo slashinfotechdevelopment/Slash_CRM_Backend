@@ -15,11 +15,9 @@ For a deployment failure, preserve the fresh backup, source recovery copies, mig
 Development encryption keys protect sensitive banking configurations at rest.
 - **Key Location**: `%LOCALAPPDATA%\SlashCRM\Settings\development-dev-v1.dpapi`
 - **Protected Scope**: Windows CurrentUser DPAPI (AES-256-GCM symmetric key).
-- **Service Startup**:
-  Always start the development backend using the launcher:
-  ```powershell
-  powershell -ExecutionPolicy Bypass -File ops\Start-SlashDevelopment.ps1
-  ```
+- Start the development backend with `npm run dev` for Watch or `npm run start:stable` for a verified build. The npm commands run the DPAPI launcher. Use `npm.cmd` in PowerShell if script execution policy blocks `npm`. The launcher loads the Settings key and the selected authentication vault from the current Windows user profile.
+- Authentication custody uses `%LOCALAPPDATA%\SlashCRM\Authentication`. Provision `development-current.dpapi` once with `ops/SlashAuthenticationKeys.ps1 -VaultPath <restricted-local-path> -Provision` on a fresh installation. An existing office setup can use `development-approved-rotation.dpapi`. If both exist, set the Windows user variable `SLASH_DEV_AUTH_VAULT` to the approved filename and reopen the terminal.
+
   To check key validity without starting the server:
   ```powershell
   powershell -ExecutionPolicy Bypass -File ops\Start-SlashDevelopment.ps1 -CheckSettingsKey
@@ -39,11 +37,11 @@ Development encryption keys protect sensitive banking configurations at rest.
    ```
 3. Initialize DPAPI vault:
    ```powershell
-   powershell -ExecutionPolicy Bypass -File ops\Start-SlashDevelopment.ps1 -InitializeSettingsKey
+   powershell -ExecutionPolicy Bypass -File ops\Start-SlashDevelopment.ps1 -InitializeSettingsKey -CheckSettingsKey
    ```
 4. Start development service:
    ```powershell
-   powershell -ExecutionPolicy Bypass -File ops\Start-SlashDevelopment.ps1
+   npm.cmd run start:stable
    ```
 
 ## 5. Phase 10 commercial recovery
