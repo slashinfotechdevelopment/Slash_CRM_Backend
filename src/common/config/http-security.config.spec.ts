@@ -26,7 +26,7 @@ describe('HTTP security', () => {
     app = await NestFactory.create(FixtureModule, { logger: false });
     const { cors } = httpSecurityOptions({
       NODE_ENV: 'development',
-      SLASH_CORS_TRUSTED_ORIGINS: ' http://LOCALHOST:5173/ , http://192.0.2.8:5173, https://ui.example.invalid:443 ',
+      SLASH_CORS_TRUSTED_ORIGINS: ' http://LOCALHOST:5173/ , http://127.0.0.1:5173, http://192.168.0.28:5173, http://192.168.0.30:5173, https://ui.example.invalid:443 ',
     });
     configureHttpSecurity(app, cors);
     app.setGlobalPrefix('api');
@@ -35,7 +35,10 @@ describe('HTTP security', () => {
 
   afterAll(async () => app?.close());
 
-  it.each(['http://localhost:5173', 'http://192.0.2.8:5173', 'https://ui.example.invalid'])(
+  it.each([
+    'http://localhost:5173', 'http://127.0.0.1:5173', 'http://192.168.0.28:5173',
+    'http://192.168.0.30:5173', 'https://ui.example.invalid',
+  ])(
     'returns a preflight for the configured origin %s without cookies',
     async (origin) => {
       const response = await request(app.getHttpServer()).options('/api/auth')
@@ -54,7 +57,7 @@ describe('HTTP security', () => {
 
   it.each([
     'http://localhost:5174', 'https://sub.ui.example.invalid', 'https://ui.example.invalid/elsewhere',
-    'http://192.0.2.9:5173', 'http://localhost:5173/', 'null',
+    'http://192.168.0.31:5173', 'http://192.168.0.30:5174', 'http://localhost:5173/', 'null',
   ])('omits CORS headers for an untrusted or malformed origin %s', async (origin) => {
     const server = request(app.getHttpServer());
     const response = await server.get('/api/auth').set('Origin', origin).expect(200).expect('Vary', /Origin/);

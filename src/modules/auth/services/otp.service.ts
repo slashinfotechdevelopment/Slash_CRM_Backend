@@ -13,7 +13,10 @@ import { EmailService } from '../../../common/email/email.service';
 import { Prisma } from '../../../generated/prisma/client';
 import { otpEmail } from '../utils/otp-email.util';
 import { OtpPurpose, OtpStatus } from '../../../generated/prisma/enums';
+import { canUseDevelopmentOtp } from '../utils/development-otp.util';
 import { invalidVerificationCode } from '../utils/otp-failure.util';
+
+const defaultDevelopmentOtp = '123456';
 
 @Injectable()
 export class OtpService {
@@ -41,53 +44,32 @@ export class OtpService {
     return crypto.createHmac('sha256', Buffer.from(this.configService.getOrThrow<string>('OTP_HMAC_SECRET'), 'hex'));
   }
 
-  /**
-   * Checks if dev default OTP mode is enabled via environment variables.
-   * Controlled by DEV_DEFAULT_OTP_ENABLED or DEV_OTP_ENABLED or DEFAULT_OTP_ENABLED ('true' or '1').
-   */
-  isDevOtpEnabled(): boolean {
-    const environment = this.configService.get<string>('NODE_ENV');
-    if (environment !== 'development' && environment !== 'test') return false;
-    const custom = this.configService.get<string>('DEV_DEFAULT_OTP') ??
-      this.configService.get<string>('DEFAULT_OTP');
-    if (custom !== undefined && !/^\d{6}$/.test(String(custom).trim())) return false;
-    const raw =
-      this.configService.get<string | boolean>('DEV_DEFAULT_OTP_ENABLED') ??
-      this.configService.get<string | boolean>('DEV_OTP_ENABLED') ??
-      this.configService.get<string | boolean>('DEFAULT_OTP_ENABLED');
-
-    if (typeof raw === 'boolean') {
-      return raw;
-    }
-    if (!raw) {
-      return false;
-    }
-    const val = String(raw).trim().toLowerCase();
-    return val === 'true' || val === '1';
+  private get configuredDevelopmentOtp() {
+    const value = this.configService.get<string>('DEV_DEFAULT_OTP')?.trim();
+    return value && /^\d{6}$/.test(value) ? value : defaultDevelopmentOtp;
   }
 
-  /**
-   * Retrieves the configured default OTP for development mode (defaults to '123456').
-   */
-  getDevDefaultOtp(): string {
-    const custom =
-      this.configService.get<string>('DEV_DEFAULT_OTP') ??
-      this.configService.get<string>('DEFAULT_OTP');
-
-    return custom ? String(custom).trim() : '123456';
+  private get developmentOtpEnabled() {
+    return canUseDevelopmentOtp(this.configService);
   }
 
-  /**
-   * Generates a cryptographically secure 6-digit numeric OTP.
-   */
+  private isReservedCode(otp: string) {
+    return otp === defaultDevelopmentOtp || otp === this.configuredDevelopmentOtp;
+  }
+
+  private emailOtp(value: number): string {
+    while (this.isReservedCode(String(value))) value = value === 999999 ? 100000 : value + 1;
+    return String(value);
+  }
+
   private generateSecureOtp(): string {
-    return crypto.randomInt(100000, 1000000).toString();
+    return this.emailOtp(crypto.randomInt(100000, 1000000));
   }
 
   private dispatchOtp(id: string): string {
     // Reuse the code for an already persisted dispatch if SMTP acceptance was interrupted.
     const digest = this.otpHmac().update('delivery\0').update(id).digest();
-    return String(100000 + (digest.readUIntBE(0, 6) % 900000));
+    return this.emailOtp(100000 + (digest.readUIntBE(0, 6) % 900000));
   }
 
   /**
@@ -120,8 +102,8 @@ export class OtpService {
   }): Promise<{ cooldownSecondsRemaining: number }> {
     const email = params.email.trim().toLowerCase();
     const { purpose } = params;
-    const dev = this.isDevOtpEnabled();
-    const code = dev ? this.getDevDefaultOtp() : params.dispatchId ? this.dispatchOtp(params.dispatchId) : this.generateSecureOtp();
+    const dev = this.developmentOtpEnabled;
+    const code = dev ? this.configuredDevelopmentOtp : params.dispatchId ? this.dispatchOtp(params.dispatchId) : this.generateSecureOtp();
     const otpHash = this.hashOtp(code, dev);
     for (let attempt = 0; ; attempt++) {
       try {
@@ -179,10 +161,11 @@ export class OtpService {
     otp: string;
     purpose: OtpPurpose;
     userId?: string | null;
-  }): Promise<{ verified: boolean; otpRequestId: string; userId: string | null }> {
+  }): Promise<{ verified: boolean; otpRequestId: string; userId: string | null; developmentOtp?: true }> {
     const email = params.email.trim().toLowerCase();
     const computedHash = this.hashOtp(params.otp);
-    const developmentHash = this.isDevOtpEnabled() ? this.hashOtp(params.otp, true) : undefined;
+    const developmentHash = params.otp === this.configuredDevelopmentOtp && this.developmentOtpEnabled
+      ? this.hashOtp(params.otp, true) : undefined;
     for (;;) {
       const row = await this.prisma.otpRequest.findFirst({
         where: { email, purpose: params.purpose, status: OtpStatus.PENDING },
@@ -203,12 +186,14 @@ export class OtpService {
         throw invalidVerificationCode();
       }
       const where = { ...current, expiresAt: { gt: now } };
-      if (this.verifyHashConstantTime(computedHash, row.otpHash) ||
+      if ((!this.isReservedCode(params.otp) && this.verifyHashConstantTime(computedHash, row.otpHash)) ||
         (developmentHash && this.verifyHashConstantTime(developmentHash, row.otpHash))) {
         const write = await this.prisma.otpRequest.updateMany({
           where, data: { status: OtpStatus.VERIFIED, verifiedAt: now, consumedAt: now },
         });
-        if (write.count === 1) return { verified: true, otpRequestId: row.id, userId: row.userId };
+        if (write.count === 1) return {
+          verified: true, otpRequestId: row.id, userId: row.userId, ...(developmentHash ? { developmentOtp: true } : {}),
+        };
         continue;
       }
       const attempts = row.attempts + 1;

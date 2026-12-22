@@ -72,7 +72,7 @@ if (!$externalSigning) {
 
 $configureLocalOrigins = $null -eq $env:SLASH_CORS_TRUSTED_ORIGINS -and
     (!$hasEnvFile -or !(Select-String -LiteralPath $envFile -Pattern '^\s*SLASH_CORS_TRUSTED_ORIGINS\s*=' -Quiet))
-if ($configureLocalOrigins -and $env:NODE_ENV -ne 'production') {
+if ($configureLocalOrigins) {
     $env:SLASH_CORS_TRUSTED_ORIGINS = 'http://localhost:5173,http://127.0.0.1:5173'
 }
 
@@ -85,9 +85,9 @@ try {
     if ($Mode -eq 'Stable') {
         Assert-SlashDevelopmentStableBuild -Entry $runtime.Entry -BuildIfNeeded:$BuildIfNeeded
     }
-    $env:HOST = '127.0.0.1'
+    $env:HOST = $runtime.Host
     $env:PORT = [string]$runtime.Port
-    Write-Output "Slash CRM development mode is $Mode on 127.0.0.1:$($runtime.Port)."
+    Write-Output "Slash CRM development mode is $Mode on $($runtime.Host):$($runtime.Port)."
     if ($Mode -eq 'Stable') {
         & node.exe $runtime.Entry
     } else {

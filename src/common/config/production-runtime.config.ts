@@ -17,6 +17,9 @@ export function integerSetting(env: NodeJS.ProcessEnv, name: string, fallback: n
 }
 
 export function validateProductionRuntime(env: NodeJS.ProcessEnv) {
+  if ([env.DEV_DEFAULT_OTP_ENABLED, env.DEV_OTP_ENABLED,
+    env.DEFAULT_OTP_ENABLED].some(value => /^(true|1)$/i.test(value?.trim() ?? '')))
+    throw new Error('Production fixed OTP is forbidden.');
   for (const name of productionRequiredNames) {
     if (!env[name]?.trim()) throw new Error('Missing production setting ' + name + '.');
   }

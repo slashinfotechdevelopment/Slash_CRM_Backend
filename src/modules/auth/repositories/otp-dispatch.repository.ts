@@ -5,7 +5,7 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { OtpPurpose } from '../../../generated/prisma/enums';
 
-export type OtpDispatch = { email: string; purpose: OtpPurpose; ipAddress?: string; userAgent?: string };
+export type OtpDispatch = { email: string; purpose?: OtpPurpose; ipAddress?: string; userAgent?: string };
 const jobName = /^([a-f0-9]{30})\.(\d{13})\.(ready|leased)$/;
 const leaseMilliseconds = 15_000;
 

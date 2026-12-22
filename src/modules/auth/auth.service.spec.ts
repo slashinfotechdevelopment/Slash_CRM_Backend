@@ -127,6 +127,31 @@ describe('AuthService', () => {
   });
 
   describe('verifyOtp', () => {
+    it('uses the single sign-in flow to verify an account on its first successful login', async () => {
+      const user = {
+        id: 'fixture-user',
+        userCode: 'EMP001',
+        name: 'Test Employee',
+        email: 'fixture@example.invalid',
+        status: RecordStatus.ACTIVE,
+        emailVerifiedAt: null,
+        userType: { code: 'EMPLOYEE', status: RecordStatus.ACTIVE },
+        userRoles: [],
+      };
+      prisma.user.findFirst.mockResolvedValue(user);
+      prisma.userSession.create.mockResolvedValue({ id: 'fixture-session' });
+
+      await expect(services.authSessionService.verifyOtp({ email: user.email, otp: '654321' }))
+        .resolves.toMatchObject({ accessToken: 'mock-jwt-token' });
+
+      expect(otpService.verifyOtp).toHaveBeenCalledWith({
+        email: user.email, otp: '654321', purpose: OtpPurpose.EMAIL_VERIFICATION, userId: user.id,
+      });
+      expect(prisma.user.update).toHaveBeenCalledWith({
+        where: { id: user.id }, data: { emailVerifiedAt: expect.any(Date) },
+      });
+    });
+
     it('should issue access token and refresh token upon successful OTP verification', async () => {
       const mockUser = {
         id: 'u-1',
@@ -203,6 +228,42 @@ describe('AuthService', () => {
       await expect(
         services.authSessionService.refreshTokens({ refreshToken: 'invalid-token' }),
       ).rejects.toThrow(UnauthorizedException);
+    });
+
+    it('should allow dev_ session refresh when common OTP is enabled and revoke it when turned off', async () => {
+      const env: Record<string, string> = { NODE_ENV: 'development', DEV_DEFAULT_OTP_ENABLED: 'true' };
+      jest.spyOn(config, 'get').mockImplementation((key: string) => env[key]);
+      const mockSession = {
+        id: 'dev_0123456789abcdef0123456789',
+        status: SessionStatus.ACTIVE,
+        expiresAt: new Date(Date.now() + 86400000),
+        user: {
+          id: 'u-1',
+          userCode: 'SA001',
+          email: 'admin@slashinfotech.com',
+          status: RecordStatus.ACTIVE,
+          deletedAt: null,
+          authenticationRetiredAt: null,
+          userType: { code: 'SUPER_ADMIN', status: RecordStatus.ACTIVE },
+          userRoles: [],
+        },
+      };
+
+      prisma.userSession.findFirst.mockResolvedValue(mockSession);
+      prisma.userSession.updateMany.mockResolvedValue({ count: 1 });
+
+      await expect(
+        services.authSessionService.refreshTokens({ refreshToken: 'valid-dev-refresh-token' }),
+      ).resolves.toMatchObject({ accessToken: 'mock-jwt-token' });
+
+      env.DEV_DEFAULT_OTP_ENABLED = 'false';
+      await expect(
+        services.authSessionService.refreshTokens({ refreshToken: 'valid-dev-refresh-token' }),
+      ).rejects.toThrow(UnauthorizedException);
+      expect(prisma.userSession.update).toHaveBeenCalledWith({
+        where: { id: mockSession.id },
+        data: { status: SessionStatus.REVOKED },
+      });
     });
   });
 

@@ -27,7 +27,6 @@ console.log(JSON.stringify({
     }
 
     if ($config.production) { throw 'Use a development runtime for the Windows development launcher.' }
-    if ($config.host -notin @('127.0.0.1', 'localhost')) { throw 'Development requires a loopback bind address.' }
     if ($config.port -notmatch '^[0-9]{1,5}$' -or [int]$config.port -lt 1 -or [int]$config.port -gt 65535) {
         throw 'Set a valid development port.'
     }
@@ -38,7 +37,7 @@ console.log(JSON.stringify({
         throw 'Use a separate port and a guarded disposable database with dedicated credentials for a candidate checkout.'
     }
 
-    [pscustomobject]@{ Port = $port; Entry = (Join-Path $Repository 'dist/main.js') }
+    [pscustomobject]@{ Host = $config.host; Port = $port; Entry = (Join-Path $Repository 'dist/main.js') }
 }
 
 function Resolve-SlashDevelopmentAuthenticationVault {

@@ -1,17 +1,18 @@
 import { NestFactory } from '@nestjs/core';
+import { ConfigService } from '@nestjs/config';
 import { ValidationPipe, Logger, ConsoleLogger, type INestApplication } from '@nestjs/common';
 import type { Express } from 'express';
 import { trustedProxyAddresses } from './common/config/trusted-proxy.config';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { configureHttpSecurity, httpSecurityOptions } from './common/config/http-security.config';
-import * as os from 'os';
 import { loadProductionCredentials } from './common/config/production-credentials.config';
-import { validateProductionRuntime } from './common/config/production-runtime.config';
+import { integerSetting, validateProductionRuntime } from './common/config/production-runtime.config';
 import { configureDrainGate, installShutdownSignals } from './common/config/graceful-shutdown.config';
 import { startOperationalMetrics } from './common/config/operational-metrics.config';
 import { requestLogging } from './common/config/request-logging.config';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
+import { canUseDevelopmentOtp } from './modules/auth/utils/development-otp.util';
 
 class AppLogger extends ConsoleLogger {
   log(message: any, ...optionalParams: any[]) {
@@ -29,22 +30,6 @@ class AppLogger extends ConsoleLogger {
   verbose() {
     // Suppress verbose logs
   }
-}
-
-function getLanIp(): string {
-  try {
-    const interfaces = os.networkInterfaces();
-    for (const name of Object.keys(interfaces)) {
-      for (const net of interfaces[name] || []) {
-        if (net.family === 'IPv4' && !net.internal) {
-          return net.address;
-        }
-      }
-    }
-  } catch {
-    // Ignore network inspection errors
-  }
-  return '<YOUR-LAN-IP>';
 }
 
 function registerSwagger(app: INestApplication) {
@@ -109,20 +94,19 @@ async function bootstrap() {
   const readiness = configureDrainGate(app);
   if (security.swaggerEnabled) registerSwagger(app);
 
-  const port = runtime?.port ?? Number(process.env.PORT || 5000);
-  const host = runtime?.host ?? (process.env.HOST || '0.0.0.0');
-
-  // Listen on 0.0.0.0 to allow access from localhost (127.0.0.1) and LAN IP address
+  const host = runtime?.host ?? (process.env.HOST || '127.0.0.1');
+  const port = runtime?.port ?? integerSetting(process.env, 'PORT', 5000, 1, 65535);
   await app.listen(port, host);
   installShutdownSignals(app, readiness, runtime?.shutdownMs ?? 80_000);
   if (production) startOperationalMetrics();
 
-  const lanIp = host === '0.0.0.0' ? getLanIp() : host;
-
-  logger.log(`Slash Infotech CRM backend running on port ${port}`);
-  logger.log(`Local API:        http://localhost:${port}/api`);
-  logger.log(`Network API:      http://${lanIp}:${port}/api`);
-  if (security.swaggerEnabled) logger.log(`Swagger Docs:     http://localhost:${port}/api/docs`);
+  const address = host.includes(':') ? '[' + host + ']' : host;
+  const origin = 'http://' + address + ':' + port;
+  logger.log('Slash Infotech CRM API listening at ' + origin + '/api');
+  if (security.swaggerEnabled) logger.log('Swagger Docs: ' + origin + '/api/docs');
+  if (canUseDevelopmentOtp(app.get(ConfigService))) {
+    logger.warn('Common development OTP mode is active (DEV_DEFAULT_OTP_ENABLED=true). Email OTP delivery is disabled.');
+  }
 }
 
 void bootstrap().catch(error => {

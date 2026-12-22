@@ -48,28 +48,14 @@ describe('OtpService', () => {
     service = module.get<OtpService>(OtpService);
   });
 
-  it.each([undefined, 'production', 'staging', 'develpment'])('disables fixed OTP for environment %s', environment => {
-    if (environment !== undefined) configuration.NODE_ENV = environment;
-    configuration.DEV_DEFAULT_OTP_ENABLED = true;
-    expect(service.isDevOtpEnabled()).toBe(false);
-  });
+  const email = 'developer@example.com';
+  const purpose = OtpPurpose.LOGIN;
+  const userId = 'user-1';
+  const commonOtp = '123456';
+  const enabled = { NODE_ENV: 'development', DEV_DEFAULT_OTP_ENABLED: 'true' };
 
-  it.each(['development', 'test'])('checks the opt-in and override in %s', environment => {
-    configuration.NODE_ENV = environment;
-    expect(service.isDevOtpEnabled()).toBe(false);
-    configuration.DEV_DEFAULT_OTP_ENABLED = 'yes';
-    expect(service.isDevOtpEnabled()).toBe(false);
-    configuration.DEV_DEFAULT_OTP_ENABLED = '1';
-    expect(service.isDevOtpEnabled()).toBe(true);
-    configuration.DEV_DEFAULT_OTP = 'invalid';
-    expect(service.isDevOtpEnabled()).toBe(false);
-  });
-
-  it('rejects a pending development challenge in production', async () => {
-    configuration = { NODE_ENV: 'development', DEV_DEFAULT_OTP_ENABLED: true };
-    const email = 'dev@example.invalid';
-    const purpose = OtpPurpose.LOGIN;
-    const userId = 'user-1';
+  it('accepts common OTP in development when enabled and rejects it in production or when disabled', async () => {
+    configuration = { ...enabled };
     prisma.otpRequest.findFirst.mockResolvedValueOnce(null);
     await service.requestOtp({ email, purpose, userId });
     const { otpHash } = prisma.otpRequest.create.mock.calls[0][0].data;
@@ -78,11 +64,26 @@ describe('OtpService', () => {
       expiresAt: new Date(Date.now() + 60_000),
     });
     prisma.otpRequest.updateMany.mockResolvedValue({ count: 1 });
-    const params = { email, purpose, userId, otp: service.getDevDefaultOtp() };
+    const params = { email, purpose, userId, otp: commonOtp };
+    await expect(service.verifyOtp(params)).resolves.toMatchObject({ verified: true, userId, developmentOtp: true });
     configuration.NODE_ENV = 'production';
     await expect(service.verifyOtp(params)).rejects.toThrow(UnauthorizedException);
-    configuration.NODE_ENV = 'development';
-    await expect(service.verifyOtp(params)).resolves.toMatchObject({ verified: true, userId });
+    configuration = { ...enabled, DEV_DEFAULT_OTP_ENABLED: 'false' };
+    await expect(service.verifyOtp(params)).rejects.toThrow(UnauthorizedException);
+    configuration = { NODE_ENV: 'development' };
+    await expect(service.verifyOtp(params)).rejects.toThrow(UnauthorizedException);
+  });
+
+  it.each([
+    { NODE_ENV: 'development', DEV_DEFAULT_OTP_ENABLED: 'false' },
+    { NODE_ENV: 'development' },
+  ])('sends email OTP and rejects 123456 when DEV_DEFAULT_OTP_ENABLED is off (%o)', async (env) => {
+    configuration = { ...env };
+    prisma.otpRequest.findFirst.mockResolvedValue(null);
+    await service.requestOtp({ email, purpose, userId });
+    expect(prisma.otpRequest.create).toHaveBeenCalledTimes(1);
+    expect(emailService.sendEmail).toHaveBeenCalledTimes(1);
+    await expect(service.verifyOtp({ email, purpose, userId, otp: commonOtp })).rejects.toThrow(UnauthorizedException);
   });
 
   describe('requestOtp', () => {
@@ -110,25 +111,14 @@ describe('OtpService', () => {
       );
     });
 
-    it('should use default OTP 123456 and skip email dispatch when DEV_DEFAULT_OTP_ENABLED is true', async () => {
-      // Mock ConfigService to return true for DEV_DEFAULT_OTP_ENABLED
-      jest.spyOn(service, 'isDevOtpEnabled').mockReturnValue(true);
-      jest.spyOn(service, 'getDevDefaultOtp').mockReturnValue('123456');
-
+    it('skips email and stores only a hash when common development OTP is enabled', async () => {
+      configuration = { ...enabled };
       prisma.otpRequest.findFirst.mockResolvedValue(null);
-      prisma.otpRequest.create.mockResolvedValue({ id: 'otp-dev-1' });
-
-      const result = await service.requestOtp({
-        email: 'dev@slashinfotech.com',
-        purpose: OtpPurpose.LOGIN,
-      });
-
+      const result = await service.requestOtp({ email, userId, purpose });
       expect(result).toEqual({ cooldownSecondsRemaining: 60 });
-      expect(prisma.otpRequest.create).toHaveBeenCalled();
-      const createArgs = prisma.otpRequest.create.mock.calls[0][0].data;
-      expect(createArgs.email).toBe('dev@slashinfotech.com');
-      expect(createArgs.otpHash).toBeDefined();
-      // Crucial: email dispatch must NOT be called in dev mode
+      const data = prisma.otpRequest.create.mock.calls[0][0].data;
+      expect(data).toMatchObject({ email, userId, purpose, otpHash: expect.any(String) });
+      expect(data.otp).toBeUndefined();
       expect(emailService.sendEmail).not.toHaveBeenCalled();
     });
 

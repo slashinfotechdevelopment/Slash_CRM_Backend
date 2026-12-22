@@ -7,13 +7,14 @@ import { PrismaService } from '../../../database/prisma.service';
 import { AuditService } from '../../../common/audit/audit.service';
 import { OtpService } from './otp.service';
 import { TaskTimerAutoPauseService } from '../../tasks/services/task-timer-auto-pause.service';
-import { activeLoginIdentity, canAuthenticate } from '../utils/auth-eligibility.util';
+import { activeLoginIdentity, canAuthenticate, resolveOtpPurpose } from '../utils/auth-eligibility.util';
 import { Prisma } from '../../../generated/prisma/client';
 import { VerifyOtpDto } from '../dto/verify-otp.dto';
 import { RefreshTokenDto } from '../dto/refresh-token.dto';
 import { AuditAction, OtpPurpose, SessionStatus, TaskPauseReason } from '../../../generated/prisma/enums';
 import { hashToken, generateRawRefreshToken } from '../utils/auth-token.util';
 import type { JwtPayload, AuthResponseData } from '../types/auth-session.types';
+import { canUseDevelopmentOtp, isDevelopmentSession, newDevelopmentSessionId } from '../utils/development-otp.util';
 import { invalidVerificationCode } from '../utils/otp-failure.util';
 
 @Injectable()
@@ -47,14 +48,14 @@ export class AuthSessionService {
 
   private async authenticateOtp(dto: VerifyOtpDto, ipAddress?: string, userAgent?: string): Promise<AuthResponseData> {
     const normalizedEmail = dto.email.trim().toLowerCase();
-    const purpose = dto.purpose || OtpPurpose.LOGIN;
-
     const eligible = await this.prisma.user.findFirst({ where: { email: normalizedEmail, ...activeLoginIdentity },
       select: { id: true, emailVerifiedAt: true } });
+    const purpose = resolveOtpPurpose(dto.purpose, eligible);
     const userId = eligible && (purpose !== OtpPurpose.LOGIN || eligible.emailVerifiedAt) ? eligible.id : null;
 
+    let otp: Awaited<ReturnType<OtpService['verifyOtp']>>;
     try {
-      await this.otpService.verifyOtp({
+      otp = await this.otpService.verifyOtp({
         email: normalizedEmail,
         otp: dto.otp,
         purpose,
@@ -114,6 +115,7 @@ export class AuthSessionService {
 
     const session = await this.prisma.userSession.create({
       data: {
+        ...(otp.developmentOtp ? { id: newDevelopmentSessionId() } : {}),
         userId: user.id,
         refreshTokenHash: hashedRefreshToken,
         status: SessionStatus.ACTIVE,
@@ -207,7 +209,9 @@ export class AuthSessionService {
     }
 
     const { user } = session;
-    if (!canAuthenticate(user)) {
+    const blockedDevelopmentSession = isDevelopmentSession(session.id) &&
+      !canUseDevelopmentOtp(this.configService);
+    if (!canAuthenticate(user) || blockedDevelopmentSession) {
       await this.prisma.userSession.update({
         where: { id: session.id },
         data: { status: SessionStatus.REVOKED },

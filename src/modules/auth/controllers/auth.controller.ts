@@ -80,11 +80,11 @@ export class AuthController {
   @ApiOperation({
     summary: 'Request a 6-digit OTP for login or email verification',
     description:
-      'Generates a single-use 6-digit OTP and delivers it via Hostinger SMTP. Enforces 60-second resend cooldown.',
+      'Requests a single-use 6-digit OTP using the configured authentication mode. Enforces a 60-second resend cooldown.',
   })
   @ApiResponse({
     status: 200,
-    description: 'OTP dispatched successfully.',
+    description: 'OTP request accepted.',
   })
   @ApiResponse({
     status: 429,

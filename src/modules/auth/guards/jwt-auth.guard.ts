@@ -1,3 +1,4 @@
+import { canUseDevelopmentOtp, isDevelopmentSession } from '../utils/development-otp.util';
 import { activeLoginIdentity } from '../utils/auth-eligibility.util';
 import {
   CanActivate,
@@ -64,6 +65,8 @@ export class JwtAuthGuard implements CanActivate {
       }
 
       // Verify user exists and is active
+      if (isDevelopmentSession(payload.sessionId) && !canUseDevelopmentOtp(this.configService))
+        throw new UnauthorizedException('Development sign-in is no longer authorized.');
       const user = await this.prisma.user.findFirst({
         where: { id: payload.sub, ...activeLoginIdentity },
         select: { userType: { select: { code: true } } },

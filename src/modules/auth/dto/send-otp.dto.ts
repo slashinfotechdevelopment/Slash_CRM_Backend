@@ -14,14 +14,13 @@ export class SendOtpDto {
   email!: string;
 
   @ApiPropertyOptional({
-    description: 'Purpose of OTP request',
     enum: OtpPurpose,
-    default: OtpPurpose.LOGIN,
+    description: 'Omit to use the OTP purpose appropriate for the current sign-in.',
   })
   @IsOptional()
   @IsEnum(OtpPurpose, {
     message: 'Purpose must be either LOGIN or EMAIL_VERIFICATION',
   })
-  purpose?: OtpPurpose = OtpPurpose.LOGIN;
+  purpose?: OtpPurpose;
 }
 

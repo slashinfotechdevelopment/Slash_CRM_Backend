@@ -25,8 +25,8 @@ export class AuthSignInService {
    * Only allows execution if no Super Admin user exists in the database.
    */
   async bootstrapSuperAdmin(dto: BootstrapSuperAdminDto, ipAddress?: string, userAgent?: string): Promise<{ userCode: string; email: string }> {
-    if (this.config.get<string>('NODE_ENV') === 'production' &&
-        this.config.get<string>('SLASH_ENABLE_ADMIN_BOOTSTRAP') !== 'true') {
+    const bootstrap = this.config.get<string>('SLASH_ENABLE_ADMIN_BOOTSTRAP');
+    if (bootstrap === 'false' || (this.config.get<string>('NODE_ENV') === 'production' && bootstrap !== 'true')) {
       throw new ForbiddenException('Super Admin bootstrap is disabled.');
     }
 
@@ -139,7 +139,7 @@ export class AuthSignInService {
    * Consistent response prevents account enumeration attacks.
    */
   async sendOtp(dto: SendOtpDto, ipAddress?: string, userAgent?: string): Promise<{ message: string }> {
-    await this.dispatch.enqueue({ email: dto.email.trim().toLowerCase(), purpose: dto.purpose ?? OtpPurpose.LOGIN,
+    await this.dispatch.enqueue({ email: dto.email.trim().toLowerCase(), purpose: dto.purpose,
       ipAddress, userAgent: userAgent?.slice(0, 500) });
     return { message: 'If your account is eligible, a verification code will be sent.' };
   }

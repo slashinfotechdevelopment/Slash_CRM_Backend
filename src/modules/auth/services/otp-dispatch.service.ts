@@ -2,7 +2,7 @@ import { HttpException, HttpStatus, Injectable, Logger, type OnModuleDestroy, ty
 import { PrismaService } from '../../../database/prisma.service';
 import { OtpPurpose } from '../../../generated/prisma/enums';
 import { OtpDispatchRepository, type OtpDispatch } from '../repositories/otp-dispatch.repository';
-import { activeLoginIdentity } from '../utils/auth-eligibility.util';
+import { activeLoginIdentity, resolveOtpPurpose } from '../utils/auth-eligibility.util';
 import { OtpService } from './otp.service';
 
 @Injectable()
@@ -53,8 +53,9 @@ export class OtpDispatchService implements OnModuleInit, OnModuleDestroy {
       try {
         const user = await this.prisma.user.findFirst({ where: { email: request.email, ...activeLoginIdentity },
           select: { id: true, emailVerifiedAt: true } });
-        if (user && Boolean(user.emailVerifiedAt) === (request.purpose === OtpPurpose.LOGIN))
-          await this.otp.requestOtp({ ...request, userId: user.id, dispatchId: job.id });
+        const purpose = resolveOtpPurpose(request.purpose, user);
+        if (user && Boolean(user.emailVerifiedAt) === (purpose === OtpPurpose.LOGIN))
+          await this.otp.requestOtp({ ...request, purpose, userId: user.id, dispatchId: job.id });
       } catch (error) {
         if (!(error instanceof HttpException) || error.getStatus() !== HttpStatus.TOO_MANY_REQUESTS) {
           const retried = await this.queue.retry(job, entry.queuedAt);
