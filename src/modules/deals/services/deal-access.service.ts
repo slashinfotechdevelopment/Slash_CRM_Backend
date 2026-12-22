@@ -37,6 +37,14 @@ export class DealAccessService {
     return row;
   }
 
+  destinationWhere(grant: CatalogGrant): Prisma.DealWhereInput {
+    if (grant.scopes.includes('ALL')) return {};
+    const OR: Prisma.DealWhereInput[] = [];
+    if (grant.scopes.includes('OWN')) OR.push({ createdById: grant.actorId });
+    if (grant.scopes.includes('ASSIGNED')) OR.push({ assignedToId: grant.actorId });
+    return { departmentId: { in: grant.departmentIds }, ...(grant.scopes.includes('DEPARTMENT') ? {} : { OR }) };
+  }
+
   destination(grant: CatalogGrant, owner: Ownership, creator: string) {
     const scopes = grant.scopes;
     const member = grant.departmentIds.includes(owner.departmentId);

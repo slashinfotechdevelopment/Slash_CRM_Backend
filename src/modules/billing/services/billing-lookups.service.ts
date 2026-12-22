@@ -15,8 +15,9 @@ export class BillingLookupsService {
     private readonly projects: ProjectAccessService, private readonly training: TrainingAccessService) {}
 
   get(actor: Actor, input: unknown) {
-    const raw = object(input, ['kind', 'search', 'clientId']);
+    const raw = object(input, ['kind', 'search', 'clientId', 'acceptanceId']);
     const kind = choice(raw.kind, ['CLIENT', 'QUOTATION', 'DEAL', 'PROJECT', 'ENROLLMENT', 'CHANGE_ORDER', 'ADDRESS', 'TAX_CODE', 'MILESTONE'], 'billing lookup kind');
+    const acceptanceId = kind === 'QUOTATION' && raw.acceptanceId !== undefined ? idText(raw.acceptanceId) : undefined;
     const search = nullableText(raw.search, 'search', 100);
     const contains = search ? { contains: search } : undefined;
     return this.txs.db.$transaction(async tx => {
@@ -42,7 +43,7 @@ export class BillingLookupsService {
         .map(row => ({ id: row.id, label: row.code + ' / ' + row.name }));
       if (kind === 'QUOTATION') {
         const grant = await this.quotations.grant(tx, actor, 'quotations.view');
-        return (await tx.quotationAcceptance.findMany({ where: { quotation: { AND: [this.quotations.where(grant),
+        return (await tx.quotationAcceptance.findMany({ where: { id: acceptanceId, quotation: { AND: [this.quotations.where(grant),
           { client }] }, revision: { subject: contains } },
           select: { id: true, revision: { select: { subject: true } }, quotation: { select: { client: { select } } } }, orderBy: { confirmedAt: 'desc' }, take: 40 }))
           .map(row => ({ id: row.id, label: row.revision.subject + ' / ' + row.quotation.client.displayName }));

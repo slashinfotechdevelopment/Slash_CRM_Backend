@@ -80,11 +80,12 @@ export class LeadsController {
 
   @Get(leadsRoutes.findOnePath)
   @RequirePermissions(leadsRoutes.findOnePermission)
-  async findOne(@Param('id') id: string, @Req() req: AuthenticatedRequest) {
+  async findOne(@Param('id') id: string, @Req() req: AuthenticatedRequest, @Query('archived') archived?: string) {
     const lead = await this.leadReadsService.findOne(
       id,
       req.user.sub,
       req.user.userType,
+      archived === 'true',
     );
     return {
       success: true,

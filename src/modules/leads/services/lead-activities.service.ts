@@ -52,8 +52,8 @@ export class LeadActivitiesService {
   /**
    * Get chronological activity timeline for a lead
    */
-  async getLeadTimeline(leadId: string, actorUserId: string, actorUserType: string) {
-    const scopeWhere = await this.leadReadsService.buildLeadVisibilityWhere(actorUserId, actorUserType, 'leads.view');
+  async getLeadTimeline(leadId: string, actorUserId: string, actorUserType: string, archived = false) {
+    const scopeWhere = await this.leadReadsService.buildLeadReadWhere(actorUserId, actorUserType, archived);
     const lead = await this.prisma.lead.findFirst({
       where: { AND: [{ id: leadId }, scopeWhere] },
       select: { id: true, leadCode: true, leadName: true },

@@ -20,6 +20,10 @@ import {
 
 export class QueryLeadsDto {
   @IsOptional()
+  @IsIn(['true', 'false'])
+  archived?: 'true' | 'false';
+
+  @IsOptional()
   @IsIn(['DEVELOPMENT', 'COURSE', 'INTERNSHIP', 'UNCLASSIFIED'])
   businessType?: 'DEVELOPMENT' | 'COURSE' | 'INTERNSHIP' | 'UNCLASSIFIED';
 

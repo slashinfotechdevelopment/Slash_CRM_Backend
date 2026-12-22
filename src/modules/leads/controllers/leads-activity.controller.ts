@@ -54,8 +54,8 @@ export class LeadsActivityController {
 
   @Get(leadsActivityRoutes.getTimelinePath)
   @RequirePermissions(leadsActivityRoutes.getTimelinePermission)
-  async getTimeline(@Param('id') leadId: string, @Req() req: AuthenticatedRequest) {
-    const timeline = await this.activitiesService.getLeadTimeline(leadId, req.user.sub, req.user.userType);
+  async getTimeline(@Param('id') leadId: string, @Req() req: AuthenticatedRequest, @Query('archived') archived?: string) {
+    const timeline = await this.activitiesService.getLeadTimeline(leadId, req.user.sub, req.user.userType, archived === 'true');
     return {
       success: true,
       message: 'Lead activity timeline retrieved successfully.',

@@ -7,7 +7,7 @@ import { CurrentUser } from '../../auth/decorators/current-user.decorator';
 import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
 import type { CatalogActor } from '../../catalog/services/catalog-access.service';
 import { DealConversionService } from '../services/deal-conversion.service';
-import { BusinessConvertLeadDto, DealClientSuggestionsDto, ReconcileLeadDto } from '../dto/deal.dto';
+import { BusinessConvertLeadDto, DealClientSuggestionsDto, LeadConversionDealsDto, ReconcileLeadDto } from '../dto/deal.dto';
 import { dealPermissions as p } from '../constants/deal-permissions.constants';
 
 @ApiTags('Lead business conversion')
@@ -25,6 +25,12 @@ export class LeadBusinessConversionController {
   @Post(leadBusinessConversionRoutes.reconcilePath) @HttpCode(200) @RequirePermissions(leadBusinessConversionRoutes.reconcilePermission, p.reconcile)
   reconcile(@CurrentUser() actor: CatalogActor, @Param('id') id: string, @Body() dto: ReconcileLeadDto) {
     return this.conversion.reconcile(actor, id, dto);
+  }
+
+  @Get(leadBusinessConversionRoutes.dealsPath)
+  @RequirePermissions(leadBusinessConversionRoutes.convertPermission, p.convert)
+  eligibleDeals(@CurrentUser() actor: CatalogActor, @Param('id') id: string, @Query() query: LeadConversionDealsDto) {
+    return this.conversion.eligibleDeals(actor, id, query);
   }
 
   @Get(leadBusinessConversionRoutes.clientsPath)

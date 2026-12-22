@@ -53,6 +53,18 @@ export class ClientAccessService {
     return record;
   }
 
+  async allowsParentAction(tx: Tx, actor: ClientActor, id: string, permission: string) {
+    try {
+      const grant = await this.grant(tx, actor, permission);
+      return Boolean(await tx.client.findFirst({
+        where: { id, deletedAt: null, AND: [this.where(grant)] }, select: { id: true },
+      }));
+    } catch (error) {
+      if (error instanceof ForbiddenException) return false;
+      throw error;
+    }
+  }
+
   departmentScope(grant: CatalogGrant, creating = false): Prisma.DepartmentWhereInput {
     if (grant.scopes.includes(DataScope.ALL)) return active;
     if (creating && !grant.scopes.some((scope) => scope === DataScope.OWN || scope === DataScope.DEPARTMENT))

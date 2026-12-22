@@ -8,7 +8,7 @@ Dedicated access, audit, commercial, conversion and read providers preserve exis
 
 | Responsibility | Files |
 | --- | --- |
-| Fixed business vocabulary and policies | [`constants/deal-permissions.constants.ts`](constants/deal-permissions.constants.ts) |
+| Fixed business vocabulary and policies | [`constants/deal-permissions.constants.ts`](constants/deal-permissions.constants.ts), [`constants/deal-lifecycle.constants.ts`](constants/deal-lifecycle.constants.ts) |
 | HTTP request validation and responses | [`controllers/deals.controller.ts`](controllers/deals.controller.ts), [`controllers/lead-business-conversion.controller.ts`](controllers/lead-business-conversion.controller.ts) |
 | Validated request contracts | [`dto/deal.dto.ts`](dto/deal.dto.ts) |
 | Nest module registration, controller order and exports | [`deals.module.ts`](deals.module.ts) |
@@ -43,7 +43,8 @@ Feature access and permission sources include [`services/deal-access.service.ts`
 | GET | `/api/deals/:id/audit` | `deals.view` | [`DealsController.audit`](controllers/deals.controller.ts#L83) |
 | POST | `/api/leads/:id/convert` | `leads.update`, `deals.convert_lead` | [`LeadBusinessConversionController.convert`](controllers/lead-business-conversion.controller.ts#L20) |
 | POST | `/api/leads/:id/reconcile-conversion` | `leads.update`, `deals.reconcile_conversion` | [`LeadBusinessConversionController.reconcile`](controllers/lead-business-conversion.controller.ts#L25) |
-| GET | `/api/leads/:id/conversion/clients` | Authenticated actor and applicable service scope | [`LeadBusinessConversionController.clients`](controllers/lead-business-conversion.controller.ts#L30) |
+| GET | `/api/leads/:id/conversion/deals` | `leads.update`, `deals.convert_lead` and applicable Lead, Client and Deal scope | [`LeadBusinessConversionController.eligibleDeals`](controllers/lead-business-conversion.controller.ts#L32) |
+| GET | `/api/leads/:id/conversion/clients` | Authenticated actor and applicable service scope | [`LeadBusinessConversionController.clients`](controllers/lead-business-conversion.controller.ts#L37) |
 
 ## Imports and exports
 
@@ -51,7 +52,7 @@ Feature access and permission sources include [`services/deal-access.service.ts`
 
 ## Transactions and locking
 
-Preserve Deal and lead locking, acceptance uniqueness and financial history. This phase used structural movement only.
+A qualified Lead can create a new Client and draft Deal, create a draft Deal for an existing Client, or link an existing Deal for the same opportunity. Linking requires an active Client, an eligible Deal with matching recorded catalog classification, a reason for the link, and the existing record permissions. The conversion locks the Lead and target Deal and preserves the Deal's commercial terms and lifecycle status.
 
 ## Tests
 

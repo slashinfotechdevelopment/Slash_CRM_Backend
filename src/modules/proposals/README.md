@@ -4,6 +4,8 @@ Proposal drafting, issued revisions and scoped attachments.
 
 Proposal lifecycle, lookups and snapshots own proposal rules. The attachment service owns staged uploads and protected downloads.
 
+A Proposal can stand alone or reference an eligible Deal for the selected Client. The Proposal picker calls `GET /api/deals` with `commercialUse=proposal`. The server applies Deal scope and lifecycle eligibility before pagination. Completed Deals remain available for Proposals. Quotation creation keeps its separate Deal eligibility rules.
+
 ## Files and folders
 
 | Responsibility | Files |

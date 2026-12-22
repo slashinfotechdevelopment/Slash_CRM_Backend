@@ -44,11 +44,7 @@ export class LeadReadsService {
   }
 
   async findAll(query: QueryLeadsDto, actorUserId: string, actorUserType: string) {
-    const visibilityWhere = await this.buildLeadVisibilityWhere(
-      actorUserId,
-      actorUserType,
-      'leads.view',
-    );
+    const visibilityWhere = await this.buildLeadReadWhere(actorUserId, actorUserType, query.archived === 'true');
 
     const filterAnd: Prisma.LeadWhereInput[] = [visibilityWhere];
 
@@ -165,12 +161,8 @@ export class LeadReadsService {
   /**
    * Find single lead by ID with data-scope verification.
    */
-  async findOne(id: string, actorUserId: string, actorUserType: string) {
-    const visibilityWhere = await this.buildLeadVisibilityWhere(
-      actorUserId,
-      actorUserType,
-      'leads.view',
-    );
+  async findOne(id: string, actorUserId: string, actorUserType: string, archived = false) {
+    const visibilityWhere = await this.buildLeadReadWhere(actorUserId, actorUserType, archived);
 
     const lead = await this.prisma.lead.findFirst({
       where: {
@@ -198,6 +190,28 @@ export class LeadReadsService {
     }
 
     const { deal, ...data } = lead;
-    return leadCatalogResponse({ ...data, hasBusinessDeal: Boolean(deal), offeringPlan: lead.offeringPlan && leadPlanPrice(lead.offeringPlan) });
+    let canUpdateBusinessConversion = false;
+    if (!archived && !deal && (lead.status === 'QUALIFIED' || lead.status === 'CONVERTED')) {
+      try {
+        const update = await this.buildLeadVisibilityWhere(actorUserId, actorUserType, 'leads.update');
+        canUpdateBusinessConversion = Boolean(await this.prisma.lead.findFirst({
+          where: { id, AND: [update] }, select: { id: true },
+        }));
+      } catch (error) {
+        if (!(error instanceof ForbiddenException)) throw error;
+      }
+    }
+    return leadCatalogResponse({ ...data, hasBusinessDeal: Boolean(deal), canUpdateBusinessConversion,
+      offeringPlan: lead.offeringPlan && leadPlanPrice(lead.offeringPlan) });
+  }
+
+  async buildLeadReadWhere(actorUserId: string, actorUserType: string, archived: boolean): Promise<Prisma.LeadWhereInput> {
+    const view = await this.buildLeadVisibilityWhere(actorUserId, actorUserType);
+    if (!archived) return view;
+    const restore = await this.buildLeadVisibilityWhere(actorUserId, actorUserType, 'leads.restore');
+    return {
+      deletedAt: { not: null },
+      AND: [{ ...view, deletedAt: undefined }, { ...restore, deletedAt: undefined }],
+    };
   }
 }

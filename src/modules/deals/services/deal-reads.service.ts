@@ -1,4 +1,4 @@
-import { ForbiddenException, Injectable } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import type { Prisma } from '../../../generated/prisma/client';
 import type { CatalogActor } from '../../catalog/services/catalog-access.service';
 import { CatalogPersistenceService, catalogPage } from '../../catalog/services/catalog-persistence.service';
@@ -8,6 +8,7 @@ import { pageArguments } from '../../clients/services/client.service';
 import { LeadReadsService } from '../../leads/services/lead-reads.service';
 import { DealAccessService } from './deal-access.service';
 import type { DealEmployeeQueryDto, DealListDto } from '../dto/deal.dto';
+import { excludedCommercialDealStatuses } from '../constants/deal-lifecycle.constants';
 import { dealPermissions as p } from '../constants/deal-permissions.constants';
 
 const client = { id: true, code: true, displayName: true, deletedAt: true } as const;
@@ -23,11 +24,18 @@ export class DealReadsService {
 
   list(actor: CatalogActor, query: DealListDto, archived: boolean) {
     return this.db.read(async tx => {
+      const excluded = query.commercialUse ? excludedCommercialDealStatuses[query.commercialUse] : undefined;
       const grants = [await this.access.grant(tx, actor, p.view)];
       if (archived) grants.push(await this.access.grant(tx, actor, p.archived));
+      if (query.sourceLeadId) {
+        const visibility = await this.leads.buildLeadVisibilityWhere(actor.sub, actor.userType, 'leads.view', tx);
+        if (!await tx.lead.findFirst({ where: { id: query.sourceLeadId, AND: [visibility] }, select: { id: true } }))
+          throw new NotFoundException('Lead not found.');
+      }
       const where: Prisma.DealWhereInput = {
         AND: grants.map(grant => this.access.where(grant)), deletedAt: archived ? { not: null } : null,
-        status: query.status, clientId: query.clientId, serviceOfferingId: query.serviceOfferingId,
+        status: excluded ? { equals: query.status, notIn: excluded } : query.status, clientId: query.clientId, serviceOfferingId: query.serviceOfferingId,
+        sourceLeadId: query.sourceLeadId,
         serviceOffering: { type: query.businessType },
         OR: query.search ? [
           { title: { contains: query.search } }, { code: { contains: query.search } },

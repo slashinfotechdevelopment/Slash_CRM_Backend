@@ -1,7 +1,7 @@
 import { PartialType } from '@nestjs/swagger';
 import { Transform, Type } from 'class-transformer';
 import {
-  IsDefined, IsEnum, IsIn, IsISO8601, IsNotEmpty, IsOptional, IsString, Matches, MaxLength, ValidateIf, ValidateNested,
+  IsEnum, IsIn, IsISO8601, IsNotEmpty, IsOptional, IsString, Matches, MaxLength, ValidateIf, ValidateNested,
 } from 'class-validator';
 import { DealStatus, DiscountType, OfferingType, StipendFrequency, TaxTreatment } from '../../../generated/prisma/enums';
 import { CatalogPageDto } from '../../catalog/dto/catalog.dto';
@@ -66,6 +66,8 @@ export class DealListDto extends CatalogPageDto {
   @IsOptional() @IsEnum(DealStatus) status?: DealStatus;
   @IsOptional() @Matches(id) clientId?: string;
   @IsOptional() @Matches(id) serviceOfferingId?: string;
+  @IsOptional() @Matches(id) sourceLeadId?: string;
+  @IsOptional() @IsIn(['proposal', 'quotation']) commercialUse?: 'proposal' | 'quotation';
   @IsOptional() @IsIn(sortFields) sortBy: (typeof sortFields)[number] = 'createdAt';
   @IsOptional() @IsIn(['asc', 'desc']) sortOrder: 'asc' | 'desc' = 'desc';
 }
@@ -86,11 +88,15 @@ export class DealClientSuggestionsDto extends CatalogPageDto {
   @IsOptional() @IsIn(['true', 'false']) reconcile?: string;
 }
 
+export class LeadConversionDealsDto extends CatalogPageDto {
+  @Matches(id) clientId: string;
+}
+
 export class BusinessConvertLeadDto {
   @IsOptional() @Matches(id) clientId?: string;
   @IsOptional() @ValidateNested() @Type(() => CreateClientDto) newClient?: CreateClientDto;
-  @IsDefined({ message: 'Supply an explicit client decision and draft Deal terms to convert this Lead.' })
-  @ValidateNested() @Type(() => DealDraftDto) deal: DealDraftDto;
+  @IsOptional() @Matches(id) existingDealId?: string;
+  @IsOptional() @ValidateNested() @Type(() => DealDraftDto) deal?: DealDraftDto;
   @IsOptional() @Transform(trim) @IsString() @MaxLength(500) note?: string;
 }
 

@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import type { Deal, Prisma, Quotation } from '../../../generated/prisma/client';
 import { active, ClientAccessService, type Tx } from '../../clients/services/client-access.service';
+import { excludedCommercialDealStatuses } from '../../deals/constants/deal-lifecycle.constants';
 import { DealAccessService } from '../../deals/services/deal-access.service';
 import { DealCommercialService } from '../../deals/services/deal-commercial.service';
 import { LeadReadsService } from '../../leads/services/lead-reads.service';
@@ -50,7 +51,7 @@ export class QuotationSourcesService {
   private async checkedDeal(tx: Tx, actor: Actor, dealId: string | null) {
     if (!dealId) return null;
     const deal = await this.deals.row(tx, actor, dealId, undefined, false, true);
-    if (deal.status === 'CANCELLED' || deal.status === 'COMPLETED') bad('eligible Deal');
+    if (excludedCommercialDealStatuses.quotation.includes(deal.status)) bad('eligible Deal');
     return deal;
   }
 

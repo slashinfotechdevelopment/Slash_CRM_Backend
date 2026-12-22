@@ -1,6 +1,7 @@
 import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import type { Prisma } from '../../../generated/prisma/client';
 import { active, ClientAccessService, type Tx } from '../../clients/services/client-access.service';
+import { excludedCommercialDealStatuses } from '../../deals/constants/deal-lifecycle.constants';
 import { DealAccessService } from '../../deals/services/deal-access.service';
 import { QuotationAccessService, type Actor, type Ownership } from '../../quotations/services/quotation-access.service';
 import { id, optionalId } from '../../quotations/utils/quotation-input.util';
@@ -42,7 +43,7 @@ export class ProposalAccessService {
     }
     const dealId = optionalId(body.dealId ?? revision?.quotation.dealId);
     const deal = dealId ? await this.deals.row(tx, actor, dealId, undefined, false, true) : null;
-    if (deal?.status === 'CANCELLED') bad('active Deal');
+    if (deal && excludedCommercialDealStatuses.proposal.includes(deal.status)) bad('active Deal');
     const clientId = id(body.clientId ?? revision?.quotation.clientId ?? deal?.clientId);
     const client = await this.clients.parent(tx, actor, clientId, undefined, 'current', true);
     if (client.status !== 'ACTIVE' || (deal && deal.clientId !== clientId) ||

@@ -46,7 +46,16 @@ export class ClientService {
   detail(actor: ClientActor, id: string, archived: boolean) {
     return this.db.read(async (tx) => {
       const client = await this.access.parent(tx, actor, id, p.view, archived ? 'archived' : 'current');
-      return { ...client, department: await tx.department.findUnique({ where: { id: client.departmentId }, select: departmentLabel }) };
+      const actions = {
+        contacts: p.contacts, addresses: p.addresses, assignments: p.assign,
+        viewArchived: p.archived, archive: p.archive, restore: p.restore,
+      };
+      const [department, entries] = await Promise.all([
+        tx.department.findUnique({ where: { id: client.departmentId }, select: departmentLabel }),
+        Promise.all(Object.entries(actions).map(async ([action, permission]) =>
+          [action, !archived && await this.access.allowsParentAction(tx, actor, id, permission)] as const)),
+      ]);
+      return { ...client, department, sectionActions: Object.fromEntries(entries) };
     });
   }
 

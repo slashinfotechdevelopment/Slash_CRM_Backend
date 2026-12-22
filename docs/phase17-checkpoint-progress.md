@@ -159,3 +159,11 @@ The consolidation receipt records the focused guarded fixtures, rendered flows, 
 ## Final controlled development promotion
 
 Independent QA and the operator approved the final consolidated candidates. The normal Stable backend and frontend passed live smoke. See the [final development closure](phase17-final-development-closure.md) for exact candidate hashes, the four-component maintenance diff, fresh recovery, and preservation.
+
+## Final development Git checkpoint
+
+The operator accepted the account recovery, shared confirmation safety, cross-module corrections, and final Lead conversion and commercial selector verification. The backend candidate is the independently verified backend checkout on hari-dev. The frontend has its own checkout and commit.
+
+Build, lint, strict architecture, focused tests, API metadata comparison and the guarded business verification passed. The isolated checks covered the accepted workflows, including concurrent Lead conversion, confirmation cancellation and the fresh business lifecycle through invoicing, payment and reporting. Normal database and Media preservation was verified separately.
+
+Publish each reviewed candidate to its own origin/hari-dev branch. The external closure report records the synchronized commit IDs. Keep private verification artifacts and synthetic records in the separate audit workspace.
